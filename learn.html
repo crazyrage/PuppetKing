@@ -34,13 +34,14 @@
     --purple: #b794f4;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 76px; overflow-x: hidden; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; overflow-x: hidden; max-width: 100%; }
   body {
     margin: 0;
     background: radial-gradient(ellipse at 82% -10%, #162238 0%, var(--bg) 52%);
     color: var(--text);
     font: 14px/1.55 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
     overflow-x: hidden;
+    max-width: 100%;
   }
   code {
     background: rgba(255,255,255,0.07);
@@ -135,16 +136,16 @@
   }
   .nav-links {
     display: flex;
-    gap: 6px;
+    gap: 4px;
     flex-wrap: wrap;
     align-items: center;
   }
   .nav-links a {
     color: var(--text2);
     text-decoration: none;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 600;
-    padding: 5px 10px;
+    padding: 4px 8px;
     border-radius: 7px;
     border: 1px solid transparent;
     transition: 0.15s;
@@ -478,6 +479,127 @@
   }
   .arena-svg { width: 100%; height: auto; display: block; border-radius: 8px; }
 
+  /* Force RNG Grid */
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .force-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 13px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 9px;
+    min-width: 0;
+  }
+  .force-card h3 {
+    margin: 0 0 5px;
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.3;
+  }
+  .force-card p { margin: 0; font-size: 12.5px; color: var(--text2); }
+
+  /* Boss Attack Cycles */
+  .boss-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .boss-tab-btn {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text2);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .boss-tab-btn:hover { color: #fff; border-color: var(--border-hi); }
+  .boss-tab-btn.active {
+    background: var(--gold-bg);
+    color: var(--gold);
+    border-color: var(--gold);
+  }
+  .boss-pane { display: none; }
+  .boss-pane.active { display: block; }
+  .cadence-note {
+    background: rgba(99,179,237,0.09);
+    border: 1px solid rgba(99,179,237,0.35);
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-size: 13px;
+    color: var(--text2);
+    margin-bottom: 12px;
+  }
+  .table-wrap { overflow-x: auto; }
+  table.cycle-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  table.cycle-tbl th {
+    text-align: left;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(12,16,23,0.45);
+  }
+  table.cycle-tbl td {
+    padding: 8px 10px;
+    border-bottom: 1px solid rgba(37,48,70,0.65);
+    vertical-align: top;
+    color: var(--text2);
+  }
+  table.cycle-tbl td strong { color: var(--text); }
+  .dmg-tag {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 5px;
+    white-space: nowrap;
+  }
+  .dmg-tag.phys { color: var(--phys); background: var(--phys-bg); border: 1px solid rgba(246,173,85,0.4); }
+  .dmg-tag.mag { color: var(--mag); background: var(--mag-bg); border: 1px solid rgba(99,179,237,0.4); }
+  .dmg-tag.pure { color: #ffb3b3; background: var(--crimson-bg); border: 1px solid rgba(229,100,100,0.5); }
+
+  .boss-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .boss-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 13px 14px;
+    min-width: 0;
+  }
+  .boss-card-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 9px;
+    margin-bottom: 9px;
+    border-bottom: 1px solid var(--border);
+  }
+  .boss-mini-port {
+    width: 54px;
+    height: 32px;
+    border-radius: 6px;
+    border: 1px solid var(--border-hi);
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+  .boss-card-head h3 { margin: 0 0 2px; font-size: 14.5px; color: var(--text); }
+  .boss-stats { font-size: 11px; color: var(--gold); font-weight: 700; }
+  ul.cycle-list { margin: 0; padding-left: 16px; font-size: 12.5px; color: var(--text2); }
+  ul.cycle-list li { margin-bottom: 5px; }
+  ul.cycle-list li strong { color: var(--text); }
+
   /* Checklist */
   .habit-head {
     display: flex;
@@ -546,12 +668,12 @@
   }
 
   @media (max-width: 960px) {
-    .run-map { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .run-map, .grid-3, .boss-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .sim-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .fight-grid { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 720px) {
-    .rule-grid, .grid-2, .sim-grid, .run-map { grid-template-columns: minmax(0, 1fr); }
+    .rule-grid, .grid-2, .grid-3, .boss-cards-grid, .sim-grid, .run-map { grid-template-columns: minmax(0, 1fr); }
     .banner-top { flex-direction: column; align-items: flex-start; }
   }
 </style>
@@ -571,10 +693,12 @@
     </div>
     <nav class="nav-links" aria-label="Mechanics Sections">
       <a href="#gear">01 Gear</a>
-      <a href="#shop-secrets">02 Shop Secrets</a>
-      <a href="#run-map">03 Run Map</a>
-      <a href="#fight">04 Fight Cogliacci</a>
-      <a href="#habits">05 Habits</a>
+      <a href="#shop-secrets">02 Shop</a>
+      <a href="#force">03 Force RNG</a>
+      <a href="#run-map">04 Run Map</a>
+      <a href="#boss-cycles">05 Boss Cycles</a>
+      <a href="#fight">06 Cogliacci</a>
+      <a href="#habits">07 Habits</a>
     </nav>
   </div>
 </header>
@@ -697,8 +821,46 @@
     </div>
   </section>
 
+  <section class="panel" id="force">
+    <h2><span class="sec-num">03</span> Everything You Can "Force" (Beyond Saving Gold)</h2>
+    <p class="small text2" style="margin-bottom:12px;">Holding gold only protects your odds from the <code>0.04&times;</code> penalty. Use these <strong>4 hidden pool &amp; weight rules</strong> to steer upgrades, carry spells, and passive sockets straight to your hero:</p>
+    <div class="grid-2">
+      <div class="force-card">
+        <div>
+          <h3>1. Force Item Base Stats (Passive-Only Item Trick)</h3>
+          <p><code>Item Active Ability</code> &amp; <code>Item Extra Charge</code> can <strong>only</strong> roll on items with an active ability. On passive-only items (<em>Octarine Core, Spell Prism, Parasma, Daedalus, MKB, Assault Cuirass, Kaya &amp; Sange, Skadi, Timeless Relic, Trident</em>), both are excluded &mdash; jumping <strong>Item Base Stats</strong> from <code>~29&ndash;33%</code> to <strong>~68&ndash;94%</strong>! <em>(Applies to pre-socketed Funhouse items &amp; socket fills; standalone Augment slots only enter the generic Item pool <code>10%</code> of the time.)</em></p>
+        </div>
+        <div class="pill-row"><span class="gear-pill"><img class="gear-ic" src="data:image/webp;base64,UklGRiwFAABXRUJQVlA4WAoAAAAQAAAAPwAALQAAQUxQSBUAAAABMNO2DX/SLoDsniJiAhandqD3Ux4AVlA4IPAEAAAQFwCdASpAAC4APmEkjEUkIiEZXJZkQAYEtgBWGYS/+kWWBshRwoaG3O56b0Ff4rfD/QA6Ub/EUB3nB9ceyfKo6A8x/rp+Tzk3+U4Ijk/9D4jO5C/1HHXR3/6r2UP7f/weWX6J/6vuDfy3+rf8f+19pv0gP1ucQu81Fe5rf5mZFYiTgARo5xdG9NK6Zoowwh5tc3ELflO5UIR50mIMFREbgpjALriCXESSdjMxc0rU4lcgZIiLW0P+MCNizDru1qAAAP7/8QnhIL61HR+i9D1mQ1XKcaE0P2a0lL6PvJQ2+qZ8UkZzfJrFRLLV7mF81A5R1+Tr6sWPIe594jNPmJeRv89LjDF3/lPyAInyBvJ+Jli4NooCITDc+y5JWEVntytzii0yS/524u9Og82NfBxU7+sTK2RGYnN5FrLihMVrZsnwIpzV+HMw+r3RbXaXlzWV7QMuRzePt80WdSM45M15x/5DifzIn6igoV7gEcdpU57HGhs2G1yxeZql0IrZ8Vn6UP+PpC+XHdWE+EoxX18asuoQYAnuq7rIqX74QIUeEs1daMvj9hzzcX+AMq2ltHsatOfp1TBYj8B9wr9De4lWFVyjPXv9bEIbqURdOvrCUW+qsltmC2xl8Fj/f9hW4jl26X4kbtMDILQY/06H/36bHeWfUhBmXIl+iBoMzrPd/KNhBGeKI+/4AWg17QSGVr+gy4wcJj49A+03Dcly//b5L/N1diJqIpLlHZI7oKjJp59rNyKHPySP7gfn5qW/vZ2HsJpyp/+T724Gr7+zuTZ70BblB0oDp0uj6Hlc6I5CWrAl5iVVfi9W/mXjA+hW5ZW35o2otgIzl38l9IuXBnrPM43v3LFr8EwhMEpdZOLKq+Wr5rbjf9I0rYRTJSJM5rJfJ/679m7Zud73xx31WcoN+00WQBbT16MRxzHeZTHNH/qfH5xKwcgoOs99ZpRyZpU3aZrqzD+rozoi5NyRfftugWyMdO9Z2HFIiCRs7bksSr3Yf6ONIcTH5Odmp9JqtfssPOfW5xwAnd0T+H5mPlPv9Z88qpOQJUzs4+4fJcEvLJ06QXq5NdFnXvYM33fRZhkwgQtw9rlcw+NNyFyOl/ApHvCAMGBZeb76Gp1K+mk5iU5G4bt2XNIUdNjA+rLs9VC+w3Y8kBU70kSxqWXj1kBHpBBieu6LW1J1T+4GxW3oFYdX65LYJ6zIdYaBWAweaafm4tHzjJF093vF82dv40XZU34Ruu1dj1KWrVPd4MjH/r9UPsD1ANp7Ck2jvV5vf5gT+BequBAmYjRKrf0SXlycyUUBiTzv+UZ/NIFGyRCfID1AWMO3TXNw7rmjrg3euVVJXmsZk3dS9AzWbcBSAHbRq78/k2t7aXNBbJcLpgNDwvn4gR22k7KFg8OQEU0TVMFxyRSzemozvPwo80I7OvTywg7PWpZhXFv3hVv2Kq5kVK9w9+094fJJzApf81coTfYTMy6jnKeJorkUe5kz5Ynh7vPJntOShQabH+NKgSHjM1nvOpQ1tEEwPpHMPaSHsfxUBC7vI1aZSrAXYxkFg7XSR72oge1U1Stc90TaFLoroxravAvXx6A0AADwdgjCOGDyRdNHgL90MjypK2CFDRPvX+auoQ9f7fmB3OW+Wg6vzzgKNxlB5064SjPVFJGPIzAAEId1HGD4WPMCQrHm0AAA" alt="Octarine" /><span>Octarine</span></span><span class="gear-pill"><img class="gear-ic" src="data:image/webp;base64,UklGRqoEAABXRUJQVlA4IJ4EAABwEwCdASpAAC4APmEikEWkIaGYDAVUQAYEtQBOmcTcJkO2Bt0hnoZ23V56fTM95b/yVpU52eB/hr9ZH/H63if9+uTrfsOU/zy1v46/RCz4PRP7H/AN/Lf7J/x+CHYkooKvASyMenBys+ItG90ED/Z7kBuVYsxtPKs1PnQ3FKF7WssuBixBhjGk4K5UAZ3sW2hMZsr3I9ACdqovyrs3ABRL6WhcAAD+/LyqX7nS/vWQ9nvLuqezSvgnHglt3U/yk5kgJX0ymMHP8uTaX9a6oCPxi7+ans1bVDf+r9lVnK12GaAwK7EXyBkrUPxhhGhcghFni/7mcvmuJtX4ydIvl3ipkONYwFDlwIMmzFILmKMT8tsGVnzPBT8vVtUFx1U55U4/ynP4g33qLLdN94QqoE8JQ8EKlCFU0W4eI/5np3mJ2rrxGY1kKapB4t8un2TrJurh390OAz2ptKWRt+Wf2U/tY/7vUaKPKM2SBDAiwKTCp7C3asGU4egQ7WJVeABk8bOt8Z3ENLQzT4/4tt8WNZsChZwmum4DcBYhfREHffTCN47Wiv3grEiRYQuwezXJ7QV5EOXx6kj7Us1DAIhpyRySeJv4WuxHk3uCeoU6tkZyvRbWvfNf/EH/80U1U9/Tqaf8s9L+dZ27NGfMa7mjxBd/cPL5n8z3VhN1TIN/LAUsMZu3oyYY7vfg/+zzYhapjkQhH2T3mUJocd/9f4OEUtcD+eVjIWpvYvRK5OD/2CYDZP2TNOrehfMMv4uPRVDRpznll4vZDAT3O2v8vvcNGrjID5/TfMkrivRoDPGG2iETK7T6So3zfH0LQYE+UHOJvNDwqVNFOS/RtD5pOTNHuyWdO3+5++ppoN+ip/1k+nnKa/W9XOqrgG2ZSz+3Qaqz/milZW84Y+3YecesHdfcTuWPULSesBVQoyq6wCoFD0nHPFyUXHNhr+Na2VnLu4sZ/cA6Ybfrs1+/4JHwuK//NPsRcGIGhr23IAH2A/HNf5RP3JMPSJAya2MAdl0tX+A6/JLYSyzOVqSer/52ls/DTHsN17YapOnhBbQUpEXIC+mJdn1KbTBXp3WS1E7c4H80KU877jkGA0ockpJFgCm0c8z/80xMZ+AsVjA+S2aTD3v+pqKFms2z4k6wdMLttZFw7XsC6QoQbC9c9OMSDowX+eu7mHOvOZfLQywjrNkpmptoD45Z0B2FLN9thxY2rmf9B4DRBlVsZQJgJwbRYKowMX3vBC9NwcDFKqCzyXMRL9cVMx2bbLFVqYk8qNacjD+8kFNie9org5hF8+IQqv+esb0YyQd20aF3P0/K3NgPknSeEQs5EqjHFS41IwWwI7Knv6c6xBmib1oPZDfJeKcMY75t+YGFiv3Fs9GCN5hfbKdQh4L3s4tP1MGj5JN0ieJtLl0iOABn2raA19fR/9XvdRlJ1eBlhkDOt5nAlV9qNVc22Q5WMjFst1pHrI5x7PoGwa+DTn4yzZ3Ok4Jin+LgPhVuDD5P9FIuDDx5dQzXlR6D+DH1rh3Cb8bzojZ21cxqJG3S3UtMlASEtTO3M9LZS135P21ldX++j5foLLTwAAA=" alt="Spell Prism" /><span>Spell Prism</span></span><span class="gear-pill"><img class="gear-ic" src="data:image/webp;base64,UklGRtwDAABXRUJQVlA4WAoAAAAQAAAAPwAALQAAQUxQSCIAAAABUOS2bfP/R2fvtLeiQERMAM3jMCy4Pb5/+H2g4wH3OlgGVlA4IJQDAACwEACdASpAAC4APl0mjkUjoiEZWk8wOAXEtgBajergv+O473naOw+PGw2225A86rqXt5Bn1/J77ElE0vP40rNGf+PH6g9gndAFsCHppdF6P/sG5oBlemozT46187BFo8uXUl1BjCej/H25WnqHLshjz8x2dSIFIH17Ug6eH4+ecuoGGYEUP2s0K7zxCF4AAP7jJUfl50zq9TO0h0q1hc0T8AcvasS0oQhjJp9YfjBEGmN/1v/8vV+LUMrdcG/fldkO+XGmqX9/Q170AQLvfno3GNNZ1hQxTXyd1dTAT+eS8m3+i8y6zdikOY4P+Y1zgSTSKrXNEp4fRDde1yGrVq0YFPxCdwp9nCGPNNj6xdgBhE5kAL92xrJ1XQQ23wK0ItFuWacTh5EoBfHdb9pYTghzta9msjX0ngM/HxYlQcI4/pEuevyEhQYhVrfVecQn4fyt0xYawJck5drIdUTmWd73FPlCV+m5neTrWG2/WcD053DUqHbq+AcvNMw13EQG0jplig9eaz99GFW3MfZriflcJf3EDM1Yv+YpRn3NC+wURCu/6H8jdynOlLF1KpFvgTjULqLSFmadI53TlaNAX8Rq9ykpRxtXg7SgJRuJm4IIuBR8d9+83zI7dYNcmvtkQaFHNtGgu6AtZrn2ierhU176xKRp5QXjX4alKeX5lbgjXxj7tePZ6PrI22X3RJA+F/u1GduUNG9JrenrkpUTqbOHZWPjpvB6W2LCU/cuc5Lh9imN/ZYc5Gfo3k6T14ZDrQMTV1M2QPRM8RuN5nGkmupn/mjuS432Sg+iEk6Nv+mvIdDdRBTa5+heNnpQu93LRQbZXUSSKV6GTPMRER7QPyDRS6CgxDqklsTD09WeDh9IR9GpGIZxoQzVSchne2/fEtjfXUNxylhr0KHb+Tdp3uJXhkJ17RA+8Qw9hb8hTYq8YcKGmNY8CtsCc97oV7u73X4VdPLERrVQu0pDAZhqDYTbZUr6O7bkbrnbdo4yuu7D4GOFuFkIs8TFHbEa8FurCU+651TQprZPXJq90sBJvfK/O4MOWeNZd7olUMhKgn/vCHepwGCIJw5n7NPbPtwHCgmIWCJvz/VzRJQbie+t6XtK55CDm31+9ogPNo85s/3c25Vif7O+Ah3HA1399stv26LNbcpZrNjgIG3C1bV7rL50UpwbzEyTpv7XyviWH+ez83xEavz1J7YkfQvz3/kOaATxQAAA" alt="Parasma" /><span>Parasma</span></span><span class="gear-pill gear-aug"><img class="gear-ic-sq" src="data:image/webp;base64,UklGRsYDAABXRUJQVlA4ILoDAABQFACdASpAAEAAPmEskUakIqGhJhqrsIAMCWoArk8TCSSQKv/neApL1D4wpTcVfZp5872d5c5kJtFrM7/7Hlr+nf+p7gn6udZ1aSXzIssUoiw4tFgYZbNCzEiLpo62baE3vCCsAr81QBGt0WUOJ51MQmEZBQkMt42GyElsxrPtl3j4pqmwbt77flWi3ZSWEep3mosPzWPpprtUbPCL0+pBR50HspvpDlzhEqAA/v+5y9xHZNYC6HZSSxTzBLV5Wh/Kt+A/5cjX99/DWXc2gOqEuaC9zwl2GXzNcNPlgQglcjmrNgcJ8j3r00rcim1K1IRMUKUJ300bUje2Xab1KGaeE4HfNuVHM6HmI/MwBwNhEQV5pvpxGpu3z1LXT8lNWtlT2cBmss+lgSRWZ/MAPA6wQhMNIYuqawFxFzJv5sKe8FwqElFQdsv9paxT+XPmWsDngCe3U3/meN3LetR3DpHwDTv7w4a5h/AjBH91dcMXFGLMq0RCwlW1f6kHrTQTelofelSAomqGFSjAqhDJLZFu1VgFJztDol9MyLqA2Wue++IBYPoubnvigxgaTI2qzF8n/wA9QCM2651T14zSOnqyPOCeuIkl59Ay3COeZCSafNESassfX47VOj4a02LWedg7Kuhc/OVWMY/sNMN5qqUhMKZ1EK4vzP5kgYbqUyLribmNiJWyAZUiKFIw+FWPWgCIIsMu9rCsOclCOnvojZnFoUKiBLZwwePXsdOuge1gl5l1lXfxMSD7oeBuen69fUzbW6RezC7HDQZWdDVZPoMkFp/Bu9TRMJWNN6zfZSLRDdL8hoFFVZ+9lOwR7hfV7/mXtrDT9fWkjUn/rSD4ovg0VLQ6/B5r5WDdtbPJCLr/I692YYTCFdTqDsSi49lkfy4iwwoX27DLEUK/80MNwS1MivY0R/f3k2kt98HgwMeXyaZEx+q9GpSUgtHo3sVwre7lTtUAQOWePtc9n3uDUEr5fyGh3teahugwEVcDuvCymHiNWobRRlwnkJ83T/sET4wD8+QvPHeRcDkYVrB3ZH2pKbx/nkFsk729V4jfcFlQUVUMz8WufK/BlL2t1bayf78D5D2YgF0wYmwtyJVq7r8BS4Qz6KYkHFTWu0Q/VMVmSG0C5QOFhD+31/kwNJ6RjhyJ1pADhbT12ZmWjJ8CuLCaVqjormgcUjt11bAcjMMLooHBKffvW7K6nWRsAI7e+S7OH9ljjFm5nuGH1Feos5sTkncY5u4eDqjEaO8Wm6ywC7K0I7JP1JIYAAA=" alt="Item Base Stats" /><span>Item Base Stats</span> <span class="pill-sub">~68–94%</span></span></div>
+      </div>
+
+      <div class="force-card">
+        <div>
+          <h3>2. Force Carry Spells (Ability Snowball Bias)</h3>
+          <p>Every augment you already hold for a hero spell adds <code>+0.25</code> weight to future rolls for that <strong>exact spell</strong> (kicks in from late Act 1 and scales up to <strong>3&times; total weight</strong> by Act 3). Hold early White augments for your carry spell and avoid socketing filler spells that dilute your bias.</p>
+        </div>
+        <div class="pill-row"><span class="gear-pill gear-aug"><img class="gear-ic-sq" src="data:image/webp;base64,UklGRuoDAABXRUJQVlA4IN4DAACwEQCdASpAAC4APmEskUakIqGhJWwAgAwJZACxH18FMS/5q8Aclcdz3154D0Ibwn6AHTET5fnxBzOA2cJ1vjtv1mo7FQeJYZ40YqhCmU/brepv+TqmOvBf7qqz9aJ/I1t1R+saP3/lOEk6J6yYR0Gih6bDh8luizD+s9821amEFF+Pe7c6f9urKkkGJkO9X1PU+y84aYAA/v9kAHI2+kUfVgFeLnc88uUzDd96nxmneO29Pr5CK7iMYJh8ZmBxOcEh/53ZdPqD/7YdlVIedrQF8Me/tTpxtcNU/YW5mLxI58nf+06u1KLUcEmYBpO+Ptep6x1y4lNolAzPjmB5455A/XM3eeVywawdfCWj/SZ6Oa2g5vLgr/huwtHMgPDmIIRpfeCEeQgVkJBh0x/XHyZ8OtVTEilBsw++qlcif7jREk2WY75u0VZ7Yvm0S3VQqaPHIjz4g1MKuztNmWwJvbEXqBC0mccP5GZVwy3jwhGXmfFzp5TWi5vCo/t11u9l748u8TqJN/wOI6SkBBHqIpEuwUUTKzumDBVfMzBYwMlqExI3kNTPCznI+KgTfDkdquE/q9vwu09YT01Xwn60xqLPxgIJSeKSWpHbnkelMpNIl+utRxEdxQBYG8uF53G1AtEGPAdPSt+HPYW6h9p6afvNHoCzsCSATs3Y2pfVOhwZ4Tc2NfyLUKgZMPl4MAJfD7kxumy8d2Ee7R1qA1hLhHdLhQocX6e1vQIEkt0EQcgoMBZAbWjR8YPOUgVB5aHF5GaPVqElOrzT9G2bYXK3p8g9vbrEg9vNvZLdzQtrXbhHaiZ071VnonrCl37vCNJKvTqQa0DtdMIbYByGUo4U2JNQKMigx24JLn+dklkm4fAbx+/xx1sGTRQG4ZtEn48wBP81myFDIdj+WrDwgf57kqQO+6SDJxchPXPKJshvv0Z/Tzt/og0/zHt/RrL37Kk1NeSRYoj3U1Vo1oYMNHJzHn5x0ThS5H505EImVIo0FQl7emIOD3vFkIz81g7zFU+urWeczhHey/hwIZwPDZEXFDzeonC23fz64RYo0lw1zzMsjzmqKwT8W3qYk0R/PADUF6bGm8axBz/e4+fHypFevMiZhrL92FEIeYa/IfBd+lYZbHxBFHWbnFUOPTFJ2QCYjF4wcqsR4CQfnHGcH5jJO7y0ieU67Ivz30VYfeLAuoyVYZvMi86wVLKs6Ap/5iZQ8T+SxP78XwXINqKQdLTJhhmxVnEAHOvKXFh23hM62CruxdWodT55FQdOuX+q2Lu0F+H2cr/oEeuqOD1QvnrUBhLgFilda2xyWXz27IQAAAA=" alt="Hold Early Carry Gems" /><span>Hold Early Carry Gems</span> <span class="pill-sub">Up to 3x</span></span><span class="gear-pill gear-aug"><img class="gear-ic-sq" src="data:image/webp;base64,UklGRlQDAABXRUJQVlA4IEgDAABQEQCdASpAAEAAPmEokEWkIiGWCq5kQAYEtgBkKftzpx5XRcT5w6N1t2fM70Rd569ADpTvIzpnv5fiLXQIyLnt+qfYD6SjTpXSgWstYrJn52c9DgV0bKgEPUOfY5f2Hy1dIT5sWkcaXQo0/Pn3TX/PMW9Dwek74PggFZOInTvrurXhJWT/MTMDWbVTvzlK1+dTxAAA/v6lNxzEJ4PxpFzPlmDXRPXlz7H+djsgZRUi3r/Ev6MhHaxUUWNBHMaY+csjBWQy360Gp2B6zhcl9Cv5K/zz3v/nEvvucBErni8pBh6dTw3lBSUn9ObehL+bwBCWUUjplaG2EKNb9gLNl+n/PcJIPsUckGXRk6FT0fJXhaGaNsQX4nvnnvopumK39SWa9dGJL/JtTftXSfW7QMT0ji2PCNX+LRncrgA1z2BuqSbVc2/5T9u3fjJHxRmo4bF14+dnUReFl+Vbd+l4pp03bSIB99/RSUVnrJwh4YmCoc4Tv9P+v/DGwh45AkRAlBZ3s792ZzSu7bBWq7PTNmuGnubwOUh0x/epSDcPZcIQCHlQyWtp9KwzoBe+7r2oOocL2GLRLYnw6Op/55XMZFZg96P9DPQ3Bib086jdH/uPRKwIg/zlerOk8XbsIw8tPz/M5KgiERGtiPFbNrbzvyWWm7IuX+dpxSydwZtgSjUZ3s5h0ImcNSzs5ZQUIFj3f8srhDFvFoPe45oxo1sLQ3nE2t6By7ktWhN2doU8zbc/XR3wlyfl6hoayFemW/5KGrrlwSGgKil7yefd6x2mq9TSeGWc7AB3cZKiiXVWQ4j3sQDJuNHNR3dRK8rdouK92NBjqEdIbsG5FoSWfCsL30aUuETVad7tDnpTExXn3KufWne0r4ExCrolHtoNTrHqh83jUaKRgaUgQ1CVv16fdlPd1+wImvH7BFnNOztn72BDvh+ReXj+vB+RSDGKriwH7s6cO5byLjn3eGpYR4N1YzmJ8+WcB2099a9eVwB7EQUXs13RfY7MpAD9yqhIp/MW2ARkROpBQxElpGraL7HHf05XXDKD8Sa/hWC1bcPXQOnuYvPLEGaAIKLgg7ESQJoAEJwdeGcKI0tF1P2HVcbKoiAgiTaJ4el4AAA=" alt="Skip Junk Spells" /><span>Skip Junk Spells</span></span></div>
+      </div>
+
+      <div class="force-card">
+        <div>
+          <h3>3. Force (or Block) Shard &amp; Scepter Augments</h3>
+          <p>Owning Aghanim's Shard or Scepter unlocks and boosts augments tied to that spell (<code>1.25&times;</code> base weight + <code>+0.6</code> bonus, vs. <code>1.0&times;</code> normal spells and <code>0.5&times;</code> innates). Rush Shard early if its augments carry your build &mdash; or <strong>delay buying</strong> Shard/Scepter if its augments are weak and clutter your pool.</p>
+        </div>
+        <div class="pill-row"><span class="gear-pill gear-aug"><img class="gear-ic-sq" src="data:image/webp;base64,UklGRuIDAABXRUJQVlA4INYDAACQEgCdASpAAC4APmEmj0WkIiEWqzbYQAYEtgBAtZ+/WvMxtT903sAmULvb37i//j765vOk/H5i/aZ+umG4lriP0gWPT0PM/71X7A/6zoPKLht+P98kJaOZbsyxZ4RjNtapsq57LKHqBPuHxbzGHBkTHKMUZ92KPR7f9F9lLUw7BJmIXEsZpJTm+q19xtsaRoXMEl/Qn1jnPhsR3ioAAP7/nY4bSNH0vGzWeFJa2HHSiYxXKNQqwGDho70rv8p5Bu5fEayn/S3ylqr7C9mCQ3dqyKsw3Kz2wQBcuDjPOyuLW969MOjYKcJUecBZExAhIUKEuxTe4MNOUEPr9dZmTCeLv7/zEHKd3GAvuGTQyEd6wW/mOx4OAx+w1/kYFz/UxV+EKOZXTThIXIPt18aJPg7wjVPvKsG7NN47VG22t/z+n29zKr3JNz7680jf8wFpP8W5qJrESpG9rdiMjqNpbdCVBMpxF8UmnQhfI9HG33S5Ao1r7tCiXTSCBshhNc3xbX3EPRx68x6RopsSPgD+eQuJUScwpI6tHtZoavNqhY//DN+iYfHu8+fvHlO3NViJGesRnUU630uwV3gZ/jc7izmt8klVySpEkd/58GxG23AZ45Z0eJMK46wVbQsjcVCvCKRly0F8Ju1+0fN9WlSFYmVi9qxMckRit/Driibz9FbxQauBbrKtdMUiv6Vr2Vea9xSc7vcjGom3lrD6wN0WOfrPfViJauhGyU5ZHHC8ybetaDJJsO4eH6bAqEnJS9PI8cz2aCOjC31E3jGnnw8hcIaaOUQ1bCC7IglEID7v7BSQZ/VMLmiP8cVXQmAe+GrEUi1gTigyMxWCYatNv20hK8dLnHRZa904Gf9/q2GWeztKlR6Or9EIqZqpkg0u3G2oLqRGVGBSyuT0OgmXWt6cNGYCVYegm7x1LtrD63ksDfhhDkHV+kz1ZGIcCYnfCEc9bePSSjZnwIS5hYC9EBDmnjvGBN52QZcSv1JK0WvytmuWLhK8MdFPZEzM4prvrMNq1c1731rAk5ssx3EG+S2N/0sUcYWIHgFsxMXtGGLmQz/vxDVagnaWgjxx/ufpJ6+4OHShnyFu/bMHRbt4wAe6zP6vrLqTISg+2QV4epB9AbmSnVbRXsO3uPB9K2vBzWVPbz3xo8K30H9/Pz0QNCPndYj3tnJADP8Ijt3HJgcB5zhWehUiLiOvWYE9HGjNDnT9qLZXWpGB7a1V+UbgcT/4npyaXIDGYMwUiUSTqfdzxQsKcdnziydLeibSzvLcOB4DeNYc34BFfpZYFNFpA4CqBbcLJAP4IAAA" alt="Aghanim&#x27;s Shard" /><span>Aghanim&#x27;s Shard</span> <span class="pill-sub">1.25x + 0.6</span></span><span class="gear-pill"><img class="gear-ic" src="data:image/webp;base64,UklGRogEAABXRUJQVlA4IHwEAABwFACdASpAAC4APl0ijUUjoiEarP0AOAXEtgBOmaX+49s8zGqP338C5P3Ac24nmO6JH+c9IDqKPQA8t32Sf2+9KqmPrdqMFb3qR2ee+paoipYdW/n/2M88X097AX8x/rv/S7FvpADByjovscx2FTOck0OGBKxxmtd0oE+ZhPx+QpfyjuUAOaokvlGgZvZqY5YZqXzVJs5OYVRXwjjf7xg7QIzYlCOHeSveiy0AAP6zL/NP9/+tQNAQ18UrVnvzDO/D9cyUFkk/UJRodcKfBPfjCuwTJljCzotvSA4mhIc2WRtyW1/+Ye7y2/s08GcSuj0o412rX8T9IWn8KHbFY6vwtDH+4xR77TlgVjer6hQKg//oeX3jhjCT/IsuTHk9UfT86OqZS8A/+XQj0v8J6J/6EYFmv5T1YQ0saOA4OoKf004xYNzmwc+B/T2TrxS1lQ/x2feAn6YyJ1b1dip7BweKIKmJrUmKBIlfielREp48z/Q50TFzAiiQBhcK3lazBpsRiI5IcrbHxVhKx0gmyXmz2pEfnFexow/1Nay/UHhvEPtimICQT9dqEfRX58yYwQRzVXfdjvWOP5sNduGwGhcgX5dYJgbeqxOZc/qCv/4bUJ+v/ro+WwP8/kCvkztUh0x/H14/8/O1PrTUFwsNzUFwPtpm1sdC/u5O312LF5s3681x/o0TALGVyOtHPp9UQcHwH+42VFc3tAa7SzFQJvwoCr5+kjnmbAj2Q9TqUGI8cZ20iL0Z0WQuffxUN/62opIBisbcHtxoyZjXUc+9xqe3XGPzjMxc7ggF9n+GAY5Cbd/82lFHorYoEiQ1Dlqs0YahQjb910+zUqTivX0kZHzHfk+HX0Xi9sswoxIxR0Z8Iy+Yqc2CgFGDB8j8GeExwxGcDJsHjl7XaiJAk0YqhZb/zOF8wXS8AoOIpAYAHiYj91+232pn9ZhOE/R9427vvqWGObGDZqzJlk36QYGKXDKKe07VO1UmcvlLedRDNTqdTsunZ3ylYGVmRmlNWxk9t/xkjhdjDBMtIGC14zEaHF6tZwrd3t7uIej6yyHG8N8G7Nf+KgurHDeS7cP98AuVdTzx5g7skVerfmDPzRxV1Q+ERzOcPtF/ueegDeVNz55P3SuNDUhwgvsoHkMuF1NpYa+orcJ/pghcQI4/2P88P+bU7MyUOKtT45jb+ki6L4zFfuY7V1haRmYc03l9R/+//8eIQ+9bCfJPnt2eJ605ZZCvoOnO9PRveTLBfYvndyyCtSXEe/JMrH9JHjAiv+b6Wh2zv+3duj2bu/FTYSWFI+beyuT2XPfavtWCfrv3zEFm9PrByG4o+YHuOtTs6rhb0+2hfKRIpGJQzO2i8CLxbDquMh2tW632mD+MnnTElIOPPfTHhDTNoRKzuO6ogU9Wcp98EuiH4GubLCLPGg+8rVzquPXVRH5/CdakjYi6jyc4uMJx62xNLbsYI3WdtGDbqFVcponGU7Y0lWrXQO71yy8od0gqKAgQhBN+cJH8MZIPtqmIHYn+QopbcgAAAA==" alt="Aghanim&#x27;s Scepter" /><span>Aghanim&#x27;s Scepter</span></span></div>
+      </div>
+
+      <div class="force-card">
+        <div>
+          <h3>4. Banish Junk Items (0.05&times; Affordable Skip Rule)</h3>
+          <p>Leaving an <strong>affordable</strong> item unbought slashes its future shop weight to <strong>0.05&times;</strong> (95% banished!), and any seen-unbought item drops to <code>0.5&times;</code>. Leave unwanted affordable items sitting to thin your pool &mdash; and <strong>never</strong> walk past an affordable core item without buying or <strong>Locking</strong> it.</p>
+        </div>
+        <div class="pill-row"><span class="gear-pill gear-aug"><img class="gear-ic-sq" src="data:image/webp;base64,UklGRqgDAABXRUJQVlA4IJwDAAAwEQCdASpAAC4APmEokUYkIiGhLVM7aIAMCWwAsR64sDfDfi77Aldfx+2Om/hgeIpuAN0A/wHUT7yB+y02sfAJeVM98iuoN+qv/BWGWmmUOdTTKxG7r49beL+ftaGilGSxlxIs+lp1G0S/JF1aNzQ2/kfX2Bw9EiK1BqubyLGffbq79R5/U6HkXSSbncvEEcwgAAD++3hmBlbVv9c5dKD2Kr/9FJVG03m4Et/+ZbCN0SUao6IkD80pnIK11jCm/n66AsfRSw+UJh1nh8ULXJ8kAdvru7fRXTP0HFzW3BUF38ZFnsDDzSWfEkc3ucrsnySS3D2LI/d/OAd9JrFWcu+5o7x3v6KpfB9x8cEGuvPgDdvWEOLMZurpxOWoVxjcZfFf8Z/DPhylJcOf2+wkVG/2p/l+KxWbvAwrIvYtr9JTBtx/bPWHvj/4J1clp3rlmFVm/4Yi1c9FOFS6jZ+zwxt2+YE0wR86zFk6HaS2wAIuEeBqhl8Soih60/5teM6a1Q0UqoqXk074dik50Zv1HNsfAI8fGt8IzhnSXUSLcm6ZTX3Sm7eF3lqPio90eGTcbH2dKNROT+VsoEVjyIjtCwIH1rOoEOHu/Hy41MWQ9pVELbeeytP5sLlk0kfPiQud4+g7+ADyinXPbKBs0xwe3LpSbeZdxzpYQDQoMZ3F+Em+DjP9ZXD9o/lwL2M6Eg3VmCSBvf6ccSNn3K7XuB4jUAMBs5fMjxur/LYAKI3vHqvSvkJU5/Pl92gZAHHizWJ86niem7rg7XTYt9mKEO0eIRZCo8rchu5z2l1XOaBuyZHjC4vwYJDEuYhWS3cKAQQSD5KwI3SZYYhvH7Vf4eEd0F9JyjvAtMz73gslz9ZIY0uVB3I//SWXA/mhQv49exakc4AIvVU+bTVP8WcNc/xEByUxJfchXS4vYSrHa2HztP5RZbVK0x9Ja6TeVvY125pPQ6kmP8W1q7INpCHrD7TbiB8ichFGrd7BCNCh6VSSAeKj+ZmTjLgbY4IeWRvlsDHK2ifVC0w5L7Y4nK2yUp3RV4NYLpMm1e7EKivDlAOMdqwUnEyPwofvVsYeqeWJjI5QVl/N8URjopc+8OB8+yCTkAm5WQbvKDxw/s6hxrWDrXDRxJ93Gv4O/hyJPHbZr6USfVLGY4+YX+1r+GVlqnTF9Y181/1jwSYdkxIQ5EZAmpvOuAiAhSDbdPLr2YdCtI84zaR1XBorOP8WnRC8AAA=" alt="Skip Trash = 0.05x" /><span>Skip Trash = 0.05x</span> <span class="pill-sub">Always Lock Cores</span></span></div>
+      </div>
+    </div>
+  </section>
+
   <section class="panel" id="run-map">
-    <h2><span class="sec-num">03</span> Map of a Winning Run (Act 1 &rarr; Cogliacci)</h2>
+    <h2><span class="sec-num">04</span> Map of a Winning Run (Act 1 &rarr; Cogliacci)</h2>
     <div class="run-map">
       <div class="stage-box">
         <span class="act-tag">BUY PARTS</span>
@@ -738,8 +900,134 @@
     </div>
   </section>
 
+  <section class="panel" id="boss-cycles">
+    <h2><span class="sec-num">05</span> All Boss Attack Timings, Cooldowns &amp; Phase Triggers (Act 1 &middot; Act 2 &middot; Cogliacci)</h2>
+    <div class="boss-tabs" role="tablist" aria-label="Boss Act Tabs">
+      <button type="button" class="boss-tab-btn active" data-bpane="bp-cogliacci">Final Boss: Cogliacci (Phase 1 &amp; 2)</button>
+      <button type="button" class="boss-tab-btn" data-bpane="bp-act1">Act 1 Bosses (3)</button>
+      <button type="button" class="boss-tab-btn" data-bpane="bp-act2">Act 2 Bosses (3)</button>
+    </div>
+    <p class="small muted" style="margin:-6px 0 12px;">Values below are Puppet King (Ascension 4) cooldowns, cast/channel windows, escalation, and HP triggers; bosses pick among ready abilities dynamically rather than on a fixed script.</p>
+
+    <div class="boss-pane active" id="bp-cogliacci">
+      <div class="cadence-note">
+        <strong>Cogliacci Cadence:</strong> Abilities <strong>NEVER overlap</strong> (he finishes the current cast before switching). In <strong>Phase 1</strong> he waits <strong>~1.0s</strong> between attacks; in <strong>Phase 2 ("The Encore")</strong> downtime drops to <strong>near-zero</strong>, Wheel doubles count &amp; spawn rate, outside healing is halved (<strong>-50%</strong>), and Bounce balls leave <strong>900 DPS</strong> fire pools. <em>Unlike Act 1 &amp; 2 bosses, Cogliacci does NOT gain Eldritch at 50% HP.</em>
+      </div>
+      <div class="table-wrap">
+        <table class="cycle-tbl">
+          <thead><tr><th>Ability</th><th>Cooldown &amp; Timing</th><th>Damage Type</th><th>How It Cycles &amp; Escalates (Puppet King)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Unicycle Charge</strong></td><td class="num"><code>3.0s</code> CD &middot; <code>1.2s</code> cast</td><td><span class="dmg-tag phys">PHYSICAL</span></td><td><strong>2,860</strong> impact + leaves <code>6s</code> <strong>650 DPS</strong> cloud &amp; <strong>1,050</strong> daggers every <code>0.15s</code> (<code>6%</code> HP bleed). Speed &amp; damage grow <strong>+4%</strong> per cast.</td></tr>
+            <tr><td><strong>Whip</strong></td><td class="num"><code>3.5s</code> CD &middot; <code>1.35s</code> chan</td><td><span class="dmg-tag mag">MAGICAL</span></td><td>3 cracks every <code>0.5s</code> for <strong>2,900</strong> Mag + <code>1.0s</code> Fear (cracks widen &amp; scatter further every cast).</td></tr>
+            <tr><td><strong>Wheel of Wonder</strong></td><td class="num"><code>10s</code> CD &middot; <code>2.0s</code> cast &middot; <code>10s</code> chan</td><td><span class="dmg-tag pure">PURE &middot; BKB-PIERCE</span></td><td>4 waves &times; 20 wheels = <strong>1,900 Pure</strong> (<strong>+8%</strong> per cast; Phase 2 <strong>2&times; wheels &amp; rate</strong>; also triggers ~<code>15%</code> HP). Destroys summons; <strong>no safe bottom edge</strong>.</td></tr>
+            <tr><td><strong>Spotlight</strong></td><td class="num"><code>10s</code> CD &middot; <code>2.0s</code> cast &middot; <code>7.0s</code> chan</td><td><span class="dmg-tag mag">MAGICAL</span></td><td>Outside light burns <strong>~160 + 39% HP/s</strong> (2&times; summons), cuts healing <strong>-50%</strong> in Phase 2, &amp; hooks <strong>2,400</strong> Mag (3 hooks). Radius shrinks <code>2.5%</code> &amp; moves faster each cast.</td></tr>
+            <tr><td><strong>Impalement Arts</strong></td><td class="num"><code>10s</code> CD &middot; <code>2.0s</code> cast</td><td><span class="dmg-tag mag">MAGICAL</span></td><td>4 rotating waves of 8 daggers every <code>0.35s</code> for <strong>2,600</strong> Mag + <code>5.5%</code> max HP bleed.</td></tr>
+            <tr><td><strong>Bounce Attack</strong></td><td class="num"><code>10s</code> CD &middot; <code>2.0s</code> cast</td><td><span class="dmg-tag mag">MAGICAL</span></td><td>6 waves &times; 5 balls = <strong>2,300</strong> Mag + <code>0.5&ndash;1.0s</code> stun (fall speed <strong>+8%</strong>/cast). <strong>Phase 2 adds <code>3.5s</code> 900 DPS burn pools.</strong></td></tr>
+            <tr><td><strong>The Box Summons</strong></td><td class="num"><code>10s</code> CD &middot; <code>0.5s</code> cast</td><td><span class="dmg-tag mag">MAGICAL</span></td><td>Spawns up to 8 Caskets every <code>1.25s</code> (each steals <strong>1 item</strong> until broken). Respawn Boxes start at <strong>38,000 HP</strong>.</td></tr>
+            <tr><td><strong>Weak Man Tonic</strong></td><td class="num"><code>10s</code> CD &middot; <code>0.5s</code> cast</td><td><span class="dmg-tag mag">DEBUFF</span></td><td>Shrinks target by <strong>-50% max HP &amp; -50% damage</strong> until teammates break the Tonic Vessel.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="boss-pane" id="bp-act1">
+      <div class="cadence-note">
+        <strong>Act 1 Bosses (Stage 1 Finale):</strong> All three gain <strong>Eldritch modifiers at 50% HP</strong> on Harlequin &amp; Puppet King and are immune to stuns/CC. Remember there is <strong>Crumpy only</strong> (no shopkeeper) after clearing Act 1!
+      </div>
+      <div class="boss-cards-grid">
+        <div class="boss-card">
+          <div class="boss-card-head">
+            <img class="boss-mini-port" src="data:image/webp;base64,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" alt="Pugna Automaton" />
+            <div><h3>Pugna Automaton</h3><div class="boss-stats">12,500 base HP &middot; 4 Arm &middot; 30% MR</div></div>
+          </div>
+          <ul class="cycle-list">
+            <li><strong>Nether Blast (<code>6s</code> CD, <code>2s</code> chan):</strong> 5 blasts (<code>~475</code> Mag).</li>
+            <li><strong>Ward Swap (<code>16s</code> CD):</strong> Swaps with a ward; every <code>100</code> dmg taken shaves <code>0.2s</code> CD.</li>
+            <li><strong>Decrepify Waves (<code>22s</code> CD, <code>2.5s</code> cast):</strong> 3 waves of 10 bolts.</li>
+            <li><strong>Summon Wards (<code>32s</code> CD):</strong> Lasts <code>60s</code> &mdash; focus wards down!</li>
+            <li><strong>Life Drain (<code>40s</code> CD, <code>33s</code> first cast):</strong> <code>10s</code> channel &mdash; <strong>deal <code>2,000</code> dmg to interrupt!</strong></li>
+          </ul>
+        </div>
+
+        <div class="boss-card">
+          <div class="boss-card-head">
+            <img class="boss-mini-port" src="data:image/webp;base64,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" alt="Tidehunter Automaton" />
+            <div><h3>Tidehunter Automaton</h3><div class="boss-stats">15,000 base HP &middot; 4 Arm &middot; 30% MR</div></div>
+          </div>
+          <ul class="cycle-list">
+            <li><strong>Anchor Smash (<code>5s</code> CD, <code>1.5s</code> chan):</strong> <code>240</code> Phys + <code>-25%</code> attack dmg for <code>6s</code>.</li>
+            <li><strong>Gush (<code>6s</code> CD, <code>1s</code> cast):</strong> <code>575</code> Mag armor-shred nuke.</li>
+            <li><strong>Dead in the Water (<code>12s</code> CD):</strong> <code>30s</code> anchor leash &mdash; stay spaced!</li>
+            <li><strong>Ravage (<code>15s</code> CD, <code>1.7s</code> chan):</strong> <code>500</code> Mag + <code>2s</code> stun; dodge with Blink/Force/Eul's.</li>
+            <li><strong>Backstroke:</strong> <code>1s</code> reposition wave (<code>415</code> Mag).</li>
+          </ul>
+        </div>
+
+        <div class="boss-card">
+          <div class="boss-card-head">
+            <img class="boss-mini-port" src="data:image/webp;base64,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" alt="Lifestealer Automaton" />
+            <div><h3>Lifestealer Automaton Duo</h3><div class="boss-stats">2 Bosses &middot; 8,500 base HP ea &middot; 4 Arm &middot; 35% MR</div></div>
+          </div>
+          <ul class="cycle-list">
+            <li><strong>Swipe (<code>2s</code> CD &rarr; <code>0.5s</code> in Rage):</strong> <code>260&rarr;460</code> Phys slashes.</li>
+            <li><strong>Rage (Triggers every <code>35%</code> HP lost):</strong> Lasts <strong><code>6s</code></strong> &mdash; <strong>kite hard</strong> until Rage ends!</li>
+            <li><strong>Open Wounds Leap (<code>10s</code> CD &rarr; <code>5s</code> in Rage):</strong> Heavy chase gap-closer.</li>
+            <li><strong>Infest (<code>18s</code> CD below <code>50%</code> HP):</strong> <strong>Pierces BKB</strong>, <code>3s</code> host, <code>750</code> Mag burst + <code>0.6s</code> stun; also infests partner below <code>30%</code> HP.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="boss-pane" id="bp-act2">
+      <div class="cadence-note">
+        <strong>Act 2 Bosses (Stage 2 Finale):</strong> All three gain <strong>Eldritch modifiers at 50% HP</strong> and hit hard if you disrespect their empowered windows. After beating Act 2, you face Crumpy #2 and enter Act 3 (<code>200g</code> rerolls).
+      </div>
+      <div class="boss-cards-grid">
+        <div class="boss-card">
+          <div class="boss-card-head">
+            <img class="boss-mini-port" src="data:image/webp;base64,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" alt="Sven Automaton" />
+            <div><h3>Sven Automaton</h3><div class="boss-stats">33,000 base HP &middot; 11 Arm &middot; 30% MR</div></div>
+          </div>
+          <ul class="cycle-list">
+            <li><strong>Cleaving Strike (<code>4s</code> CD &rarr; <code>0.75s</code> in Ult):</strong> <code>1,365</code> Phys &rarr; <strong><code>2,730</code> Phys</strong>!</li>
+            <li><strong>God's Strength (<code>30s</code> CD, lasts <code>12s</code>):</strong> Kite the entire 12s &mdash; ends in a <strong><code>1.0s</code> self-stun</strong> to punish.</li>
+            <li><strong>Cleave Wave (<code>6s</code> CD):</strong> <code>1,715</code> Mag cone shockwave.</li>
+            <li><strong>Storm Hammer (<code>9s</code> CD):</strong> <code>1,090</code> Mag + <code>1.6s</code> stun (<code>0.5s</code> self-stun).</li>
+            <li><strong>Warcry Orbit (<code>25s</code> CD):</strong> Rotating shields around Sven.</li>
+          </ul>
+        </div>
+
+        <div class="boss-card">
+          <div class="boss-card-head">
+            <img class="boss-mini-port" src="data:image/webp;base64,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" alt="Lich Automaton" />
+            <div><h3>Lich Automaton</h3><div class="boss-stats">35,000 base HP &middot; 11 Arm &middot; 30% MR</div></div>
+          </div>
+          <ul class="cycle-list">
+            <li><strong>Icicle (<code>2s</code> CD):</strong> Rapid <code>1,350</code> Mag casts; <strong>Icicle Bomb (<code>8s</code> CD)</strong> fires 8 shards.</li>
+            <li><strong>Ice Spire &amp; Dead Man's Drift (<code>12s</code> CD):</strong> Break spires fast so Chain Frost can't bounce!</li>
+            <li><strong>Frost Shield (<code>12s</code> CD on Puppet King):</strong> Physical barrier + AoE slow.</li>
+            <li><strong>Chain Frost Linear (<code>18s</code> CD, <code>2s</code> cast, <code>4s</code> chan):</strong> <code>1,550</code> Mag lanes.</li>
+            <li><strong>Impending Gaze (<code>24s</code>) &amp; Hypothermia:</strong> Pure freeze (<code>1.5s</code>, <strong>pierces BKB</strong>).</li>
+          </ul>
+        </div>
+
+        <div class="boss-card">
+          <div class="boss-card-head">
+            <img class="boss-mini-port" src="data:image/webp;base64,UklGRpQFAABXRUJQVlA4WAoAAAAQAAAAXwAANQAAQUxQSBsAAAABUBxJUpJ/vOcCJLA/LCImIBf6778NouCRoQcAVlA4IFIFAACQGQCdASpgADYAPlEgjUQjoiGZW27MOAUEswBb9bkEr+M8zGtdwQO7C826vmM81rTed5jn3fPv8emCHD/ybbY30ogHf+z0bb+YXvTIde+EW4Lkrf2SYZDlQsR/1T0kiAO+NFvvuXvQVt6Piu9flf7TY5dTk6DkhdVMn3PR6/Nm6V9BPHLz4dC5kSZ56CG3Xv5uiMneHOko9dxP7UfE8fQW2ylGxcxAtTRvFABYKeXoz4GGmDiTNQPHc8Bspv4IMgR43Ntc+0nKaQoS29m/BIw6xHaHIpQA/vPcf4nbBf0bNjlG4my6nBF50vpMsMmyh0TPiympTWu4ojB4Byruag5t0xn0mxM8PUf/Vu/xz66TJv8KxPxFziT/8q9q29IdnkNu/HfbMm54cwCfMru1hvyGQjV7JbuLAzV3A2JynWCG343Dbn/FZ/jQ/g0BrtztRR3PLFn1+2m4bbR22+jjhO4zWnLzdZA/NBSdaP8F4qvC+d3tsanmQ5y/n8au9Hxy3EqC/8U1vMLjsSiRRf1+/WWET1tFy3JsM0sC03RHQSdCbP81srAOpp3b3D4xub17qfn3u68bNjX32xRetrcucHYN9jclGE4oWuflMOzlPm1jv8ktzYcamE5aB5tBLAEK+TiGfL/S93pvL483qoHm06oDsz/La/E9qof1+drRfodi+s4e/qJcPrKtwtoKAUDH0MSWiNEaTwGigzFmlFZZU+pwxlqbhk2iKFDuZF5dI2GmDTHxrvhmqBtFNJox5agyT1OSLIPP6VoEsjBS+c9xu7hyGIVHZ618+BXsaGXcNHOrQhdLE0OD1NXxoYkTWOBKvmcI0SikJ6JD4fc2OP01G74cSugtreGRSou0mCiQOUBEX67EcRY0DxsXLXYy4v6H0jP6Lvt0lcRi7SZC0aqtAlOhtZX+T+fBQdDyyzWcETanCpUQpzXNxgec4zG+oDD6nZfoTTUgkAGO737zAysIcfT9K8YlLsLHAKys990+pH6nFtr1dMspNXGp4rKMvmTDMvCBoY+RdQCw7GOutckyQJ7P1jVrKrwj3vY3fNZc62nGPwOO7ayEHusaSC2flM/7Ph8t4AlNcvJ7wScvFigDh1i4VeGi6HZAzhZ2KprArdmieNj8xOv4TSq0GBYXPkEkx++CIFG7lkiC3ou1H4ESJtDId27VAQd9g7w5R8iov9ELGo7THd7Z2kHZ57eSu/34eiGCiguRGRgclCbExD2oR5f5l1pAJqJiB/Rp6IFGtly248HIw2uCzaQgMj0XnvNdVZAYy54NP/kEpr+bwHkP8+ESx2YcLQS2EOyA8nMvPsNkHQ7OPV3nnHz3W9BwxIpwPxO+6k2gvWGXqsKI1+67q9Q9mDauqitZdB5ruPnorHAjfeqs92wNKgs1W+jEEbhx/53mbFu7uw6Kaw9oNkNLcrvnMNcD5KrnGn0Jfgau8i5pYxxbChHl9Zr6CLa/g/vbZ7loIbT6dTilXU7rutwTuPW9rLtKzD+KD5M4pfL2yI5bcdDTbSkWixPTCOSJaIwbRIivNnFYrvfAos1aP6FFv9G+i2FZBLmnQqRhngoPCOhtIuvb+0Su4JThar3jzZ88n/gJUvsCOHrkrDX64EV06BpM8Wv+xy0pQYP9+cUja8U9AtIuW6D9eoo73JW8P7cH1fD1n7bl4Vn8bUXgn8SQijXxh6g4lzZ2tcjFERwt2E+P086wN5GLwjUrMqIWQPrIjSGUkl3pPFjfacDaShAXLGVjJ+QIBy0aMJRxZ+aQf9paKl5krLIpJfBdfOsOfVM4WF1rqGEz3TyZMP34GlluIpYt4AA=" alt="Morphling Automaton" />
+            <div><h3>Morphling Automaton</h3><div class="boss-stats">30,000 base HP &middot; 10&ndash;15 Arm &middot; 25&ndash;50% MR</div></div>
+          </div>
+          <ul class="cycle-list">
+            <li><strong>Agi Mode (<code>10</code> Arm / <code>25%</code> MR):</strong> Double Adaptive Strike every <strong><code>1.8s</code></strong> (<code>1,240</code> Mag + <code>1.2s</code> stun) &mdash; <strong>best magic burn window!</strong></li>
+            <li><strong>Str Mode (<code>15</code> Arm / <code>50%</code> MR):</strong> Tanky form using <code>Waveform</code> &amp; <strong>Tidal Wave</strong> (<code>13</code> waves every <code>0.6s</code> &times; <code>1,000</code> Mag).</li>
+            <li><strong>Hero Morph (<code>8s</code> max, <code>1.5&ndash;2s</code> intro):</strong> Copies a party hero's signature spell (Shrapnel, Chakram, Calling, Sharpshooter, etc.).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="panel" id="fight">
-    <h2><span class="sec-num">04</span> Survive Waves &amp; Beat Cogliacci</h2>
+    <h2><span class="sec-num">06</span> Survive Waves &amp; Beat Cogliacci</h2>
     <div class="fight-grid">
       <div>
         <div class="dmg-box" style="margin-bottom:12px;">
@@ -833,7 +1121,7 @@
 
   <section class="panel" id="habits">
     <div class="habit-head">
-      <h2 style="margin:0;border:0;padding:0;"><span class="sec-num">05</span> Do These 5 Habits Next Match</h2>
+      <h2 style="margin:0;border:0;padding:0;"><span class="sec-num">07</span> Do These 5 Habits Next Match</h2>
       <span class="habit-meter" id="habitMeter">0 / 5 Ready</span>
     </div>
     <div class="habit-list">
@@ -971,6 +1259,16 @@ try {
 } catch (e) {}
 habitBoxes.forEach(c => c.addEventListener('change', saveHabits));
 saveHabits();
+
+const bossTabBtns = [...document.querySelectorAll('.boss-tab-btn')];
+const bossPanes = [...document.querySelectorAll('.boss-pane')];
+bossTabBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const id = btn.dataset.bpane;
+    bossTabBtns.forEach(b => b.classList.toggle('active', b === btn));
+    bossPanes.forEach(p => p.classList.toggle('active', p.id === id));
+  });
+});
 </script>
 </body>
 </html>
