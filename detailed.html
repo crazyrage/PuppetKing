@@ -105,6 +105,36 @@ body {
   transition: all 0.14s ease;
 }
 .help-btn:hover, .help-btn.active { background: rgba(94,168,255,0.24); color: #fff; border-color: var(--blue); }
+.mode-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--surface);
+  border: 1px solid var(--border-hi);
+  border-radius: 9px;
+  padding: 2px;
+  flex-shrink: 0;
+}
+.mode-opt {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--muted);
+  transition: all 0.14s ease;
+}
+a.mode-opt:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+.mode-opt.active {
+  background: var(--gold-dim);
+  color: var(--gold);
+  border: 1px solid rgba(232,186,90,0.45);
+}
 button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
   outline: 2px solid var(--gold); outline-offset: 2px;
 }
@@ -706,7 +736,7 @@ tr:hover td { background: rgba(255,255,255,0.025); }
   <div class="topbar-accent"></div>
   <div class="topbar-inner">
     <div class="brand">
-      <h1><span>Midway of Madness</span> — Companion Guide</h1>
+      <h1><a href="./" style="color:inherit;text-decoration:none;" title="Back to guide chooser"><span>Midway of Madness</span> — Companion Guide</a></h1>
       <span class="patch-pill">Patch 12/11/2026 · 31 Heroes</span>
     </div>
     <nav class="tabs" id="mainTabs">
@@ -715,7 +745,10 @@ tr:hover td { background: rgba(255,255,255,0.025); }
       <button class="tab-btn" data-tab="math">Shop &amp; Math</button>
       <button class="tab-btn" data-tab="bosses">Bosses &amp; Scaling</button>
       <button type="button" class="help-btn" id="toggleHelpBtn" aria-label="Toggle Quick Start Guide and Glossary">? Quick Start</button>
-      <a href="./" class="help-btn" style="text-decoration:none;background:var(--gold-dim);color:var(--gold);border-color:rgba(232,186,90,0.45);">&larr; Quick Cheat Sheet</a>
+      <div class="mode-toggle" role="group" aria-label="Switch guide mode">
+        <a href="./simple.html" class="mode-opt">Simple</a>
+        <span class="mode-opt active" aria-current="page">Detailed</span>
+      </div>
     </nav>
   </div>
 </header>
