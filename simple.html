@@ -3,6 +3,12 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0c1017" />
+<meta name="description" content="Quick single-page Puppet King cheat sheet for all 31 Midway of Madness heroes: 5 roles, shop breakpoints, Wheel of Wonder counters, and 6 traps." />
+<meta property="og:title" content="How to Beat Puppet King With All 31 Heroes — Cheat Sheet" />
+<meta property="og:description" content="5 core roles, 8 dual-role pivots, Wheel of Wonder survival counters, and exact shop breakpoints for Midway of Madness." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c1017'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23e8b95b' stroke-width='3'/%3E%3Cpath d='M14 44L18 22L28 32L32 18L36 32L46 22L50 44Z' fill='%23e56464' stroke='%23e8b95b' stroke-width='2.5' stroke-linejoin='round'/%3E%3Crect x='15' y='46' width='34' height='5' rx='2' fill='%23e8b95b'/%3E%3C/svg%3E" />
 <title>How to Beat Puppet King With All 31 Heroes — Cheat Sheet</title>
 <style>
   :root {
@@ -26,12 +32,14 @@
     --purple: #b794f4;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; overflow-x: hidden; max-width: 100%; }
   body {
     margin: 0;
     background: var(--bg);
     color: var(--text);
     font: 14px/1.55 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    overflow-x: hidden;
+    max-width: 100%;
   }
   code {
     background: rgba(255,255,255,0.06);
@@ -60,6 +68,10 @@
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border);
   }
+  .topbar-accent {
+    height: 2px;
+    background: linear-gradient(90deg, #b83333 0%, #e8ba5a 50%, #7c4dff 100%);
+  }
   .nav-inner {
     max-width: 1120px;
     margin: 0 auto;
@@ -72,16 +84,16 @@
   }
   .nav-links {
     display: flex;
-    gap: 6px;
+    gap: 4px;
     flex-wrap: wrap;
     align-items: center;
   }
   .nav-links a {
     color: var(--text2);
     text-decoration: none;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 600;
-    padding: 5px 10px;
+    padding: 4px 8px;
     border-radius: 7px;
     border: 1px solid transparent;
     transition: 0.15s;
@@ -146,10 +158,10 @@
     background: var(--surface);
     border: 1px solid var(--border);
     color: var(--text);
-    padding: 6px 10px;
+    padding: 5px 9px;
     border-radius: 7px;
-    font-size: 12.5px;
-    width: 210px;
+    font-size: 12px;
+    width: 170px;
     outline: none;
   }
   .finder-input:focus { border-color: var(--gold); }
@@ -507,6 +519,7 @@
   }
   @media (max-width: 560px) {
     .tldr-grid, .grid-3, .timeline-strip { grid-template-columns: minmax(0, 1fr); }
+    .banner-top { flex-direction: column; align-items: flex-start; }
     .finder-input { width: 155px; }
   }
 </style>
@@ -514,21 +527,23 @@
 <body>
 
 <header class="sticky-nav">
+  <div class="topbar-accent"></div>
   <div class="nav-inner">
     <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
       <a href="./" class="mode-home" title="Back to guide chooser">Menu</a>
       <div class="mode-toggle" role="group" aria-label="Switch guide mode">
+        <a href="./learn.html" class="mode-opt">Learn</a>
         <span class="mode-opt active" aria-current="page">Simple</span>
         <a href="./detailed.html" class="mode-opt">Detailed</a>
       </div>
     </div>
     <nav class="nav-links" aria-label="Guide Sections">
       <a href="#tldr">TL;DR</a>
-      <a href="#boss">Boss &amp; Wheel</a>
-      <a href="#shop">Shop &amp; Sockets</a>
-      <a href="#roles">5 Roles (31)</a>
+      <a href="#boss">Boss</a>
+      <a href="#shop">Shop</a>
+      <a href="#roles">5 Roles</a>
       <a href="#pivots">8 Pivots</a>
-      <a href="#souvenirs">Souvenirs &amp; Squad</a>
+      <a href="#souvenirs">Souvenirs</a>
       <a href="#traps">6 Traps</a>
     </nav>
     <div class="finder-wrap">

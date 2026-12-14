@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0c1017" />
+<meta name="description" content="Beginner-friendly Midway of Madness mechanics guide for Dota 2: shop odds, gold breakpoints, Wheel of Wonder counters, and how to beat Puppet King." />
+<meta property="og:title" content="Learn Midway of Madness Mechanics — Puppet King Guide" />
+<meta property="og:description" content="Understand how the Funhouse Shop, Recipe Magnet, gold breakpoints, and Cogliacci boss mechanics work in 5 minutes." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c1017'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23e8b95b' stroke-width='3'/%3E%3Cpath d='M14 44L18 22L28 32L32 18L36 32L46 22L50 44Z' fill='%23e56464' stroke='%23e8b95b' stroke-width='2.5' stroke-linejoin='round'/%3E%3Crect x='15' y='46' width='34' height='5' rx='2' fill='%23e8b95b'/%3E%3C/svg%3E" />
+<title>Learn Mechanics — Midway of Madness Puppet King Guide</title>
+<style>
+  :root {
+    --bg: #0c1017;
+    --surface: #131924;
+    --surface-2: #192130;
+    --surface-3: #202a3c;
+    --border: #253046;
+    --border-hi: #3a4a68;
+    --text: #eef2f9;
+    --text2: #b9c4d8;
+    --muted: #8492ab;
+    --gold: #e8b95b;
+    --gold-bg: rgba(232,185,91,0.13);
+    --pure: #4fd18b;
+    --pure-bg: rgba(79,209,139,0.12);
+    --mag: #63b3ed;
+    --mag-bg: rgba(99,179,237,0.12);
+    --phys: #f6ad55;
+    --phys-bg: rgba(246,173,85,0.13);
+    --crimson: #e56464;
+    --crimson-bg: rgba(229,100,100,0.12);
+    --purple: #b794f4;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; overflow-x: hidden; }
+  body {
+    margin: 0;
+    background: radial-gradient(ellipse at 82% -10%, #162238 0%, var(--bg) 52%);
+    color: var(--text);
+    font: 14px/1.55 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    overflow-x: hidden;
+  }
+  code {
+    background: rgba(255,255,255,0.07);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 12.5px;
+    color: var(--gold);
+  }
+  h1, h2, h3, p { margin-top: 0; }
+  .c-gold { color: var(--gold); }
+  .c-pure { color: var(--pure); }
+  .c-mag { color: var(--mag); }
+  .c-phys { color: var(--phys); }
+  .c-crimson { color: var(--crimson); }
+  .small { font-size: 13px; }
+  .muted { color: var(--muted); }
+  .text2 { color: var(--text2); }
+
+  header.sticky-nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(12,16,23,0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-accent {
+    height: 2px;
+    background: linear-gradient(90deg, #b83333 0%, #e8ba5a 50%, #7c4dff 100%);
+  }
+  .nav-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .mode-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .mode-home {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 9px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    transition: 0.15s;
+  }
+  .mode-home:hover {
+    color: var(--text);
+    border-color: var(--border-hi);
+    background: var(--surface-2);
+  }
+  .mode-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    background: var(--surface);
+    border: 1px solid var(--border-hi);
+    border-radius: 9px;
+    padding: 2px;
+    flex-shrink: 0;
+  }
+  .mode-opt {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--muted);
+    transition: 0.15s;
+  }
+  a.mode-opt:hover {
+    color: var(--text);
+    background: var(--surface-2);
+  }
+  .mode-opt.active {
+    background: var(--gold-bg);
+    color: var(--gold);
+    border: 1px solid rgba(232,185,91,0.45);
+  }
+  .nav-links {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .nav-links a {
+    color: var(--text2);
+    text-decoration: none;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 7px;
+    border: 1px solid transparent;
+    transition: 0.15s;
+  }
+  .nav-links a:hover {
+    color: var(--text);
+    background: var(--surface-2);
+    border-color: var(--border);
+  }
+
+  main.wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 20px 18px 48px;
+  }
+
+  .hero-banner {
+    background: linear-gradient(135deg, #171f2e 0%, #131823 60%, #1d151c 100%);
+    border: 1px solid var(--border-hi);
+    border-radius: 15px;
+    padding: 20px 22px;
+    margin-bottom: 18px;
+  }
+  .banner-top {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+  .boss-avatar {
+    width: 66px;
+    height: 66px;
+    border-radius: 13px;
+    border: 2px solid var(--crimson);
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+  .sub-tag {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--mag);
+    background: var(--mag-bg);
+    border: 1px solid rgba(99,179,237,0.35);
+    padding: 2px 9px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  .banner-top h1 {
+    font-size: 24px;
+    line-height: 1.2;
+    margin-bottom: 4px;
+    letter-spacing: -0.02em;
+  }
+
+  .rule-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .rule-card {
+    background: rgba(12,16,23,0.68);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .rule-card .rk {
+    font-size: 11.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+  }
+  .rule-card p { margin: 0; font-size: 13px; color: var(--text2); }
+
+  section.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+  }
+  section.panel h2 {
+    font-size: 18px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 9px;
+  }
+  .sec-num {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--gold);
+    background: var(--gold-bg);
+    border: 1px solid rgba(232,185,91,0.35);
+    padding: 2px 8px;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .gear-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 14px 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .gear-card h3 {
+    margin: 0 0 5px;
+    font-size: 15px;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .where-tag {
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.06);
+    color: var(--gold);
+    border: 1px solid var(--border-hi);
+  }
+  .gear-card p { margin: 0; font-size: 13px; color: var(--text2); }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .gear-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(12,16,23,0.78);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 4px 8px;
+    font-size: 12px;
+    color: var(--text);
+  }
+  .gear-souv { border-color: rgba(183,148,244,0.42); }
+  .gear-aug { border-color: rgba(99,179,237,0.42); }
+  .gear-warn { border-color: rgba(229,100,100,0.55); background: var(--crimson-bg); }
+  .gear-ic { width: 22px; height: 16px; border-radius: 2px; object-fit: cover; flex-shrink: 0; }
+  .gear-ic-sq { width: 18px; height: 18px; border-radius: 3px; object-fit: cover; flex-shrink: 0; }
+  .pill-sub { font-size: 10.5px; color: var(--muted); font-weight: 700; }
+
+  .info-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 14px 15px;
+    font-size: 13px;
+    color: var(--text2);
+  }
+  .info-box strong.box-h {
+    display: block;
+    font-size: 14.5px;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  /* Gold Simulator */
+  .sim-panel {
+    margin-top: 14px;
+    background: linear-gradient(180deg, #161e2d 0%, #111722 100%);
+    border: 1px solid var(--border-hi);
+    border-radius: 12px;
+    padding: 15px 16px;
+  }
+  .sim-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .sim-gold-badge {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--gold);
+    font-variant-numeric: tabular-nums;
+  }
+  .preset-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .preset-btn {
+    background: var(--surface-2);
+    color: var(--text2);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 5px 9px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .preset-btn:hover, .preset-btn.active {
+    color: #fff;
+    border-color: var(--gold);
+    background: var(--gold-bg);
+  }
+  .gold-slider {
+    width: 100%;
+    accent-color: var(--gold);
+    margin: 6px 0 12px;
+    cursor: pointer;
+  }
+  .sim-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .sim-card {
+    border-radius: 9px;
+    padding: 10px 11px;
+    border: 1px solid var(--border);
+    background: rgba(12,16,23,0.72);
+    transition: 0.15s;
+  }
+  .sim-card.ok {
+    border-color: rgba(79,209,139,0.5);
+    background: rgba(79,209,139,0.09);
+  }
+  .sim-card.warn {
+    border-color: rgba(246,173,85,0.55);
+    background: rgba(246,173,85,0.09);
+  }
+  .sim-card.bad {
+    border-color: rgba(229,100,100,0.45);
+    background: rgba(229,100,100,0.08);
+  }
+  .sim-status {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 3px;
+  }
+  .sim-card.ok .sim-status { color: var(--pure); }
+  .sim-card.warn .sim-status { color: var(--phys); }
+  .sim-card.bad .sim-status { color: var(--crimson); }
+  .sim-title { font-size: 12.5px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+  .sim-sub { font-size: 11.5px; color: var(--text2); }
+
+  /* Run Map */
+  .run-map {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .stage-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .stage-box.hi { border-color: rgba(232,185,91,0.55); background: rgba(232,185,91,0.08); }
+  .stage-box.save { border-color: rgba(99,179,237,0.5); background: rgba(99,179,237,0.08); }
+  .stage-box.boss { border-color: rgba(229,100,100,0.5); background: rgba(229,100,100,0.08); }
+  .act-tag {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: rgba(0,0,0,0.35);
+    color: var(--gold);
+  }
+  .stage-box.boss .act-tag { color: var(--crimson); }
+  .stage-box.save .act-tag { color: var(--mag); }
+  .st-name { font-size: 12.5px; font-weight: 800; color: var(--text); }
+  .st-desc { font-size: 11.5px; color: var(--text2); line-height: 1.4; }
+
+  /* Boss Damage Visualizer + Arena SVG */
+  .fight-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.18fr;
+    gap: 14px;
+    align-items: start;
+    margin-bottom: 14px;
+  }
+  .dmg-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 14px 15px;
+  }
+  .dmg-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .diff-pills { display: inline-flex; gap: 4px; background: var(--bg); padding: 3px; border-radius: 8px; border: 1px solid var(--border); }
+  .diff-btn {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .diff-btn.active { background: var(--gold-bg); color: var(--gold); }
+  .bar-item { margin-bottom: 9px; }
+  .bar-lbl-row { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 3px; }
+  .bar-track { height: 10px; background: var(--bg); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+  .bar-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+
+  .arena-wrap {
+    background: #0d121b;
+    border: 1px solid var(--border-hi);
+    border-radius: 11px;
+    padding: 12px;
+  }
+  .arena-svg { width: 100%; height: auto; display: block; border-radius: 8px; }
+
+  /* Checklist */
+  .habit-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .habit-meter {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--pure);
+    background: var(--pure-bg);
+    border: 1px solid rgba(79,209,139,0.4);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .habit-list { display: grid; gap: 8px; margin-bottom: 16px; }
+  .habit-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 13px;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .habit-item:hover { border-color: var(--border-hi); }
+  .habit-item.done { border-color: rgba(79,209,139,0.45); background: rgba(79,209,139,0.08); }
+  .habit-item input { margin-top: 3px; accent-color: var(--pure); width: 16px; height: 16px; cursor: pointer; flex-shrink: 0; }
+  .habit-item strong { color: var(--text); display: block; font-size: 13.5px; }
+  .habit-item span { color: var(--text2); font-size: 12.5px; }
+
+  .next-cta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: rgba(12,16,23,0.7);
+    border: 1px solid var(--border-hi);
+    border-radius: 11px;
+    padding: 13px 16px;
+  }
+  .cta-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn-primary, .btn-gold {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: 8px;
+  }
+  .btn-primary { background: var(--pure); color: #08140d; }
+  .btn-gold { background: var(--gold); color: #171104; }
+
+  footer.footnote {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  @media (max-width: 960px) {
+    .run-map { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sim-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .fight-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 720px) {
+    .rule-grid, .grid-2, .sim-grid, .run-map { grid-template-columns: minmax(0, 1fr); }
+    .banner-top { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<header class="sticky-nav">
+  <div class="topbar-accent"></div>
+  <div class="nav-inner">
+    <div class="mode-group">
+      <a href="./" class="mode-home" title="Back to guide chooser">Menu</a>
+      <div class="mode-toggle" role="group" aria-label="Switch guide mode">
+        <span class="mode-opt active" aria-current="page">Learn</span>
+        <a href="./simple.html" class="mode-opt">Simple</a>
+        <a href="./detailed.html" class="mode-opt">Detailed</a>
+      </div>
+    </div>
+    <nav class="nav-links" aria-label="Mechanics Sections">
+      <a href="#gear">01 Gear</a>
+      <a href="#shop-secrets">02 Shop Secrets</a>
+      <a href="#run-map">03 Run Map</a>
+      <a href="#fight">04 Fight Cogliacci</a>
+      <a href="#habits">05 Habits</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero-banner">
+    <div class="banner-top">
+      <img class="boss-avatar" src="data:image/webp;base64,UklGRlwGAABXRUJQVlA4IFAGAABwHACdASpgADYAPlUgjESjoiEXXF3YOAVEswBVC7kAvks1r/Ob+UeOHzuA/MB5sfpC/ynp/9SH6AHSseTBWSubv24gYcGbLP+h42dLLOtf2vkG/N/83/6PcG/V7/ocDf+2jR+eHN6eHbp6a+3/eXPwI86Ru+x+bDOPV/sKu9A+FvGKdsZONsp8QdJZP4eDjY9bATvyzdOZGRYVbjbAF6+H1kPZrvHhP66B6tzNdyMWoIL88ojr03hpmjZqM7W8Ggj59ID/rFHHSx2ao/RdWoS9U3pFexUGP0gQ1qOOFL5hogzBQki+kXMcdGayAAD+//5OU1Rju/u8YAxlkM1ezmDyzgXAg7c58RN2Gj9Q7SKoay43AFvcYfCs8GI329mBRJPd2Gde9Uaxz/vUwA73zvLKyegmjezyBAzqURO6Doi/3CF8utjTbqIPpSJ6b7z9aOj/lSvKkvyD6CwDtuuwSRs8xeQ+5GzT/nt2wMxFlYRP49ArFC0vJqrvQImqFt7tTBeDIepTryro6/Tmv/q82AVpk3bkQ9l3RiJ9nV/4PhL4JiTvME0woDlUeiV51xXlaYxVh36g0LFtgq7Luf3z07Rqkv83J04ZBxVwxpDRH/cRFW/aPRRnNx4Oe8vI+oOWehn7USlbi/NBLiosQsOGqvrBwOkBqOd1z3voVZvJGI3F1REtAQu2gdpxBmmeu4P2GaEhZGebnR5U2PxLbLyefuWKqA1zaPex78y9zQnxr5//NIfx6LJyeoXOCe2YjnLeFfMN76lrpEmeynskc3vBclQ2uOl+6BVPbvv9c5if8RnCu9w8iYao9MXs0cYPX3uC/Cq0Vn4JdMiFfDyopaHCVBVhSG3Z4Q79V3BDwTQ/pl8p0JWYhVoM4ZuNO4Y6CFiENM6XYV2na7SnCy3kXF0FtslzDRNP6P4XZfrrxit6u2X+3UDkyAKHl4DEew/1ypgffpts6ecxsGD/ly01IKZhyxeieIHpqo9X32xpsW86ffcyJQV5M57dlUpkdcSfzxehQWAueBnnzmsb+u1DmbLLOD/1+JfnOeak/XwNc926tbxLMDywm5cV2xNGUSelHqML8eo190uVpxf8NuObnz2dznFFYX2qMe0K8kDrd3OV7sgc1iKHY1aLUtEP8A89XTgtTAzdTkYeWiTC8sHLTy9bzFi/SwEw73BZqNyw/JH6h4lWLJiv3Kg26/IwkLcwL7crX/1RjZugdZcQYS48p0x+Hj3q+yf3jDEMCTXO/Je/+tG2NmwL4fOo9DkHPV/Zumvymr7tVm6HcACLZm/+Zz+xyjr+Cn8KEZsRaixuMXB4puRLFQXBTBGMafiGeikXIq4Dj/KwCoNXK49+NYgNTVe3+I5hgTiyARxBeVP/CIBNM7VJg9TYZG5d02bIee/qiIyN7UlwpzwzMYQHCePUAUoh1mnRZV3On49sirlGg5KGkNcL/HR4+lshAKgEgHdT75k8N8vUX2mZFU+qxZU+6Pr7Uo31mBSVsoaCRvFgjY08x4icrScDxoySxZ5VYNXEOQiNhL0f4laR+DBt4hv9IfaLZN9Nlj3yrAD8cslqgg64AjMbfTGbIPtnz2PJQjq8K9JVKG1VvLCmeGpGmFt0jxjFLZqVveFhKFahDHOTx6t43zmdTZAYcSixPBySn4NINmfahbd0LgsLxj4Wu2fe90zLZ0lHnzu33R3congQSbMpsdcrEvVMtSkAPj9K4xUJCUKOy9K6mrMjVuWBCrufwCxzzaq27nWDtZ/lYxqzT1puk52TOluWb+Go5PICwVqDLrBN/xAFLi8BIcKYdJuNQOr3J8nx7+L31PIFmhE9C+ruojeMvrz8n88ucaLX4zoP0YW2TO17hbNSOhN6L8tbnk+iOLSruKnfjv/rz9b61u7YWd4WIWNzrH2y9MQ8m9IU6zMopDOikqT6FsJhi5bYpoyHeYivilhgX4kijErBMBBOA+pBOvZ1iUiT9IqV1O/ZHg0T5w9A2y715fclJCLYZJ2ikX52iyg5YlL4JMklxAViN7fqR3oJa6R3CubpEpkKVydo7ZnV4OyhDhhPjz5JsKqRLpp7iq0pw/aqyGk89BKyX0PeI/y/dhBmSepOpQ8Zxw2KQ17sxjDKFloS+/IT041Omsq17at5q+bCIiDLSuqcVHmQAA==" alt="Cogliacci" />
+      <div>
+        <span class="sub-tag">Start Here &middot; Plain-English Mechanics Guide</span>
+        <h1>How Midway of Madness Actually Works</h1>
+        <p class="small text2" style="margin:0;">If you're new to Puppet King (Ascension 4), learn these 3 mental models first &mdash; the builds and item names will immediately click.</p>
+      </div>
+    </div>
+    <div class="rule-grid">
+      <div class="rule-card">
+        <div class="rk c-pure">1. Force Your Build With Parts</div>
+        <p>Don't gamble blind rerolls. Buying cheap components in the normal Dota shop makes the Funhouse Shop offer your upgrades <strong>~12&times; more often</strong>.</p>
+      </div>
+      <div class="rule-card">
+        <div class="rk c-gold">2. Never Enter Act 2 Broke</div>
+        <p>Shops massively penalize items you can't afford. Save <strong>5,400g&ndash;5,975g+</strong> entering Stage 2-1 so top Golden Antiques actually show up.</p>
+      </div>
+      <div class="rule-card">
+        <div class="rk c-crimson">3. Bring a Wheel-of-Wonder Button</div>
+        <p><strong>BKB does not block Wheel.</strong> Every run needs Wind Waker / Eul's, Trickster Cloak, Arcanist's Armor, Brine, or Blink / Force.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="gear">
+    <h2><span class="sec-num">01</span> The 4 Things You Buy &amp; Find</h2>
+    <div class="grid-2">
+      <div class="gear-card">
+        <div>
+          <h3>Normal Dota Shop (Base Parts) <span class="where-tag">Buy Anytime</span></h3>
+          <p>Always buy cheap base Dota items here (<em>Desolator, Buckler, Helm, Armlet, Javelin, Kaya</em>). Holding parts steers the Funhouse Shop toward the completed items you want.</p>
+        </div>
+        <div class="pill-row"><span class="gear-pill"><img class="gear-ic" src="data:image/webp;base64,UklGRuICAABXRUJQVlA4INYCAADQDQCdASpAAC4APmEskUYkIqGhKrgJAIAMCWIAnTNCEU6Q/+hFsKw8+bfK957lzcwb/u0Ebyn+hDNTV1bmRJXfxlVY1lWa/rbXwI4y9jwEfiYtLX+PoK0rLFcWqeUIrWbAQ9dOhsOyGd0hjSgMngLlXrA3ntrwAAD+/k3H3Gbl6f4HQCcq6h6nMshI6jd4ueCN7/NF6b1bADNvnRWK64ERoaXrHaKbim8fUjAt1n3SmcRShsK/k/quh5LDXvWA2UdCxyaTyn60+VTn1hnOvZy8Lc6rVQeX175NjtEcX16et+IJanPbsExyaV2NB8uT8aPz9wrSxp0LdNM4xweGMzS18ALbduRlovnJuoUF0Sn/p+yBcpfz7RkJhMwMFa3J21tWJPqiIxhoavg2pHUPLy6Frxdonu/2cLjtht5FYnGK1O9fNcm/2EKNIJCkaBq+629lojPyKlBCdYY0rPO9FKDQJszi8l/pTMPwjy0letYFweQ+1PIXyZWZ+FYStSHfRvKuIIJfAHIjzpDiEamlYvRnY3fxMvco2AreT0b1+Y+NX9U61iXtfm2l79l9czrSDIu4SfRZZvt0S/W+vFwn9SCSI+2XHN4u0XXf4UqXxcz/yvtzKauT/Kfesi7qbozfM6wzW7sWgwmteNhCETK9XoxUYtfQtS7xdE635VBq3+GnlNzZDnjMFtZfEebu8WVF7FT/fRoF8itLO3lD2Mwrw/e4y65YF+xiTZdxYyvf1gu46j+XcM64YBwRgtRkhaV+3m6EzIlzcLxkj538o9UdZ4obddpw0C2ZSz3GOMMZf4t/+K18q/fsCfLO3zbWJk9ZUexiek77ywoeVjcqjR3Cp3S0ARqtDA6cezSQPfFOrfoCiIeI/4B0yk43DtDA67ILbpfWpi8oP6v5vv2gf/lX/zIw108pRURpNfQsncxi9Vq2P2/yD7IupBHXDYy4RBCB99V0RiiAAAA=" alt="Javelin" /><span>Javelin</span></span><span class="gear-pill"><img class="gear-ic" src="data:image/webp;base64,UklGRpwEAABXRUJQVlA4IJAEAACQEwCdASpAAC4APlkijUUjoiEarf0AOAWEtjDwIwstsU3u/mY1F/Gbl+aqGZtsvMB52fot9A39sOsb9ADy2/Y2/dL0jrvdxTcrfrVQX7OrcZaGmqmeeQb6vW/jUIgaisSz0qlYz6x0e/UhUmf1NvvBRbn7Kt9htbWQJo7Tfi8h1jWOd26XCGte+prNyFLHuAZZV6snoSolicUUfSSUd08LnopawAAA/v6IvmTY5bXW8Esn3IaReg6U2vM2eMoMkSe6igO/bfviYRk8MQt2VbM7bcAn9ffp56QcG0Saq4sbAbAEh9Ytsho3RAFF7KuEuGb3o3pwpfCCh3F0PbzNffOqPEFbZLp8MWvK7k3tHwiHCSKmmfH/F7DXUqbuVEk9Y5q8Y+LEkGaSVyvXepYVZcLZ7vmJg+dcSElhYvIH2VON3muWolECOkjJtSmjoL/GJgh5Wj5n1cWqEksz/kSL191P7d5XhHDKtyr3mt+Bi7/fh3njAr/gNoLaSMSfcuRg4KQShyXL6w7qADBHc7lffV/KzLwcyF9EPTBbfUw2giLYWzlXPlfm4lhK4dVmD1nkVr2ibuyabFOyrTYX2uw4vH089XJ2FqQEvW2HodRaCyU6ylIOlhuF5X+tJio3IAhV1ZUP6ZHnw8lgMyyMt+Ost9vhJd5+18L4JqW0VoQckuwJc6lfI2uTlX0vbJp2yvdWQ5l6hrzz300bQSxuwpnp/US6VaqT58KNa06vziMYg47g8g8ayIyrzYxEwDPPUbE9ZSzK/PXNBlFDsBHOjK++KbQuV8O2/GdsMyYprGIgmAHbHljj8f6F1BIJWzADUrH3PdBNPxq768qykC60AjnmOz5rBUH60zkn6wpY34Uzx4Fm62cryRpD1klQGFzLJJhg/3g5L4wC9f5Rg4InFVwNakj6A/r4aPZRG5/zLEyioePubNYVl/8vS9MeXDXDbT5rDqas3lqRp7UyzKr19wp4OImJbO3iGrFh5Ns0clwxv2rmvuVBzDBWz9XdvjttPHQkR2jC0stsCQxJIsxBj5d0MNflO3T9Kp5/8umIoB2jwhPbB9L/y/Lz+sb8Oj5XncWS1egQ2MpN3xeh5Ynvdbs6O3JYE1l87pegkGoUh5rqxqPBgDDnTutmkg7A12lO1ZLYfHGVY2pwyQZ7u0uDyYB/r0JD+RMwq5h3Q++PQ//wjBBrKH0i5EpAbVTkY9qNXJDIcudFSr3InQiVbBzJc/fTZJynkYnrOM6MJ2lovgEsIuAQHk7yCm57T0uCLz/Mvh8RPkwYFZMFxYk2PhpyVukGn2eSCiXc4qecYFufGtO59M2u1NAHG5PCW0YrOlb6D07v5BQ8aRR4qFtc9yeTWnYTWuwNFb9u2lyDuN/G6/F1yB07dxe2TasXKy2LrvwAos0001RUYBf37gG9xpOuZEiiXk0g3f5BgXD++kthfCD6g7n7YGlYMARGuZEaQqhyiZy4UbKCce5z6Jt9jVeX0SO53SI3/wma/kfVdt3nhxNaWfDZOOkEJnQgOSiHyYtHQ8WK5SjS/FpkpF7MZEpBLoMvIAAA" alt="Kaya" /><span>Kaya</span></span><span class="gear-pill"><img class="gear-ic" src="data:image/webp;base64,UklGRn4DAABXRUJQVlA4IHIDAAAwEACdASpAAC4APmEkkEUkIiGZXJTMQAYEtABOmYl/G89u37o8a7OAechpwG8w/62gdq+pvTcprGBo/kD1BP1aDwUKPF06szL3J10iUjYQxqSqNmbhnI4RqKd/ex/EqTJZp5F53ngeiOVIFOBTP45F7q7YyVWbDzqiHByE2CPP+Z7Fu1zDc35Tc2AA/tqoBfzE1dPbbxvxIL0tQefWXFti8l+efjK4iglMCYBZtL2joNrZuXc0gGvbFj913mAF0Tv2nl/k6iiadgevwO5F+cKgBnM3V3paqo5O/6HIJOUmBf/t/3+plPFKEhQGafWtaZP8cqaJHX0KAqFFVC8wDqTSz1t4szUGgL1bq+IRuRLTK/myv7ObsCGrldV9dbn/9Ns6e54Gv2YGBsiQ3oC7GeP20NfIEGORDB1MVjrdPizWrQ4MvusQy6wJlTBRu9MRzs+jtWXkRqafayvyAxqWvo3snehRMzFsACvFOkMpx+xaKrGP9G8lSd/HtoG3httbxspm9hI7vtKn0qdjB1PX/dO8kdtli5+JRfZ0QJ3Un9qEGVsBDc2KyJZcBKLPsn0iB0gt651rQiF7R8JiR1bthzYZr+2AGb10Fdv6ZpG1KDcqIVZazfBuV7QvBCFqkYJAFBJSeX6xmWc7eyRUec91TMgfhuiUpARDGZHc96ipHQAOpYNk2iAL65hp5EkSiXTYWFayktdNozIpzrzGh7tfvArjOZ8+edEG7aaprLvcM+dm9P82N14fLzWXj5O9dSqrQVBKex3PYLYcWICV3ZF0bT8tFuJZASFd5E9xwwFIum40ABB4ety+4V1XzQk4TEVb/IfV8FIHNaoJZd7UhwimyMxalaz2PWse2V6PqX0WTVRpo9cWLCN/bW8+QC5Kqu1phf8d11Rt/MivgN+StytttdLPQk4VlwfLzglygOy+YfmEJrdbHrVXILwEDdZSjBQjVubKZqF+Z3kcA63AEnJeyYjgfuNTnEUYnnSk5iadztkb78TUN+fVn+JzlfTBka1URvhxHVOk+3M2+MW48VjybP9/KYq9WSN+dPgU7X8/JcKzPdF2g+Wnv7xQzPUgj+W/uz9N4vqFOXn6/2o/QIdOYNsDG9ooz0XUePXJEaqLfMj2gj3+jxg+NykykiXJXv9YYKGdEHr9eqZpBx3dIRcDs2pwAAA=" alt="Crystalys" /><span>Crystalys</span></span><span class="gear-pill"><img class="gear-ic" src="data:image/webp;base64,UklGRmgEAABXRUJQVlA4IFwEAABwFACdASpAAC4APmEmjUUkIiEZWk5kQAYEtgBWGVoCK9w8yyvNiMM3DR283mA86r0fedV1Cm8b/4KgU8tvwCUTcP9ckUzM9a5xq9t1nU/7nyDfSf/i9wn+W/1n/oetizCi6H5UV5Ii8QbKkZ0k/Sv8ws3cXr1gEGcRhj6bcjyXVOhT3OKXeYvLYNKM1uGoqrrdjI8LnyspKPsJO9wHF/2hwu9r1gPxLnqhZnAAAP7/03BWO35O/qBJEOAWb4Dyh6KXumERA7RkmdlzjWtNMUO8HwIBX7kP9cAd3H5oP+6qMKqc4ZYMX57iC8VX+01vGJQHMR/0sVs/iWOWk7IysRc8B7dkkBQEvbm0qGLdScA3FZx3+INEdfLS2USImAH9JWm1KP2ghky5mPUe0g0s9/4/4QErlc1YQNBPjzxZ5nQI6Mz/pNjWcN5KfE7rEwH/+pSWT41cCb/GBInpK3htpn1XlsxlZ1Ka1/XPzA4vMv+6lsK17yG41sgVNJC7rcqBakS81ZNfTyMTugiLJp+iaWoZuG+Mk78YRXFv2NE7qAfKDUorD+F/Bv9tsESep1v//sUHoeXtr6P/lM3I3MV8/sF8NwPObhkfTyCbZgp17ov8flZ64i27j1rWjv1z7HxFShI/RZgHFhLIsa/1zjcLPn/+/7kmR5WVX97YAhStAP8ExznHe3eljTvvKR/afPKgKfLKzawsyvVCbbrbJejrPnlh0W48mJO3gSg0uElV6a6y+gIoFRdTHGlh4TVzK13o5N837n/Wr+u79mfe+bC8/Ib+D3ZidztrYcKu2006fQQz9ZZZsi3gPTehlGQlHWgytepy3ORDEJgsdImBRapWknqST86rfsH9cm1vcsge+BhEvqz/TPHQLVvRx1/toQKqeQXo/JXuzXBNiLXOQaRJkFoOO3N9FUMyVdDJApMswPY7gelTmak0Ljbx02CLDb6Avlkh/U2Em2RVcbflurJt3Spm/Ha9dPomTwYVbLlc8D+dfXxxEZYDvMyjZ+aiMaLQ38ZnXhk91k1De7kLLx3NMyazMy1CwswWIZA/TLdCWc8YsgWJLE+aKp/ZCX4EslIGNE52z8IT9VDOYVLquvxwP7/xD5Jez5zNUipS0SINGNbC5itOyDTaiUAtqOk3Ds6vdTimUoFkSKN8P7Ovkmsli1msEMHp46mIalX5LznYwzTq4RA6ejz/KkehC1bl3xIIuu8e3zrcLGQuOCj51y75r7otlr/927H+11XfNo+Udh8c3fFE5C7plm/b65VJw2/L+cFu3Dm7bnXz9bi0nZaeK65FaP6htzNwH1vJ4cTamKaBx0xhpprzZbxOdcUA8SYaBJ0wOEsf465jRotN6/a07vAHFH1f59i0+CA+lwRAYz6KSzZ9+vWtt9U+laWvoFl8czqD+kuezI8of/2gvTd0uS3zpXMf0PQkCKexLcuXpf5f4xR0ZoZU2CwFGIfUMymfyX7s7AFlO2CGjPiwAAA=" alt="Witch Blade" /><span>Witch Blade</span></span></div>
+      </div>
+
+      <div class="gear-card">
+        <div>
+          <h3>Funhouse Upgrades &amp; Golden Antiques <span class="where-tag">Stage 2-1 / 2-2</span></h3>
+          <p>Upgrades and golden Antiques appear in the Funhouse Shop between rooms. Top Antiques unlock at <strong>Stage 2-1 (6k cap)</strong> and <strong>Stage 2-2 (10k cap)</strong>.</p>
+        </div>
+        <div class="pill-row"><span class="gear-pill"><img class="gear-ic" src="data:image/webp;base64,UklGRiwFAABXRUJQVlA4WAoAAAAQAAAAPwAALQAAQUxQSBUAAAABMNO2DX/SLoDsniJiAhandqD3Ux4AVlA4IPAEAAAQFwCdASpAAC4APmEkjEUkIiEZXJZkQAYEtgBWGYS/+kWWBshRwoaG3O56b0Ff4rfD/QA6Ub/EUB3nB9ceyfKo6A8x/rp+Tzk3+U4Ijk/9D4jO5C/1HHXR3/6r2UP7f/weWX6J/6vuDfy3+rf8f+19pv0gP1ucQu81Fe5rf5mZFYiTgARo5xdG9NK6Zoowwh5tc3ELflO5UIR50mIMFREbgpjALriCXESSdjMxc0rU4lcgZIiLW0P+MCNizDru1qAAAP7/8QnhIL61HR+i9D1mQ1XKcaE0P2a0lL6PvJQ2+qZ8UkZzfJrFRLLV7mF81A5R1+Tr6sWPIe594jNPmJeRv89LjDF3/lPyAInyBvJ+Jli4NooCITDc+y5JWEVntytzii0yS/524u9Og82NfBxU7+sTK2RGYnN5FrLihMVrZsnwIpzV+HMw+r3RbXaXlzWV7QMuRzePt80WdSM45M15x/5DifzIn6igoV7gEcdpU57HGhs2G1yxeZql0IrZ8Vn6UP+PpC+XHdWE+EoxX18asuoQYAnuq7rIqX74QIUeEs1daMvj9hzzcX+AMq2ltHsatOfp1TBYj8B9wr9De4lWFVyjPXv9bEIbqURdOvrCUW+qsltmC2xl8Fj/f9hW4jl26X4kbtMDILQY/06H/36bHeWfUhBmXIl+iBoMzrPd/KNhBGeKI+/4AWg17QSGVr+gy4wcJj49A+03Dcly//b5L/N1diJqIpLlHZI7oKjJp59rNyKHPySP7gfn5qW/vZ2HsJpyp/+T724Gr7+zuTZ70BblB0oDp0uj6Hlc6I5CWrAl5iVVfi9W/mXjA+hW5ZW35o2otgIzl38l9IuXBnrPM43v3LFr8EwhMEpdZOLKq+Wr5rbjf9I0rYRTJSJM5rJfJ/679m7Zud73xx31WcoN+00WQBbT16MRxzHeZTHNH/qfH5xKwcgoOs99ZpRyZpU3aZrqzD+rozoi5NyRfftugWyMdO9Z2HFIiCRs7bksSr3Yf6ONIcTH5Odmp9JqtfssPOfW5xwAnd0T+H5mPlPv9Z88qpOQJUzs4+4fJcEvLJ06QXq5NdFnXvYM33fRZhkwgQtw9rlcw+NNyFyOl/ApHvCAMGBZeb76Gp1K+mk5iU5G4bt2XNIUdNjA+rLs9VC+w3Y8kBU70kSxqWXj1kBHpBBieu6LW1J1T+4GxW3oFYdX65LYJ6zIdYaBWAweaafm4tHzjJF093vF82dv40XZU34Ruu1dj1KWrVPd4MjH/r9UPsD1ANp7Ck2jvV5vf5gT+BequBAmYjRKrf0SXlycyUUBiTzv+UZ/NIFGyRCfID1AWMO3TXNw7rmjrg3euVVJXmsZk3dS9AzWbcBSAHbRq78/k2t7aXNBbJcLpgNDwvn4gR22k7KFg8OQEU0TVMFxyRSzemozvPwo80I7OvTywg7PWpZhXFv3hVv2Kq5kVK9w9+094fJJzApf81coTfYTMy6jnKeJorkUe5kz5Ynh7vPJntOShQabH+NKgSHjM1nvOpQ1tEEwPpHMPaSHsfxUBC7vI1aZSrAXYxkFg7XSR72oge1U1Stc90TaFLoroxravAvXx6A0AADwdgjCOGDyRdNHgL90MjypK2CFDRPvX+auoQ9f7fmB3OW+Wg6vzzgKNxlB5064SjPVFJGPIzAAEId1HGD4WPMCQrHm0AAA" alt="Octarine Core" /><span>Octarine Core</span></span><span class="gear-pill"><img class="gear-ic" src="data:image/webp;base64,UklGRqoEAABXRUJQVlA4IJ4EAABwEwCdASpAAC4APmEikEWkIaGYDAVUQAYEtQBOmcTcJkO2Bt0hnoZ23V56fTM95b/yVpU52eB/hr9ZH/H63if9+uTrfsOU/zy1v46/RCz4PRP7H/AN/Lf7J/x+CHYkooKvASyMenBys+ItG90ED/Z7kBuVYsxtPKs1PnQ3FKF7WssuBixBhjGk4K5UAZ3sW2hMZsr3I9ACdqovyrs3ABRL6WhcAAD+/LyqX7nS/vWQ9nvLuqezSvgnHglt3U/yk5kgJX0ymMHP8uTaX9a6oCPxi7+ans1bVDf+r9lVnK12GaAwK7EXyBkrUPxhhGhcghFni/7mcvmuJtX4ydIvl3ipkONYwFDlwIMmzFILmKMT8tsGVnzPBT8vVtUFx1U55U4/ynP4g33qLLdN94QqoE8JQ8EKlCFU0W4eI/5np3mJ2rrxGY1kKapB4t8un2TrJurh390OAz2ptKWRt+Wf2U/tY/7vUaKPKM2SBDAiwKTCp7C3asGU4egQ7WJVeABk8bOt8Z3ENLQzT4/4tt8WNZsChZwmum4DcBYhfREHffTCN47Wiv3grEiRYQuwezXJ7QV5EOXx6kj7Us1DAIhpyRySeJv4WuxHk3uCeoU6tkZyvRbWvfNf/EH/80U1U9/Tqaf8s9L+dZ27NGfMa7mjxBd/cPL5n8z3VhN1TIN/LAUsMZu3oyYY7vfg/+zzYhapjkQhH2T3mUJocd/9f4OEUtcD+eVjIWpvYvRK5OD/2CYDZP2TNOrehfMMv4uPRVDRpznll4vZDAT3O2v8vvcNGrjID5/TfMkrivRoDPGG2iETK7T6So3zfH0LQYE+UHOJvNDwqVNFOS/RtD5pOTNHuyWdO3+5++ppoN+ip/1k+nnKa/W9XOqrgG2ZSz+3Qaqz/milZW84Y+3YecesHdfcTuWPULSesBVQoyq6wCoFD0nHPFyUXHNhr+Na2VnLu4sZ/cA6Ybfrs1+/4JHwuK//NPsRcGIGhr23IAH2A/HNf5RP3JMPSJAya2MAdl0tX+A6/JLYSyzOVqSer/52ls/DTHsN17YapOnhBbQUpEXIC+mJdn1KbTBXp3WS1E7c4H80KU877jkGA0ockpJFgCm0c8z/80xMZ+AsVjA+S2aTD3v+pqKFms2z4k6wdMLttZFw7XsC6QoQbC9c9OMSDowX+eu7mHOvOZfLQywjrNkpmptoD45Z0B2FLN9thxY2rmf9B4DRBlVsZQJgJwbRYKowMX3vBC9NwcDFKqCzyXMRL9cVMx2bbLFVqYk8qNacjD+8kFNie9org5hF8+IQqv+esb0YyQd20aF3P0/K3NgPknSeEQs5EqjHFS41IwWwI7Knv6c6xBmib1oPZDfJeKcMY75t+YGFiv3Fs9GCN5hfbKdQh4L3s4tP1MGj5JN0ieJtLl0iOABn2raA19fR/9XvdRlJ1eBlhkDOt5nAlV9qNVc22Q5WMjFst1pHrI5x7PoGwa+DTn4yzZ3Ok4Jin+LgPhVuDD5P9FIuDDx5dQzXlR6D+DH1rh3Cb8bzojZ21cxqJG3S3UtMlASEtTO3M9LZS135P21ldX++j5foLLTwAAA=" alt="Spell Prism" /><span>Spell Prism</span> <span class="pill-sub ">6k cap</span></span><span class="gear-pill"><img class="gear-ic" src="data:image/webp;base64,UklGRs4EAABXRUJQVlA4IMIEAAAwFQCdASpAAC4APmEkjkUkIiEZW25kQAYEtgBOmUI9dkMVn/C7DiZiGBtwOd09I289+gB0sFdB/WvAnxVeuJJVwf8Z++X7fiH2Ed/xgr9dtagoAeJD9I+gP6q9gr9cP+KjqJ33lzm39sxPu5qXzztz2kXU9VgL/hn+QbUqxxq0ZHQu6T2HEgGInfDU5dNUoff8C/pvCNocZJDvQhwBUdq2T9x//wE1tbmmJf6Fs0P5kXAAAP7/fCefdHyk+04rDoo8HPH8kKON7K7GzGAZKJqB6k+jEBZpjGL0zF+aVSW8E0KRlUXsrSj0fJqjy/MePC++2YSMmJd/87Kh/n/gfza8Zhg7teUv5IjYuSMdWdsLqn3nYNf1tSoy+el8wLWlSF4Bm6pMqYQ9AKUnGi52DEn0SlXAHinUNvIuzlvTyXoQEYhB+xfm+PgczK7hy6iw7OoCE9vVv1nUHBjKcBuU7N5En1GrrXfrNxKp8DTovzicwmmfrjdMQCMnBhnQ/x+eVOFd4Ox/uRv8FyOQShmVswNkedBXmhP5Fd0/iv+QhHcKPUQUnBYSMm/Q+S7v6i2YVuuwHWPa30qtfMOkw9z1n0OFCVdANqR8t34SbEXeGkJn6PMFEGtUEnbx5nEYH0a6h3t5AePyRZrzsBsuQtl6czKP0IOpRxud6v6T5JDeAywqaGhajPr5S9NOqZxxIbB76Uijyad7B7H+sp/1lS1p73CzCTDVS2+UX1xMp0ju2v73YB0HqXT1JcNjz7cQRKNRl+9j80/7AKNfdX8dL5//1ST6X3f/iKOr/46z6F5P9nuqJek/6X8n375//Cd+xJ8Fv9kn2GRHtwzCkqacFG5VI0zMALNjoEd0ik23NlpysU/ZZBYzuR65h2o+6nhE2PRR5qe9vDsNMznUehg4z+bIC3tk3735NsZ/CtEV5IId2NHsAb1eT3TePVKX2SxtQu2eN5oK/br/jOYPh+6oI5Asl9PiJzug2pTJ6x1vh3JnXmqRFAonmg2kn8lOs6FCBNJ6QzenA2gguv7yzVoJLzE8EMAgCzrhizxvT5yg32WYOXOWdexgBIMnWLpvtY6gddaH4wm9jZmxWMGPiZbCfPDPiSux3kscQedtaWctbPq0qeVEojwirjj2S+nh2krpwoEu+m84ZkZViwi7maxqvbBFnzkc4aIov7aWffz0mmIJg1oNFKe5BcjuBzNsUC4ScG0hIbObbiYF+jRKOBtNYA0HzaP7e3HuFoioFgoDcGylqSXqs0+U1vMH9PzGyNLnf+aP6ME37ZLJjfNlMoB3VOluBqsCecKkWBr0mXJga/+fdUKT/5u35CPiU/6mfXvNZqIGsB8nZrXFmm2yfibtL9Q4ztDLuUaDVYq3b4DnS55f65nSzPHxc11o+1WZv1SFPExYu39vmOwcPstCgYJmIUpE44A7YYjeicr9oTwnLwnHI8Rep6Uv12B9XMc2sx1LXIAFM5+wrTDr2eLrhLXdVc+RISNlDZzvYK7/g3isnAZLMeFfq8iS2pHit5NGcVOp6fxAsW5vCA+/bGm/LFx/6azyQz/GLhCY9kn8YZ3sylWJEw3s1V0erUI+gVF+p0OnLQ2omMfqPxZ31lVH09bzXhFbzswtoAA=" alt="Watcher&#x27;s Gaze" /><span>Watcher&#x27;s Gaze</span> <span class="pill-sub ">6k cap</span></span><span class="gear-pill"><img class="gear-ic" src="data:image/webp;base64,UklGRsgFAABXRUJQVlA4ILwFAAAQGgCdASpAAC4APlUgjEUjoiEarv4AOAVEtgBOmVxeckCUv+ubjDJPlNDdbbzzE/rj6uf90/YD3HegB/MP7T1gH63ewB+xXpqexH/aP+j+2/wCfr5/7607zF+08xZ8R7L/1XlRuL98GyN/u+MfSBaAH5r9VL+0/ZDzufSf/n9wb+X/2L/k9jz0kXArIzupFtAvwY4W5fitHZyTTCrOFNlIeM9k9zctAdtmYtc0118Rr6UCDkC46PttI2ijPCeiSJiL2EvKauL+Zsnuhv19h0v3TfXjTBUDvaNAAP7/+34pLJGh2OQtDJu6QSvqMKJBTkMawI6Rp+Ynlu81wNWjj4sL5F1TZBdqOpOLFD6XLAcc2QYAkoMAjfEm5NYqLYyuqYIYVhykysGukeFx96ytvheZAtrLQdUIwVK+UO+jhPbC9cdg217CLaZL6lVCTJ7ie/uOPAocfFtiuv+D04H3Dzdv4k7iDJPrmyVlPyLaPMNncS0cBghxRlnwGTIEO460thCb1/fzvg0h/bZxpN4iO6hBAZ59zX8RkcwyKCsBBtpC5zTGnqwueG5zS2p3/H6r/PgSf/ynnNCHQrAs4YKT1pwgzYtE7Mb4J8NYiXLCnFmDplVD+G/k2KxTQ7cC1HCotXgCZv3trcUUchOXvgo28RfgeGtjVs17pwdi1oC1F7bx4wQuFmiePehCXN9HzEZReyHZ0UAXaGrWVaeMKSkh5aY2SIlDwHkXx7BOl9SbqA+ZI4UlvP7kWordlv69er34mEWR08jWdCzbG/p/9diRwba0z1lbf3MKsnO0ruFXMRkgTLrw1v1+FhRiJA+cbgoZnvfIJnfvV7EhmQlYcjxCpqsgv+YYYPxAT0IRwciR+J6OjRZ7gSraMRpgofmClvrnC+JtU+Mb/jEhW+3jOZM3jQhU7iLdCEO4IKLXsXnvn/m64RQlqFI/D+5knJUAjVsBMqqo8qFwKyN7ysSy2s4c2oqIEOuzonACydbOUsCmtaZMyxaTny44wW3bzbDPi2k+gQ3vDyzdkTMstniKEoSywit3cTS+qC1Pntq7puHjXufgUK3YP80pTxnc76vN5NC/SzrGOQ+NbqcyUFRlHZCUcNVoGLnlumwMjkOlD3h7XOzKT23IMvoY4yyqGiIhyObbbvvcvOvlE+PBlMbPr9DHGyoxpWaBtwdzE6u7tH3uWlyKtVAOm1fKXAV7wnQE2+zK6HOeuIJV3vZmuvFHOuDpiUdlLhkRZ4zJXWn/n7gVAeg8c+V6Uy2YHcbgbLxMA07/HvhoEXs2D5wWAQ31FoL27IzAUosjFibxqmNiFMO+VpSmmA1+o8avNXP91LzQntPo0wSp1l3OvlX/qdAfM8+e/l0fRElHoxRU/a4mYPf10kS4jzzeP/AJbeRPwYiQJD7CMvZlctyBTRAxUAolV30DOOzD47578PCIOdqo4A9IBrxnsL9kXdrJVl34fFRiUprX3T+GKhwtHxQ85c3hf3Jgy7NpeB5xtRI/X1djol65I1KqfzjpecLCQOaU/+NTGDAWRBnQ2RPUzkgcStLta8GaQ1Freb/a8PT/+kQpCU77XWbkwcLI8qDicPmSX76VssfRynOj86/ua78BPsQadDPOMlFhG3AwUUnWafVMmVHySKMFF8sXID8cC8MH47rKqTQexImwMxvW5MR1iwsArkz1AqeBN+iURUgJrIzFfeJTPxzZRQlWv9qgTw5Qv+FU14p/MxcGodC6gC1x+ccsVkcM0e7W+LwGbti/Yzk6u1EjKbI+oadBsqyjy2KUKanvxyEVRQKbVcl5qj7W9o8QlrZ8yyOQNWJMo84Kg7L4f3T/d4qQbZUzYFzD4GoWozGMRKt0T06S4pEV3JO1hGaHe1XR/cZnMVHPfxLbJl/U/Dz3OaedFPN+CdIjOkYZ3Ht4mF77/n+uVaxDhmXuLecB4XOKdzYczcGz7fknVWywAAAA" alt="Arcanist&#x27;s Armor" /><span>Arcanist&#x27;s Armor</span> <span class="pill-sub ">10k cap</span></span></div>
+      </div>
+
+      <div class="gear-card">
+        <div>
+          <h3>Souvenirs (Permanent Passives) <span class="where-tag">R1 / Crumpy / LTO</span></h3>
+          <p>Run-defining passives from Round 1 Welcome Gift, post-boss <strong>Crumpy</strong> rooms, or 20%-off LTO slots. <em>Midas Tonic &amp; Shopkeeper's Favor</em> never drop in the R1 free gift &mdash; grab them in LTO (<code>2,400g+</code>) or post-boss picks.</p>
+        </div>
+        <div class="pill-row"><span class="gear-pill gear-souv"><img class="gear-ic" src="data:image/webp;base64,UklGRhgEAABXRUJQVlA4WAoAAAAQAAAAPwAALQAAQUxQSBcAAAABIJO28W86FbB/RMQEyHSat+Y/al6mAwBWUDgg2gMAAHASAJ0BKkAALgA+YSqQRiQioaEquAwAgAwJYwCxH3C3hKzdjW8meTNS8vzP5E5Qv8rnJshi+gWrXHX6pX9149PqX2Av5V/WP+PvMzNLG0NRQVRNuMhpcDSR9a/1L8ukHBf5E5ItnyKUHmIOhgdXv2ljYJf5Zc0N/4Qntl1UH36qVDIH5tbUQT7D9I7SBtZa/5wiTNxUGUbTwBtjgAD+/8InW3apZq8wED091+SmUdqZSrcLFludsVI4sK2EXbVVV9bbT3hfeKRz4oNpdmE/wa/H3TAN6Zwn8KD/8mS3/ylqX4lxpFrtrU9y4S32vtivbqcYR3Qx0cysI4slpncHePW+O8ksoCbQ7X+vFf0G1zqEjLyLQv/rdUjTLv1xKqbzqJ+qY40rGQ8vThCHdbbt/nL9uTv1GapxHZNTOJccvneED+Gz/pQHkgGSb82HZdr4PP4Dz+H+5XIsPDMoFavwBRpvOLC1Y++IJjfsoPFX6lM28+hfz3ECocCGBsL/tPn97rmO/Cv+JiEe27j5x/P4L48QqHc/N+MDJkUUP++f/67+p3B4BtvFlbzBiJuBYZcQ7aPmFXPaeJw1ij8XilxVE+851/9h5N0c+iVqet1gS1jWE1n+o7uU1v9nR08d0BrVA0yggzs4AUm9PuidVn3pK1Ms0berV7Q70MCmf2wxATaxYaW/+pJ/lb6BB3fzy/nN3COYPLMmf+8O8QJKSjbU4AtxLFZLUU/4Z/BsWhta4b/Pur5b81PxFjG3p4z8Jv7B5/0UJDN3l1yEjNQFa08WZXRW6Y966QM5M4zrnvUiQFkX6ZZTxpMbx1TaOLg5D9eEu4zO7HdnfkBVGgCzpk+hMH/+TIpDrXTeJS2JK1/dnLvU/wWhs4WuVbsmaJukXxzTbMSwaQggr1M/5WFN/WiDdb3IcFAzuxPb820jWTRbIl+e/+EH1/RHhH2ReNBvakz5rMBDj//OgvXybB7XEj86F3R/Kt+nfJIQEcaoImY0/udSOUL18tJ8yo/WHlAA/vPmCPatxCM12zibKerBxdjL61tUPfI1DWEkgZFrXOfG4py2mQp84HPZtdjC61Y96fY96FOrXxj7TUY0rpwZ7oaNN2iJpXsV9hs7Zn+WtlEtaaJcS3sUOWKxSx/D9un9EWC3qkIzG4Q5v/RrdQ3tezKv2mBNE2xdFoOCPNL6G0NfD9Kww0kGWJe7Po9JW+xPWmwLvDRlRDZXoor9vI9i3bHnZm/pe+FKu/Wh7tFwMpqSjRGxxAch8zK90Fgh94U/MFY+iWHJD8rBsxr7BPfqJM49z/+cKAZ+uHXhqwAA" alt="Shopkeeper&#x27;s Favor" /><span>Shopkeeper&#x27;s Favor</span> <span class="pill-sub">3.6k</span></span><span class="gear-pill gear-souv"><img class="gear-ic" src="data:image/webp;base64,UklGRnYEAABXRUJQVlA4IGoEAAAQFACdASpAAC4APmEmj0UkIiEYDAYAQAYEtQBWGXtCKIz9BPxHaI1O3r5+HTGvQA6VWfa8+/qaVncLspnEnJdv7HJf6r/tLaJM08hn0p/4fcH/WzrZ+TAVhvQ5XnyHV8WsTSigW/r0u+NaKneg0WvHf2+YiiMYSp6tPMhR9neUj+YVFOn4uwroH5drw7NWFPGF5pGZqV332oorjh0N4PcoqfAsxGK5KOAAAP7/HAHzT+nCULmvufT/7Td+7k/hfhzurMNK/nn7TxwXpYoGVxceg3lmrD9eAGd73V/2XOV3F3onix9Wd40KwavjWDLW/70UYg4wJcyIy6Ep7dwOHQASIVvtaP594guATGHTeBdEo85BGTT6yGVfn6sHeak/uQZ2z0YL3dBuv8KhWtp9uOy78lTLOaVURZ2D77xnpGgN+J5zllRxYMS+NQDYdKDgpRN5UD2XmV2Da3yL+9bPXa9qkbgn7JBb6P8Ex/ksS/FH+sQ1UP2nc4093JURgzmwPiyJGAXs/btu+IVg3KWBrUxUm71Z9H67tubeTU4eM5q8tvifWonVvBaRP5Irb/2yH/1xEcVpQP/PMY0b1kSoecd7ingmVMFiSX4nV2ayb1asg/Pn/EowLjoF9xiGBdJ7/7jzePZ+WhlcijR+nlboQM6VNE3kB3pPawYkGoCs4Z20n4O+Z2wLleeEG+8WZtnufmFvT5A3/EH9WuoUPWlAJeJjlzf8a3UPZFtxxoUBf9bdv0/4e8BFNxbs+O5/z/yVZEgzyv8YMfPr82W/RIwKnuPo+iotUcNdQKy5PC+5EZILlk28FMVmGReyqeI8x0/zy+fkCa6auxDULRdbzFeNzdz7pN5D+IltZaZhSG7JYwA35YOygDv8+B6T9RweiesZ5ov2jWklFINUfzA4tR1Z0lRiDQAm+8ktE7RIT/65XlKflR3d5IH6ujYX2oL1CFSG+YgDNtjLkJIvz0ZYtrVd9PIGQYzuPChzdTrqT9V8XcgCkryIbkK+8Cai3aloa7f0DSsfcUsf7l4m17I+wADgZbjkfa8b4PmRP91M5u+/X6B51zByc4du7ebVepfudEyg7QsQ/9n/AMAstdWtXiZZ4ixjiap+tswK6PPEzWSJGfW/rAA2fORbecindC8wz9Y0hY8v14lwxAUO9OhhXob9Txf6CKSxUzUpheTnXlmmJO7LeuePWQ/f1HhPzuzhLOF1FBN2s6wv9LxOPAaAjKO5PHFBkMrAersE7puLqc0pM11p5us5xkhH7344gtNuKPb4P2PtpcuolqSTpvYlB8QDA8SEvcyRNKWCTKCnoDyonp5S9I5/8fntQeh19jvcUAxT+3miniI1nvPx+Wgb+yuJ1Q1cy+MA53cGWfiU+Xija00I1RKiZzI6XSbQ2EtMBL2eWHitA0DOzkcvWn2/EYJe99zOFGbp0uxXZr/9br5Wmc5hFC7ry/6TJuvg9yVvv7z6ACVskk4LmIHqf5nPLABiYv7y5rsLW60yQSgAAA==" alt="Side Gunner" /><span>Side Gunner</span> <span class="pill-sub">5.2k</span></span><span class="gear-pill gear-souv"><img class="gear-ic" src="data:image/webp;base64,UklGRvAEAABXRUJQVlA4IOQEAADQFgCdASpAAC4APmEmj0WkIaEYCV9UQAYEtgBYj3jcQ+R8zGo/2zbQyodrE6byluhV4sHqw/4z/JeyXePf2V9hr9iOtV/xf/H9IzAgWjujr37goxC+2uAXa13vzLnfg6u/ejX8JlP+D/5Hq06Inq/2CP1oA9owk/5hV6B10C+ASy8z15J7QzKW6nGnG/vzRy7l3ZLBrWtOZ8FjCvH/UpTQuBLLT7tc3UpWpw2UIIDOd8Gr7SO8+/OAvF1A86oqAAD+/fWY+XN8AmuQC3WVE48mvqL6dFlUv9MJFIajH5F/skpbSFJ2Kg37Aa4HrUMC7NGtG3ayqz859vAsSpFUbwvVMUeqm/k040qvzDL9hu3QJ0WXPPH9egEf/y+IQ8Kd7WVK7n06B2vXguLhNiKQtftiq97WkjelfxirQ2euGSzjbh7d2vglBFR82ONyfqHMCctfR3oFh0YMahg7dnGHG8ldUCmch1FRNfIaszbKYML4wZpOIYVFkeZ3aIxRqqAfIGu1ABbO9pey+z1W8n1v38KqlznIuAvLbX4CknHF8aHddE70B9iqlTlWvwu/NQ0gPtpkXTeBj59CspwzvvYgr6A6o0Zeikl9Fnq+T2vYwR/1PwoS5gjmZ/w5inMcT4ts+5enoa2985+k9sN3kcPHsQw+xCeTZiD4c1psOk1bFCP5I84Mc2RVVdI9IIp/3k6rtdRyv6IdVjUlN+t7BWUbXVj6O3RsKnpF9L0TFaa/MBXaELxOw7EHpTahMU6zj0A4nyiNzlKN1dbLFTrJlposwesbjwBR2yaZPn8tETX4WEV8xvhYQWuBd8JEDCkfc6xoFRwbTVeWaEsWpyA+IfHuz7HDyJTZGWAYerGjTNtuHbGmw/JA2IJ/bdwKqG4LRTfIkwJscrzXD7Stb6NZcXcH3r61hvhejk3Tik9QkVFKenDSfKK1kKV4rsNc98UbGLGPXK+Gm1Y0ecjXXGm1H9/4o8jD1ma51G/AyOp9IT9WRvGcV02Q5lT5ihGRYMHgDGm5HifYv/T/yTEEct2u9NxRERUVYs9Y2tiQvD+NQy9HNkUvfv1rScy5d6cIoDfzgNbDnnYyUFcbZUKeMuaKJiIa7FlZZHwKnWEkvuqwflGBuekMkoAfZR0mNBI/+PsRC8NuLpndLvZd8paOCekhizbqs0JT5DDvVqpPzKfz9QD9JRshsXHGCp8+N8ndSfoYNLvK/Azy6REEIkq9iL5zSXv9CbTi/hky0zZuq9ejFdCNRW2fhsRO6j0JNLRID/NUDrmaH0Owtd9ylq8Qk7rWb7Y22IHdhKpNQetaQNvR9D9GyVaYxZCtgDoWUw2BEkcJeuJHtaVcQwXn3IMf097W0/w4NH1lV6A7QRZ0BgUVG2D3s3g/cp+ue46MPpz1ljguRCYkZh1dUkAmmfhta4fuPOwnLVKnzciNQpWdqmnM2BQlIov2NxsWm4YZgYIRZhGWnwJ1YaR70Or1c2z47yIW9KAluxGeKcMdNCyHPurL+67LiJ7L2b4pHJayMe19WKkB1ak3UFOSpq5ZmDrs/4MjhMgtdQkKXi83De+TiufpoIwpgjWHFa4ttKX3OcT1MQvVnktEC26kYY2yT1vKAeWOcH4QCJlgyYsadkbe/zyRSUdR2yaFiu5dNXn3+NLerlMt0+s5j3GcAAAA" alt="Fate&#x27;s Threads" /><span>Fate&#x27;s Threads</span> <span class="pill-sub">5.2k</span></span></div>
+      </div>
+
+      <div class="gear-card">
+        <div>
+          <h3>Augment Sockets &amp; Eldritch Curses <span class="where-tag">White &rarr; Gold</span></h3>
+          <p>Socket gems scale huge: <strong>Item Base Stats</strong> (<code>+100%</code> T4) &amp; <strong>Item Active</strong> (<code>+105%</code> T4); only <strong>Gold T4 Extra Charge</strong> gives +1. <em>Augment Cleanser</em> removes curses on normal augments, but <strong>destroys</strong> full Eldritch augments.</p>
+        </div>
+        <div class="pill-row"><span class="gear-pill gear-aug"><img class="gear-ic-sq" src="data:image/webp;base64,UklGRsYDAABXRUJQVlA4ILoDAABQFACdASpAAEAAPmEskUakIqGhJhqrsIAMCWoArk8TCSSQKv/neApL1D4wpTcVfZp5872d5c5kJtFrM7/7Hlr+nf+p7gn6udZ1aSXzIssUoiw4tFgYZbNCzEiLpo62baE3vCCsAr81QBGt0WUOJ51MQmEZBQkMt42GyElsxrPtl3j4pqmwbt77flWi3ZSWEep3mosPzWPpprtUbPCL0+pBR50HspvpDlzhEqAA/v+5y9xHZNYC6HZSSxTzBLV5Wh/Kt+A/5cjX99/DWXc2gOqEuaC9zwl2GXzNcNPlgQglcjmrNgcJ8j3r00rcim1K1IRMUKUJ300bUje2Xab1KGaeE4HfNuVHM6HmI/MwBwNhEQV5pvpxGpu3z1LXT8lNWtlT2cBmss+lgSRWZ/MAPA6wQhMNIYuqawFxFzJv5sKe8FwqElFQdsv9paxT+XPmWsDngCe3U3/meN3LetR3DpHwDTv7w4a5h/AjBH91dcMXFGLMq0RCwlW1f6kHrTQTelofelSAomqGFSjAqhDJLZFu1VgFJztDol9MyLqA2Wue++IBYPoubnvigxgaTI2qzF8n/wA9QCM2651T14zSOnqyPOCeuIkl59Ay3COeZCSafNESassfX47VOj4a02LWedg7Kuhc/OVWMY/sNMN5qqUhMKZ1EK4vzP5kgYbqUyLribmNiJWyAZUiKFIw+FWPWgCIIsMu9rCsOclCOnvojZnFoUKiBLZwwePXsdOuge1gl5l1lXfxMSD7oeBuen69fUzbW6RezC7HDQZWdDVZPoMkFp/Bu9TRMJWNN6zfZSLRDdL8hoFFVZ+9lOwR7hfV7/mXtrDT9fWkjUn/rSD4ovg0VLQ6/B5r5WDdtbPJCLr/I692YYTCFdTqDsSi49lkfy4iwwoX27DLEUK/80MNwS1MivY0R/f3k2kt98HgwMeXyaZEx+q9GpSUgtHo3sVwre7lTtUAQOWePtc9n3uDUEr5fyGh3teahugwEVcDuvCymHiNWobRRlwnkJ83T/sET4wD8+QvPHeRcDkYVrB3ZH2pKbx/nkFsk729V4jfcFlQUVUMz8WufK/BlL2t1bayf78D5D2YgF0wYmwtyJVq7r8BS4Qz6KYkHFTWu0Q/VMVmSG0C5QOFhD+31/kwNJ6RjhyJ1pADhbT12ZmWjJ8CuLCaVqjormgcUjt11bAcjMMLooHBKffvW7K6nWRsAI7e+S7OH9ljjFm5nuGH1Feos5sTkncY5u4eDqjEaO8Wm6ywC7K0I7JP1JIYAAA=" alt="Item Base Stats" /><span>Item Base Stats</span> <span class="pill-sub">+100%</span></span><span class="gear-pill gear-aug"><img class="gear-ic-sq" src="data:image/webp;base64,UklGRlQDAABXRUJQVlA4IEgDAABQEQCdASpAAEAAPmEokEWkIiGWCq5kQAYEtgBkKftzpx5XRcT5w6N1t2fM70Rd569ADpTvIzpnv5fiLXQIyLnt+qfYD6SjTpXSgWstYrJn52c9DgV0bKgEPUOfY5f2Hy1dIT5sWkcaXQo0/Pn3TX/PMW9Dwek74PggFZOInTvrurXhJWT/MTMDWbVTvzlK1+dTxAAA/v6lNxzEJ4PxpFzPlmDXRPXlz7H+djsgZRUi3r/Ev6MhHaxUUWNBHMaY+csjBWQy360Gp2B6zhcl9Cv5K/zz3v/nEvvucBErni8pBh6dTw3lBSUn9ObehL+bwBCWUUjplaG2EKNb9gLNl+n/PcJIPsUckGXRk6FT0fJXhaGaNsQX4nvnnvopumK39SWa9dGJL/JtTftXSfW7QMT0ji2PCNX+LRncrgA1z2BuqSbVc2/5T9u3fjJHxRmo4bF14+dnUReFl+Vbd+l4pp03bSIB99/RSUVnrJwh4YmCoc4Tv9P+v/DGwh45AkRAlBZ3s792ZzSu7bBWq7PTNmuGnubwOUh0x/epSDcPZcIQCHlQyWtp9KwzoBe+7r2oOocL2GLRLYnw6Op/55XMZFZg96P9DPQ3Bib086jdH/uPRKwIg/zlerOk8XbsIw8tPz/M5KgiERGtiPFbNrbzvyWWm7IuX+dpxSydwZtgSjUZ3s5h0ImcNSzs5ZQUIFj3f8srhDFvFoPe45oxo1sLQ3nE2t6By7ktWhN2doU8zbc/XR3wlyfl6hoayFemW/5KGrrlwSGgKil7yefd6x2mq9TSeGWc7AB3cZKiiXVWQ4j3sQDJuNHNR3dRK8rdouK92NBjqEdIbsG5FoSWfCsL30aUuETVad7tDnpTExXn3KufWne0r4ExCrolHtoNTrHqh83jUaKRgaUgQ1CVv16fdlPd1+wImvH7BFnNOztn72BDvh+ReXj+vB+RSDGKriwH7s6cO5byLjn3eGpYR4N1YzmJ8+WcB2099a9eVwB7EQUXs13RfY7MpAD9yqhIp/MW2ARkROpBQxElpGraL7HHf05XXDKD8Sa/hWC1bcPXQOnuYvPLEGaAIKLgg7ESQJoAEJwdeGcKI0tF1P2HVcbKoiAgiTaJ4el4AAA=" alt="Item Active" /><span>Item Active</span> <span class="pill-sub">+105%</span></span><span class="gear-pill gear-aug"><img class="gear-ic-sq" src="data:image/webp;base64,UklGRlYCAABXRUJQVlA4IEoCAADQCwCdASpAAEAAPmEukEYkIqGhKBv8qIAMCWQAy80vF5FOW8jz6DlqGd3hnn1+RLdSgmcA61DayCqRx9J4wXnDbeDHYsc0XCdZ22Xk/6axcKy6ZAwr3CrHFT9IR0zahea24uO5QWygAP79tOtDjqKc9BPsBrvAPC1cVphS62lhxsRUIxDZm2GWV3Ot9qJXVIgD7amZGoB+P5d+n54XP70aKvYYTRd/VVgUc0PKQ0OaHVilwGcVkWZjOzhruDOlxfD8fJmQ98Xzc5AV+TK4eZ7bx8/btlwL1j/wkqCKG3aIjtiHvAovCIAaC+VygdoVccOxqQiDXF3rUGx2d4Gv848zpj5oZovvTjnTu31WvOgpA366Bp3hsvaLnV2J9uchRFaO/eMNlHqngMEXVTepj+5k3RnA6jBG9zRV7i/drfqd3IPE1dlt9ex0TNoNO5+QrQGIpnE+mbQ62xau7Rl+424GFEFn+jovymmhinVV5g2segEdfpegwf7RvqlV2Grr2D8ZTyaw1ElSeCy+lU5xN2+aULQA798S8cguDKLrOXR/ULP7NaauBwAo5SY9/hMJhcccSUBfWKBh0aO8mVf6KlGjtZpZUbsQosKfMIm5e5f2G8i6QjWq2JwLuVrNwqRexqWRoOc02N5pUNg/Kb90ir76Da4hLwayQAcrX17URGU3Ye6xhANPsAHVXQW9e1oCwkTIAyom5a33y7xEoRzz4FvgB41WyN+x5uEpsMIxWWA7oRtEARbdmq0J78pMO/aj7HXeuyJh0i/5EYAA" alt="Extra Charge" /><span>Extra Charge</span> <span class="pill-sub">T4 +1</span></span><span class="gear-pill gear-aug"><img class="gear-ic-sq" src="data:image/webp;base64,UklGRuoDAABXRUJQVlA4IN4DAACwEQCdASpAAC4APmEskUakIqGhJWwAgAwJZACxH18FMS/5q8Aclcdz3154D0Ibwn6AHTET5fnxBzOA2cJ1vjtv1mo7FQeJYZ40YqhCmU/brepv+TqmOvBf7qqz9aJ/I1t1R+saP3/lOEk6J6yYR0Gih6bDh8luizD+s9821amEFF+Pe7c6f9urKkkGJkO9X1PU+y84aYAA/v9kAHI2+kUfVgFeLnc88uUzDd96nxmneO29Pr5CK7iMYJh8ZmBxOcEh/53ZdPqD/7YdlVIedrQF8Me/tTpxtcNU/YW5mLxI58nf+06u1KLUcEmYBpO+Ptep6x1y4lNolAzPjmB5455A/XM3eeVywawdfCWj/SZ6Oa2g5vLgr/huwtHMgPDmIIRpfeCEeQgVkJBh0x/XHyZ8OtVTEilBsw++qlcif7jREk2WY75u0VZ7Yvm0S3VQqaPHIjz4g1MKuztNmWwJvbEXqBC0mccP5GZVwy3jwhGXmfFzp5TWi5vCo/t11u9l748u8TqJN/wOI6SkBBHqIpEuwUUTKzumDBVfMzBYwMlqExI3kNTPCznI+KgTfDkdquE/q9vwu09YT01Xwn60xqLPxgIJSeKSWpHbnkelMpNIl+utRxEdxQBYG8uF53G1AtEGPAdPSt+HPYW6h9p6afvNHoCzsCSATs3Y2pfVOhwZ4Tc2NfyLUKgZMPl4MAJfD7kxumy8d2Ee7R1qA1hLhHdLhQocX6e1vQIEkt0EQcgoMBZAbWjR8YPOUgVB5aHF5GaPVqElOrzT9G2bYXK3p8g9vbrEg9vNvZLdzQtrXbhHaiZ071VnonrCl37vCNJKvTqQa0DtdMIbYByGUo4U2JNQKMigx24JLn+dklkm4fAbx+/xx1sGTRQG4ZtEn48wBP81myFDIdj+WrDwgf57kqQO+6SDJxchPXPKJshvv0Z/Tzt/og0/zHt/RrL37Kk1NeSRYoj3U1Vo1oYMNHJzHn5x0ThS5H505EImVIo0FQl7emIOD3vFkIz81g7zFU+urWeczhHey/hwIZwPDZEXFDzeonC23fz64RYo0lw1zzMsjzmqKwT8W3qYk0R/PADUF6bGm8axBz/e4+fHypFevMiZhrL92FEIeYa/IfBd+lYZbHxBFHWbnFUOPTFJ2QCYjF4wcqsR4CQfnHGcH5jJO7y0ieU67Ivz30VYfeLAuoyVYZvMi86wVLKs6Ap/5iZQ8T+SxP78XwXINqKQdLTJhhmxVnEAHOvKXFh23hM62CruxdWodT55FQdOuX+q2Lu0F+H2cr/oEeuqOD1QvnrUBhLgFilda2xyWXz27IQAAAA=" alt="Cleanser" /><span>Cleanser</span> <span class="pill-sub">Curse risk</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="shop-secrets">
+    <h2><span class="sec-num">02</span> How the Shop Secretly Works</h2>
+    <div class="grid-2">
+      <div class="info-box">
+        <strong class="box-h">The Recipe Magnet (~12&times; / ~8&times;)</strong>
+        The Funhouse Shop isn't pure RNG. Holding even one cheap normal-shop component weights that upgrade <strong>~12&times;</strong> higher. For recipe Antiques like <em>Watcher's Gaze</em> or <em>Arcanist's Armor</em>, buy <strong>all</strong> recipe parts in your inventory to trigger the <strong>~8&times;</strong> completable-recipe boost.
+      </div>
+      <div class="info-box">
+        <strong class="box-h">LTO (20% Off) &amp; The Lock Button</strong>
+        The bottom offer slot is always <strong>20% off</strong> and is where rare Souvenirs roll mid-run. Because of that 20% discount, holding <code>2,400g</code> lets a <code>3,600g</code> Souvenir appear at full odds. Short on gold when a core piece shows up? Click <strong>Lock</strong> before leaving!
+      </div>
+    </div>
+
+    <div class="sim-panel">
+      <div class="sim-top">
+        <div>
+          <strong style="font-size:14.5px;display:block;">"Don't Walk In Broke" Gold Simulator</strong>
+          <span class="small text2">Slide your unspent gold to see what the Funhouse Shop lets roll at full odds vs. heavy penalty:</span>
+        </div>
+        <div class="sim-gold-badge" id="simGoldVal">2,950g</div>
+      </div>
+      <div class="preset-row">
+        <button type="button" class="preset-btn" data-gold="1200">1,200g Broke</button>
+        <button type="button" class="preset-btn" data-gold="2450">2,450g Midas LTO</button>
+        <button type="button" class="preset-btn active" data-gold="2950">2,950g Std Souv</button>
+        <button type="button" class="preset-btn" data-gold="3500">3,500g 5.2k Souv</button>
+        <button type="button" class="preset-btn" data-gold="5975">5,975g Stage 2-1</button>
+      </div>
+      <input type="range" id="goldSlider" class="gold-slider" min="0" max="6500" step="50" value="2950" aria-label="Gold saved entering shop" />
+      <div class="sim-grid">
+        <div class="sim-card" id="simEcon">
+          <div class="sim-status">-</div>
+          <div class="sim-title">3,600g Econ Souvenirs (2,400g+)</div>
+          <div class="sim-sub">Midas Tonic, Shopkeeper's Favor</div>
+        </div>
+        <div class="sim-card" id="simStd">
+          <div class="sim-status">-</div>
+          <div class="sim-title">Standard Souvenirs (2,934g+)</div>
+          <div class="sim-sub">All &le;4,400g pool Souvenirs</div>
+        </div>
+        <div class="sim-card" id="simPrem">
+          <div class="sim-status">-</div>
+          <div class="sim-title">5,200g Souvenirs (3,467g+)</div>
+          <div class="sim-sub">Side Gunner, Threads, Vitamin, Ash</div>
+        </div>
+        <div class="sim-card" id="simAnt">
+          <div class="sim-status">-</div>
+          <div class="sim-title">Stage 2-1 Antiques (5.4k&ndash;5,975g+)</div>
+          <div class="sim-sub">Prism (5.4k), Cloak (5,925g), Gaze (5,975g)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="run-map">
+    <h2><span class="sec-num">03</span> Map of a Winning Run (Act 1 &rarr; Cogliacci)</h2>
+    <div class="run-map">
+      <div class="stage-box">
+        <span class="act-tag">BUY PARTS</span>
+        <div class="st-name">Stages 1-1 &rarr; 1-3</div>
+        <div class="st-desc">1k &rarr; 2k &rarr; 3k shop cap. <code>50g</code> rerolls. Grab cheap components &amp; Lock key pieces.</div>
+      </div>
+      <div class="stage-box boss">
+        <span class="act-tag">CRUMPY ONLY</span>
+        <div class="st-name">Stage 1 Finale</div>
+        <div class="st-desc">Act 1 Boss gains Eldritch at 50% HP. Airlock has Crumpy Souvenir pick (<strong>no shopkeeper</strong>).</div>
+      </div>
+      <div class="stage-box save">
+        <span class="act-tag">STOP SPENDING</span>
+        <div class="st-name">Sideshow 1</div>
+        <div class="st-desc">4k cap; rerolls jump to <strong>125g</strong>. Only buy/lock essentials &mdash; bank gold for Stage 2-1!</div>
+      </div>
+      <div class="stage-box hi">
+        <span class="act-tag">POWER SPIKE</span>
+        <div class="st-name">Stage 2-1</div>
+        <div class="st-desc"><strong>6,000g cap</strong> opens! Enter with <code>5.4k&ndash;5,975g+</code> for Spell Prism, Trickster Cloak, Watcher's Gaze.</div>
+      </div>
+      <div class="stage-box hi">
+        <span class="act-tag">BIG ANTIQUES</span>
+        <div class="st-name">Stage 2-2</div>
+        <div class="st-desc"><strong>10,000g cap</strong> unlocks Arcanist's Armor, Trident, Ballista, and Vermillion Robe.</div>
+      </div>
+      <div class="stage-box boss">
+        <span class="act-tag">CRUMPY #2</span>
+        <div class="st-name">Stage 2 Finale</div>
+        <div class="st-desc">Act 2 Boss gains Eldritch at 50% HP. Final Crumpy pick before Act 3 waves.</div>
+      </div>
+      <div class="stage-box save">
+        <span class="act-tag">FINAL PREP</span>
+        <div class="st-name">Sideshow 2 &rarr; Act 3</div>
+        <div class="st-desc">Rerolls cost <strong>200g</strong>. Finish sockets, shred, and Wheel of Wonder saves before Cogliacci.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="fight">
+    <h2><span class="sec-num">04</span> Survive Waves &amp; Beat Cogliacci</h2>
+    <div class="fight-grid">
+      <div>
+        <div class="dmg-box" style="margin-bottom:12px;">
+          <div class="dmg-head">
+            <strong style="font-size:14.5px;">Why Right-Clicks Feel Weak</strong>
+            <div class="diff-pills" role="group" aria-label="Armor scaling toggle">
+              <button type="button" class="diff-btn active" data-mode="base">Base (65 Arm / 35% MR)</button>
+              <button type="button" class="diff-btn" data-mode="scaled">Puppet King (~73 / ~59%)</button>
+            </div>
+          </div>
+          <div id="dmgBars"></div>
+          <p class="small text2" id="dmgNote" style="margin:8px 0 0;"></p>
+        </div>
+
+        <div class="info-box">
+          <strong class="box-h">~60% Status Resist &amp; 3 Wave Killers</strong>
+          &bull; <strong>Status Resist:</strong> Short debuffs lose ~60% duration (un-socketed Bloodthorn = ~2s). Rely on passive auras, on-hit procs, and <em>Item Active</em> sockets.<br/>
+          &bull; <strong>Harder Waves:</strong> +36% HP / +24% dmg, 2&times; Eldritch, no room CD resets, partial Shrines, <code>800g</code> lives.<br/>
+          &bull; <strong>Respect:</strong> <em>Drunk</em> (<strong>40% evasion</strong>), <em>Stone</em>, and <em>Explosive</em> creeps.
+        </div>
+      </div>
+
+      <div class="arena-wrap">
+        <div style="font-size:12.5px;font-weight:700;color:var(--text);margin-bottom:8px;">Cogliacci Arena Cheat Map (What to Look For)</div>
+        
+<svg class="arena-svg" viewBox="0 0 760 360" role="img" aria-label="Cogliacci boss arena diagram showing Spotlight safe circle, Wheel of Wonder spawn edges, Casket, and Respawn Box">
+  <defs>
+    <radialGradient id="spotGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e8b95b" stop-opacity="0.34"/>
+      <stop offset="70%" stop-color="#e8b95b" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#e8b95b" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="redArr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e56464"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="752" height="352" rx="14" fill="#090d14" stroke="#2a354d" stroke-width="2"/>
+  <rect x="20" y="20" width="720" height="320" rx="10" fill="#101521" stroke="#3b2630" stroke-dasharray="6 5" stroke-width="1.5"/>
+
+  <!-- Darkness label -->
+  <text x="36" y="44" fill="#e56464" font-size="13" font-weight="800" font-family="system-ui,sans-serif">DARKNESS (OUTSIDE SPOTLIGHT)</text>
+  <text x="36" y="61" fill="#b9c4d8" font-size="11.5" font-family="system-ui,sans-serif">~160 + 39% HP/s burn · -50% healing · ~2.4k hooks</text>
+
+  <!-- Non-overlap pill -->
+  <rect x="466" y="28" width="258" height="28" rx="7" fill="#182234" stroke="#63b3ed" stroke-opacity="0.6"/>
+  <text x="595" y="46" text-anchor="middle" fill="#63b3ed" font-size="11.5" font-weight="700" font-family="system-ui,sans-serif">Boss attacks NEVER overlap</text>
+
+  <!-- Spotlight circle -->
+  <circle cx="380" cy="182" r="102" fill="url(#spotGlow)"/>
+  <circle cx="380" cy="182" r="76" fill="rgba(232,185,91,0.12)" stroke="#e8b95b" stroke-width="2.5"/>
+  <text x="380" y="172" text-anchor="middle" fill="#e8b95b" font-size="14" font-weight="800" font-family="system-ui,sans-serif">SPOTLIGHT SAFE ZONE</text>
+  <text x="380" y="191" text-anchor="middle" fill="#eef2f9" font-size="11.5" font-family="system-ui,sans-serif">Stay inside the light</text>
+  <text x="380" y="207" text-anchor="middle" fill="#b9c4d8" font-size="11" font-family="system-ui,sans-serif">Unicycle Charge = Physical</text>
+
+  <!-- Wheel lanes from Top, Left, Right -->
+  <line x1="250" y1="22" x2="250" y2="112" stroke="#e56464" stroke-width="3.5" marker-end="url(#redArr)"/>
+  <line x1="24" y1="145" x2="175" y2="145" stroke="#e56464" stroke-width="3.5" marker-end="url(#redArr)"/>
+  <line x1="736" y1="150" x2="565" y2="150" stroke="#e56464" stroke-width="3.5" marker-end="url(#redArr)"/>
+  <rect x="34" y="106" width="198" height="30" rx="6" fill="rgba(229,100,100,0.16)" stroke="#e56464" stroke-opacity="0.5"/>
+  <text x="133" y="125" text-anchor="middle" fill="#ffb3b3" font-size="11.5" font-weight="700" font-family="system-ui,sans-serif">Wheel (~1,900 Pure · Pierces BKB)</text>
+
+  <!-- Casket & Respawn Box -->
+  <rect x="44" y="218" width="184" height="54" rx="8" fill="#171e2d" stroke="#b794f4" stroke-opacity="0.65"/>
+  <text x="136" y="241" text-anchor="middle" fill="#b794f4" font-size="12.5" font-weight="800" font-family="system-ui,sans-serif">Casket Trap</text>
+  <text x="136" y="259" text-anchor="middle" fill="#b9c4d8" font-size="11" font-family="system-ui,sans-serif">Break to reclaim 1 stolen item</text>
+
+  <rect x="532" y="218" width="184" height="54" rx="8" fill="#171e2d" stroke="#f6ad55" stroke-opacity="0.65"/>
+  <text x="624" y="241" text-anchor="middle" fill="#f6ad55" font-size="12.5" font-weight="800" font-family="system-ui,sans-serif">Respawn Box (38k+ HP)</text>
+  <text x="624" y="259" text-anchor="middle" fill="#b9c4d8" font-size="11" font-family="system-ui,sans-serif">Focus together to free allies</text>
+
+  <!-- Safe Bottom Edge Banner -->
+  <rect x="135" y="298" width="490" height="32" rx="8" fill="rgba(79,209,139,0.14)" stroke="#4fd18b" stroke-width="1.5"/>
+  <text x="380" y="318" text-anchor="middle" fill="#4fd18b" font-size="12.5" font-weight="800" font-family="system-ui,sans-serif">BOTTOM EDGE SAFE: Wheel of Wonder NEVER spawns from the bottom</text>
+</svg>
+
+      </div>
+    </div>
+
+    <div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);margin-bottom:7px;">Wheel of Wonder Survival Buttons (Pick At Least One)</div>
+    <div class="pill-row"><span class="gear-pill"><img class="gear-ic" src="data:image/webp;base64,UklGRqgEAABXRUJQVlA4IJwEAACwEgCdASpAAC4APmEoj0UkIqEWrM5IQAYEoAqSfaicChPZ7e/nldNN3lWzi90mI7lD88x0Dhv49+AYu56emFxQ6aGZP5CfpX/u+4H+vG+qtWcvq6V9fp/nEKoO8bxLR5JD5IEJwH9UHo85asDtwFvW7sEl/3K0Af2pIFp4wXyyGKbl6YvZ84nf/CCj44QfWdeKX8H8JLtW+2R5TuuAAAD+//xyfhCJ1IrGoOzuHl6clJbwY+TnDaaJBrdFPqQWih2JwI2vXwki/uZux+2Me+16ygdmGsTkoFe/qbuG4M2e/XGY5zdHq5jhnUGTJnZbJVRtv3DHXKxYBId/Tkb5Qtbrb5DObhxkZdMC8rie2GX2QwRDbODAB8b+GCqdtpJ6QUMpcNXqlz0ZFjwVMAL4wSicSWrPeDgCrUI7E6r7vIxOd7ch42G+mEuqIfifI1cKsk2HBmJjYBpw3apgt9fV41ktoqqcL/rdNA0GVKdaKaMxTMgxuDv4wfR65njLPo1wfefPuGbSavVxsP9T8rDBvDXIXTFMvAGqN0sh5JRrdnXEk8zICB71euNoXQUGVXmPOs9ESKSMFy31jC/x/7TzCEXDMxnS88RcqVtp9sm/eFjvjEPdvArY/47wWOAAt+k76QUsiI8An5gsk9BkabNuS6cGNil9lvil6nOaWiH60MufhrISk/V2pFlwIJFjtQTWsgg+YhglfmKh2Gutdfm1+VWv20AlFP0t2mFEt2W7u/8sOz+LH48RO4dooxLxiHpXDRrc9zOPPalqfa/Oy8vELbUqLqbcQgO7DLx7t5dOiNWSGX1iDf0dMZN+32D0T/Oh4v1cMBHkR3+S6GbAyeu6UxOqH+Ib8mHx6k0AixKvNtiUw5+wtP8XBf8DdHTHOr8ArJlSm/ksd/i1d8ZcMwJxtb4C/ty4z82hasZBf/QHIbkQDAG2oSStBtd9WbPB7Gk61QcRI950qub8/PGBBx1HmYDJB5jxlwg9MEndz00UapN7xzsVxN+uoygmqDrn/4H8bhk/tgm4F6gZkzV0ZFXvOXRHfPoBcQEhx+GLSJb6sCtjNugUAQjPSjtGtE+FghpVAQWWGpAbmveFHuQeLPzx4OcG9+ka9F2aDQEB7R1olrUHyRhvFgzsqjgENuzRSQvzg+lwjFy9bQfJbr4Vdf65E/2INX9uRmKuhsxJMUKouqYEZ5ZOT3a07ob7f4jyFuazUUsLUe7Z0f3TJAk1kHzSOybzL3i2c3rAm8jrNTIZpelJgK4pBiV4IqmBuo7T/PxoRkJJBZFzjNmTJAgzVpCn2dMN57g7KJGy/BihIJD/S7eNpH4sFAEjbJ9Rj7V1A2VLbADqAstc+r/yyNOcUF36bVH3wvr2bIQGNKkDr3O4VHKWQtbux7HDchapeZ+z9WfRq6Sal8iTjejwuQZEjLMkvkQ+B/l+KhkoaGMOI4MV/Rt1IX599B5cJP54PhNfWX24A7460f2gYkHCfvpjA7A/sE86Hb7/437tY1mVQuQFmIGWMHZuvJOv7DxC/PXzx8jXpTRK13M4nNdIPDcWbtRigheIM2RiwhnjDBbhYAAA" alt="Wind Waker / Eul&#x27;s" /><span>Wind Waker / Eul&#x27;s</span> <span class="pill-sub ">Invuln 2.5s</span></span><span class="gear-pill"><img class="gear-ic" src="data:image/webp;base64,UklGRiAFAABXRUJQVlA4IBQFAABQFgCdASpAAC4APl0kjkUjoiEZXJWYOAXEtABOmX2hZ9w81m3tfEJVtwOeY86rfJd5X/ylAX5DfLft1oD/QR9BnPP8dvlXIv6dxG9yB/t+PDoAflT/o+yz/Y+O76W9gT+Zf1H/qcDU1ZsbLnivo+IObqzh7FtUw3MLt2rv3QJGiNaj6hSljBAU7nfdyDSICnNEyf5f0TlJ+nICr2Q+ZYhowvbhsUQ09edb9RRUj9LfYm8KjmPIO5V7Ygs4AP7/wfPKS1kuSRZeiM3zdyz5+ptlni/2a02xLy9zHf0jOKGqpOKD2EFOIbDZTYA3iJTnj8dRADCPwrQbRmuFfrK86yib4hKP2KJ2bl/CkFQ87fzDI85J/MYhKm4LuLtdhDSALBvGYAJ0aTzG5PTuVHGAOOEJsCNV/Q9GqUHzWVqwIogsLgZyPyDD47VvhD8uu0JydLFCeCXpfoxDYJVquGOCceWXHm4z43uiOd+C6L7lWJBqOmO/p6+93OshttzulAXB6A/hD/0+5EAIbRVqFfVB+EPucoS7Mf8OmAXUeYv6NuCtDmOg488DXTiuSj5taGbUWl0fCvpKlAFqaFcauD2LNoMe/XSjFQBxloOhqoB2Yoq4RkZ/arod2HicOxh2Rmu6nQYxjHFg0uwbY2gQcjvPSly/pKMb7C228xZcO6xbIoaCSzIKy/jctmJ4DYWVEjMvPtz3EYWs9gFLEepdZKRMIscSjRQOe2I6cBjLBjyYBG6Ww7QnCf2ZyTB15T2z3buPOb9qnCPK3rwLOiMJ1jUc/wCwQdQwnEUnKFF6d36Xxj6GNC6iPDUUqO0D+ZeXIcn3UdxYmwTtwQSOS+Og7aUjwRNchjrOq10/D7kEQSo7J76mQC4dq1ArRwEMmFj7TekfdhrgHNbsJuyXYKXkH9IsrwbsFll7uqIP6MM/ErEUF1zYyiGmrqV7lO5Bw2rU+rjrgTSx0B8Ffat4SInAVviU/Jrge4bJ5T0XPaH19daAHFlA954Z9c/bs2DoPbNINc6bZ+UNdQH1E2CfGZzawf8v4dvyy2QD8ud3JfHzMqW7fmvKDjLz322HTBxXePQlL35spMQ+L17/qcYLwAwuxze87lONwPf+Arhg8R+9EG93gCIc5gTGsRQwDOVU2Lx2UNR+v07W6W5hflmdbpn/+ESZ4JHRtSwajpS8bVQ7JkOQXYL2lyt/9IVu1MfxZfqzpLWl87O+/N8gIaNn6LdqRB/A8b2/0ymjMjHxyGBayop8QKOOxTUhideg+YsfiX6pLSNX5zLZ77KzdsdZYC0FIF1iW/bRIAhUb/YYzbrT9edzCu4y0pCa/rLz366+vmC7r/tFM78naM6BSvyJTlP7InU33G5TzqbE0Uu60PT1B/vrqRY9XoszQuQJ7coXn++Y9L/Md9Nmf3lmgbJmyuKUuf5jIYJ0qzKNxav9pomtwi60KLr1T5sqfcw1hYNSGRUl4eYtize4JPIaeGYpC2I4AVWjX35kX59/zTZ+y0nqx7hPTRacWLCcr8QCsdnEGHcTsk4aLV9Kp9WMBGqhET0CLjjik8FIQnShYnSuQ2oOrX4yYsIxFWeE90tYkJ/j4c4lem7YOEfWDQtimKl8NCXdudVhMLeIUMWh/b/K+y3ux6lrF/UxiMD4adu1bc5FV6smxTPKsE+XFaZ15pIDMJxHLnfsMsvqDE6PVcpE2NPF284q2kF/tGEwK0sQUQxF0dApyo2rrwrV8AAA" alt="Trickster Cloak" /><span>Trickster Cloak</span> <span class="pill-sub ">Barrier + Invis</span></span><span class="gear-pill"><img class="gear-ic" src="data:image/webp;base64,UklGRsgFAABXRUJQVlA4ILwFAAAQGgCdASpAAC4APlUgjEUjoiEarv4AOAVEtgBOmVxeckCUv+ubjDJPlNDdbbzzE/rj6uf90/YD3HegB/MP7T1gH63ewB+xXpqexH/aP+j+2/wCfr5/7607zF+08xZ8R7L/1XlRuL98GyN/u+MfSBaAH5r9VL+0/ZDzufSf/n9wb+X/2L/k9jz0kXArIzupFtAvwY4W5fitHZyTTCrOFNlIeM9k9zctAdtmYtc0118Rr6UCDkC46PttI2ijPCeiSJiL2EvKauL+Zsnuhv19h0v3TfXjTBUDvaNAAP7/+34pLJGh2OQtDJu6QSvqMKJBTkMawI6Rp+Ynlu81wNWjj4sL5F1TZBdqOpOLFD6XLAcc2QYAkoMAjfEm5NYqLYyuqYIYVhykysGukeFx96ytvheZAtrLQdUIwVK+UO+jhPbC9cdg217CLaZL6lVCTJ7ie/uOPAocfFtiuv+D04H3Dzdv4k7iDJPrmyVlPyLaPMNncS0cBghxRlnwGTIEO460thCb1/fzvg0h/bZxpN4iO6hBAZ59zX8RkcwyKCsBBtpC5zTGnqwueG5zS2p3/H6r/PgSf/ynnNCHQrAs4YKT1pwgzYtE7Mb4J8NYiXLCnFmDplVD+G/k2KxTQ7cC1HCotXgCZv3trcUUchOXvgo28RfgeGtjVs17pwdi1oC1F7bx4wQuFmiePehCXN9HzEZReyHZ0UAXaGrWVaeMKSkh5aY2SIlDwHkXx7BOl9SbqA+ZI4UlvP7kWordlv69er34mEWR08jWdCzbG/p/9diRwba0z1lbf3MKsnO0ruFXMRkgTLrw1v1+FhRiJA+cbgoZnvfIJnfvV7EhmQlYcjxCpqsgv+YYYPxAT0IRwciR+J6OjRZ7gSraMRpgofmClvrnC+JtU+Mb/jEhW+3jOZM3jQhU7iLdCEO4IKLXsXnvn/m64RQlqFI/D+5knJUAjVsBMqqo8qFwKyN7ysSy2s4c2oqIEOuzonACydbOUsCmtaZMyxaTny44wW3bzbDPi2k+gQ3vDyzdkTMstniKEoSywit3cTS+qC1Pntq7puHjXufgUK3YP80pTxnc76vN5NC/SzrGOQ+NbqcyUFRlHZCUcNVoGLnlumwMjkOlD3h7XOzKT23IMvoY4yyqGiIhyObbbvvcvOvlE+PBlMbPr9DHGyoxpWaBtwdzE6u7tH3uWlyKtVAOm1fKXAV7wnQE2+zK6HOeuIJV3vZmuvFHOuDpiUdlLhkRZ4zJXWn/n7gVAeg8c+V6Uy2YHcbgbLxMA07/HvhoEXs2D5wWAQ31FoL27IzAUosjFibxqmNiFMO+VpSmmA1+o8avNXP91LzQntPo0wSp1l3OvlX/qdAfM8+e/l0fRElHoxRU/a4mYPf10kS4jzzeP/AJbeRPwYiQJD7CMvZlctyBTRAxUAolV30DOOzD47578PCIOdqo4A9IBrxnsL9kXdrJVl34fFRiUprX3T+GKhwtHxQ85c3hf3Jgy7NpeB5xtRI/X1djol65I1KqfzjpecLCQOaU/+NTGDAWRBnQ2RPUzkgcStLta8GaQ1Freb/a8PT/+kQpCU77XWbkwcLI8qDicPmSX76VssfRynOj86/ua78BPsQadDPOMlFhG3AwUUnWafVMmVHySKMFF8sXID8cC8MH47rKqTQexImwMxvW5MR1iwsArkz1AqeBN+iURUgJrIzFfeJTPxzZRQlWv9qgTw5Qv+FU14p/MxcGodC6gC1x+ccsVkcM0e7W+LwGbti/Yzk6u1EjKbI+oadBsqyjy2KUKanvxyEVRQKbVcl5qj7W9o8QlrZ8yyOQNWJMo84Kg7L4f3T/d4qQbZUzYFzD4GoWozGMRKt0T06S4pEV3JO1hGaHe1XR/cZnMVHPfxLbJl/U/Dz3OaedFPN+CdIjOkYZ3Ht4mF77/n+uVaxDhmXuLecB4XOKdzYczcGz7fknVWywAAAA" alt="Arcanist&#x27;s Armor" /><span>Arcanist&#x27;s Armor</span> <span class="pill-sub ">Team Pure shield</span></span><span class="gear-pill"><img class="gear-ic" src="data:image/webp;base64,UklGRpIDAABXRUJQVlA4IIYDAACwEQCdASpAAC4APmEoj0WkIqEWqzZIQAYEtQBOmW9jl9P8yy1do8LXYL9U23o54romepJ3mSzSmnXsd4o6SQAqW/RSzK0aXXtpl6SGGgzAfhl+SH4OX+RldgJYS5B+zXhJcHWaMen7TgQ3pL0AZs+fz/TLiMlYzn790aWhyi0XG6YybDZq4O4ASPhckQiP/Lhd+pjm1TQA/v8q+CJtuy89S4KaQvDZhpQWQY27AppAOue007yD6rptxs7lgE3BPNiNdbxgPLJZ/n5jeJZq5hzIQPpkevYat9GxuWh7DeGRXv6ylwB+O1LLwmvqoi7LcEz36XsbpwBNyjLYBD0Jew03u+65esNFHD+QC7w6pwwaOmA2PhXvvDOcerAapslXNZCf8OS7tocluQ34yR1RKIRNL5rDap+INNdhJyyRx+eHaoFghSt+KsZodDK5XvPppzlvgLmGXTThxzdkmtV23sH3owDLHpqis9Y6annDer3Gld5BEukW2GMZv/Zmqt1UT84wclEEM38RqLZjNoDMpkD1WgnEXydw0l/AjLaCXJiE5OdkmLTALXto2iamg+nfYH6tIWhIGSoP44hOrc0mSlvgErcoJb86kr0Th6QcBhIc2f+ypmq48WOZz1+ASJDklkEQ6DP/jTEpHnXHrFfkIws/iCWPCljhDUqgUI4OV8EMVWKovMqDeAsdUxsjkpcWD9SDf9FJdUf2aK+eILEhXqapiakcEGxJV0YwXwyvlT2Cp+auZd6IO+4tXkh5qkshm/KFim/yJ+VvBnp/A2vHyBFQdyLKW75mayXGDwX893o3/tnvUfr36F2l++6/B0ZN+PZw1OSkMbw/4RuyDcw0e/xxFmJ0EY/v+h0G/DyUaYVGxWW3wFh+HvyW2P0F6PQF70vcY71qNPy17nmHqb7MZIN/64hrXwmC8mh/Adv0/Ze60BbWIvMhlyYB4H56GmUYewZ4hmrZRcGCeJVdp2dIC1PZmMHU3ZB6BCjHmONjDFvy6+MKdTPrDv8QamHQAZqpQF03KHY5HThjpkr7FmdtRAcMgViFFdHQATMsVCfguPxoW68CeaehcJCE/jMjgphVKB1HsV9pow3EuCLqtDh+I3L7nP803PYZkhSnkQY6UdHzJ01UsiN3Ao3xBHBOuctk267fOcMYo2hEbRK+BRP+V5jm6X5ELFqvh8p8yLYOchmYZGRaMRvsAA==" alt="Wand of the Brine" /><span>Wand of the Brine</span> <span class="pill-sub ">Bubble save</span></span><span class="gear-pill"><img class="gear-ic" src="data:image/webp;base64,UklGRjgEAABXRUJQVlA4WAoAAAAQAAAAPwAALQAAQUxQSC0AAAABUNy2jbP/0kq/fvc8RMQEkIqACCOlmyiRXLZnN55PtuP/RLZHyIXejH6hIAcAVlA4IOQDAADQEgCdASpAAC4APmEqj0WkIqEWqzUkQAYEtQBYj4vkkklWH+tb5kZKFJtqOec87v02+ov3lD/CecBd833nwT8rPuWTGcH08bierhlhI0XyN/VHo2qfKpETmAML7ZAKtgx46/VP37n562dZzlvYUyoMsFG4bAsswvo5zXaKvMq921gq+06J28h0GD18+miiy3x9ewPEL4t3+l9fV/kFJbAA/v9/nYWwmN0Sk3qX6wdq3Qzn6fDtHlXZGS/0YL2YEbH909dyiJML0/PHagZBinvOV8y4As4pqWg7//mPIeXUSu859jX2D1TwzrwJ3FlWWt9XQ79q2F7aE6/n2PS3k2vJ9zzLvn+LU2bc6+gLz+ERbDdwzZLwbj1Br0TKOhlDjlJ903J3vqCzG/RwUn8gciqACPScT29RuFR/uOt600nF8H9ryyBDfWXsByT80+3vse9JnsY0Cu+mDe+Qhwb4EUsFuq4Sb538HBBOFuXjNKEI9tJm0vJfUS89aR+QHVRGv6vNOzT+g+6efc4nv6LrukeTU2kX+0ZGMniOjtIT/SzQvh/hPCC7I+hKcVnOBqFsW9uhQqPKLFg2cKSeIv7HHZOxJP7bEkkd75eQ8nC67aYmxWdSNFTKyM9hJNjVaaiu4fSLiI1AS5Db4nblNKnnsxnRNKq22YZnZKQr0FtLWI1m5H1Hi+R7z6yFWcpdlBV8C0a8TmW7/bPeAMR7V/68qL/1+SZsuSfELEq26iKQqeFBMErguKEQkAOSemXtjliec9Tai7oc5MMUgi3xDZm39daH6vI53jzJkP0U/UjHZYVeuLVAaAkVaqjb3ysP0bIPht9t+oZxtt5mVITu2VaYzMhb023y2r7f9P9iuJyPGOcgA3s5CFuaububJ4DJ5j59Jp3IXs+MD3BvMWVzsONT0LgXdYqw5zY2o4kaURYQ7jR/sVBKZh8bJA9sucufg4Es3ipHAZTksShJOcwRu5JQcrJ+P02YglPPwFgN0aSJrgUv8hBqVuTjzu1n+wETAIJc6ThxyWwfNKvUdcOGKx7piKcwJa6gsX8X/5xhKik/YHaHAKtI6/Kpn+NiBdli+GF58UJTUaUdJ1dFfN5BerM+FuMzipBY+D/tOZBfqRmv354d5yJj4rSlW1asufBXN3h790F8b6B1/PC3u4d9ZJLdqXIvK7ZwbPlRGh6Do1/keFbsYZ5q8cgOP7sZmXa5/mIcLfG1FqA9BDunkeOsr3Bubk+aMLuYKKHnCW/9FHbK+amEjRuxuUqw3B3CaikUqv9vKaS43eYVKfFmAOgy136u+l7L04/0+v5/+f9983Sdsb6xYvaAAAA=" alt="Blink / Pike" /><span>Blink / Pike</span> <span class="pill-sub ">Gap-cross</span></span><span class="gear-pill"><img class="gear-ic" src="data:image/webp;base64,UklGRuwEAABXRUJQVlA4WAoAAAAQAAAAPwAALQAAQUxQSDAAAAABYNtIkqL8oz2ccY7pafxXREyAJY58EEe+aVMTT1EtQg3/b6JaTGrJ8CYAXsSer1pWUDgglgQAAJAVAJ0BKkAALgA+YSSNRSQiIRgOrVRABgS2AFqNb10H5TzRat21wyUJ3bReYDzoPRl57fUR7yf/g63z4S+Fb2yoL9mf7Thx9/f8NwoORu8oD6hxD/WjWNzqn9r4/foT2BP1w325HQEeQP06unyLmTyduCZ88yC5nAv2f0HZ4BU4ozC9FOBYNLIrHZ/DY8eVTELLM70Q1EWxyL3+ITRwxjKxMR8EHyjP/jpbl9Anr/OpXEi8mCAA/v8qjY5K8T3LwezbMWu5aEU/en+cZSth8YjMswFk5w8V/saFkTfMU56vKAWTisveqJaGx9RfmixX7EOVr19efJBryEuGt0JU7prdP9htcKF/q4tN+yWzz7lgAq+osamaGhObqkRcEhsONSP4EGh/JquE1BTfNpf3SAPtj+ZwGcAw/eRmG/aVEpt5bCIB/bkPoUMK6FjTW/gy4+o5G1kfiJKKXaoeMXfWlFmPojBm1oPQWYDJQZr3F7tJup6NisKrdMRDP+ktXG8VoiThR5m+k8oTN2yFeDX1MMVModplekTyO3ix4eSW7amt88zuNp8Mth8iWPoW9vRPFTPxHn/OTPn9BOISgltWddHIrroWfCPMCiZ6ht0JuKPXdroKkDUQ1Xv49tnEMn7R35tVeH6Jo4F0asp2kVKXgsCc82OMtAE5WDZmlP+nPUtZS0ZyxAagqp8dCFT0QBG4SYNXsGzanmwvdDGwQe20u58LTG4a4MvloQup9pvVAj2jHxkwwDpq/QIsptWVk/Yxu+N3c/cKMxpAvWoaYnXxBCdBquIwC2nFizNX0+fxzzKUl1tvskORutK2832UYb/n/j18z3xU4Pz4HnU6D1ihA6KN5Hzdv9XaB4lqXKFeciaDqLf0zmTCRLyGDP82ogG5IofVVxgqmMLE4FmF2uQ4KbwuircJbhk92mo7jf+adPsWWztkrgVJZDTZEPmTxdnH0p6fiwAvjCZfFcmryTXr5wIkvte29VcsG7cGwC6wbEVqgz9R/4mdgcezgmjme2TsjPnD9IDgpUdafZCVM+69QWGKD3L4cy1QIUuTC4u/omgyfNvGHU8GH0fm7aQgMlhpkDAz06+2CNITa0nG5w3c310qxbkZ0IN2zFqGfvrc4YI3dzSkGLT1oQdQ6tnpj7yjTlEzrCO/+bLzJmO1BqftjbRol94fmSPsHJRNrlNsQ+Ll5CwRccWoAzIByknSmparP3T1zgLFfbleGHtb8Cx1wAu81p6/ju1SYAQoSn34IJ5bAX+OS6i1SfRv6fdhJf0ePcMvhgMClS7IC6jjBMU2d6snN/C+4WtTQS9YTeQOgwEvJq7Wc6Rz2T8FtWXx7eqNkS4vr9+e5uqR+Fcz8V+YvFI7TINkMSSe6bvZbAaMNWDjPRDtir3k8QWa8XBZnYVGUykeyxd/9YJxWBJ/y8R4Fv9NmHjulw9FdbAzD1yoxs47BLLcQr1UDCMsjKEpSiYb4hH8iz+OCPlwnDicFvo2Cb3yj8vRg5bPlv0Jx1m+POXO1VZ8G94Co9bR2dGcmSAuZLWNa/pvyt5n3NxzingpIGEqN7QAAAA=" alt="Force Boots" /><span>Force Boots</span> <span class="pill-sub ">16 heroes / LTO</span></span><span class="gear-pill gear-warn"><img class="gear-ic" src="data:image/webp;base64,UklGRiIEAABXRUJQVlA4IBYEAACwEgCdASpAAC4APmEmj0WkIaEWrM0kQAYEtgBWGcTb7kY1v+9Yv/Vg9RW2N8wHm4+iPeAPQA6TvyqtESoJ+x/Z/KYcFG94wW0qc0LyVfUn/c9wZS47ADjR4kfSiAu3gIv91+WxcTR2V+2M/jUxcaG+uHKB2vjn10jMN5urpqS/qmLNqIKmjTYj9XuqDLkbrz8tXw0RZoYwPtZ7nJnoAAD+/3lROSiBjsZI/MwH9Uc+KgWJxPK7qm3OADlzYqYnX/HAQXo2y8X8CiVZP+ul80avlHpqBNVmr3YLAQ4fWY0RFApp6/uLu7NTOL1byy43iPlgoVo1HFoAE3VKLnsLGqCn0qEVt/z/2y2nR9IhTGdHf0sRAXpMTe4V+qV0Hx6FkpMCre5zSpJ8rD2/MdbAvBMDtoNLu3/zOkzJMh7OOlHQ98N2dvtt9XOnPBbvm9Bfg05TAteGpZfZqTsbzS7nZQGEhyIJYErwwfN/y3IKaTgDNWf0lB06uGaX2nG2aGTq/2UZf5/T8zxJQYrh+6fipB5IXewE/QLFP7nUhZdV49+xNlpOVfQWGrSZcSMLP1jmLXgJ0Gy+GRILQ0dqGqEKHw/lJDNNk0k7QGez4mumqoxRyxrKMsU+lga4iGOosA3DWr1qrTUR1n0h9Ei47aXLADuhMe7pPnja63oQi/N4ShMQ0GvhHMLQ1QV4fOQIB113Yh/QR/TUingZmuXlfRtlVwQfdu+tpnq12M3bKTD3owjFWutQUrm1j5NIiRCnqnxeVTCQYUptXngsdknY5szlINML/09kMsB1yg6/ZawzT7gXXNLO/KXVUYtR65ablI3E5HRj/8tjxZJX3fUXalhZixtusQqLrQNUk/OgeSUd3M/Z/fmGam/PLkFZ76lZtPm69aM1/Nqt0cs2o5gjSI9wig8onTZJoU3+zE44CzMfGW7Yv2NEJwio8pgWUyfZ1QnvrGjHHGnKQ1Tzwd6xP5oJ12Hf0FZ5cGaEb/wPxF6DJ8Bq9cWyMqHNgzk+1cIKdH/fbVRF478PglIL/fHA8J5oie0VSDlvVK2fkpSfOndx0UIPUad2Rehl0xtVRUVcSDvhp8a+ZTsHzoEx9R9uBKTXejV6a0W3P/DX+nZ8s2SVmCxJVy+VitCXchmN/8OGzN+P+Mvr7iBuBc5HMGJojAmeLol6qvHaUvyAZGpXBO3C7O4O8FrZ4HBjQoeJw2BWvuNjWxNtnZRknG+ySocQPs5mauGH2Sr8d8pNYYqNW1AOGvYr8H2Dwv9Gvxle7WPgyXyNmYp9R08s+UC4rm/FPzC9Jjp0P8Y8/2ZEwVwLC2E/NVxhQ0YH1oZZBuMX1sRWxCb/LNDe7ZaN+vX70qhu2LbP9uHJs3jM7mfEPQgL6MAQ6v3v9+3lj4LsAA==" alt="Black King Bar" /><span>BKB</span> <span class="pill-sub c-crimson">DOES NOT BLOCK</span></span></div>
+  </section>
+
+  <section class="panel" id="habits">
+    <div class="habit-head">
+      <h2 style="margin:0;border:0;padding:0;"><span class="sec-num">05</span> Do These 5 Habits Next Match</h2>
+      <span class="habit-meter" id="habitMeter">0 / 5 Ready</span>
+    </div>
+    <div class="habit-list">
+      <label class="habit-item">
+        <input type="checkbox" class="habit-check" data-hid="h1" />
+        <div><strong>1. Buy 1&ndash;2 cheap parts in Act 1 before rolling</strong><span>Trigger the ~12&times; Recipe Magnet instead of wasting gold on blind 50g rerolls.</span></div>
+      </label>
+      <label class="habit-item">
+        <input type="checkbox" class="habit-check" data-hid="h2" />
+        <div><strong>2. Lock core upgrades or Souvenirs before leaving</strong><span>Never let a good LTO roll vanish when you are just a room away from affording it.</span></div>
+      </label>
+      <label class="habit-item">
+        <input type="checkbox" class="habit-check" data-hid="h3" />
+        <div><strong>3. Bank gold in Sideshow 1 for Stage 2-1 (5,400g&ndash;5,975g+)</strong><span>Skip fluff buys in Sideshow 1 so Spell Prism, Trickster Cloak, and Watcher's Gaze roll cleanly.</span></div>
+      </label>
+      <label class="habit-item">
+        <input type="checkbox" class="habit-check" data-hid="h4" />
+        <div><strong>4. Respect Wheel of Wonder &amp; stand inside Spotlight</strong><span>Have Wind Waker, Cloak, Arcanist's Armor, Brine, or Blink/Force &mdash; never trust BKB for Wheel.</span></div>
+      </label>
+      <label class="habit-item">
+        <input type="checkbox" class="habit-check" data-hid="h5" />
+        <div><strong>5. Coordinate squad auras so nothing gets wasted</strong><span>Only 1 hero needs Watcher's Gaze, AC, Shiva's, Parasma, or Bloodstone; everyone else can stack Crest / Radiance / Robe.</span></div>
+      </label>
+    </div>
+
+    <div class="next-cta-bar">
+      <div>
+        <strong style="font-size:14.5px;display:block;">Ready to pick your hero &amp; build?</strong>
+        <span class="small text2">Keep the Cheat Sheet open on a second monitor or open the Interactive Builder to track your exact match loadout.</span>
+      </div>
+      <div class="cta-btns">
+        <a href="./simple.html" class="btn-primary">Open Simple Cheat Sheet &rarr;</a>
+        <a href="./detailed.html" class="btn-gold">Open Detailed 31-Hero Builder &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footnote">
+    Unofficial fan guide for Dota 2: Midway of Madness. Game icons and names belong to Valve Corporation.
+  </footer>
+
+</main>
+
+<script>
+const goldSlider = document.getElementById('goldSlider');
+const simGoldVal = document.getElementById('simGoldVal');
+const presetBtns = [...document.querySelectorAll('.preset-btn')];
+
+function evalCard(id, okCond, warnCond, okText, warnText, badText) {
+  const el = document.getElementById(id);
+  const st = el.querySelector('.sim-status');
+  el.classList.remove('ok', 'warn', 'bad');
+  if (okCond) {
+    el.classList.add('ok');
+    st.textContent = okText;
+  } else if (warnCond) {
+    el.classList.add('warn');
+    st.textContent = warnText;
+  } else {
+    el.classList.add('bad');
+    st.textContent = badText;
+  }
+}
+
+function updateGoldSim(val) {
+  const g = Number(val);
+  goldSlider.value = g;
+  simGoldVal.textContent = g.toLocaleString() + 'g';
+  presetBtns.forEach(b => b.classList.toggle('active', Number(b.dataset.gold) === g));
+
+  evalCard('simEcon', g >= 2400, false, 'Full Odds (Safe)', '', '0.04x Penalty (Need 2,400g)');
+  evalCard('simStd', g >= 2934, false, 'Full Odds (Safe)', '', '0.04x Penalty (Need 2,934g)');
+  evalCard('simPrem', g >= 3467, false, 'Full Odds (Safe)', '', '0.04x Penalty (Need 3,467g)');
+  evalCard('simAnt', g >= 5975, g >= 5400, 'All Stage 2-1 Safe', 'Prism Safe (Need 5,975g for Gaze)', '0.04x Penalty (Need 5,400g+)');
+}
+
+goldSlider.addEventListener('input', e => updateGoldSim(e.target.value));
+presetBtns.forEach(btn => btn.addEventListener('click', () => updateGoldSim(btn.dataset.gold)));
+updateGoldSim(2950);
+
+const DMG_MODES = {
+  base: {
+    note: 'At base 65 Armor / 35% MR, raw physical bounces off (20.4%) while Magic (65%) and Pure (100%) shred him.',
+    bars: [
+      { id: 'Unshredded Physical', pct: 20.4, lbl: '20.4%', color: '#e56464' },
+      { id: 'Shredded Physical (Gaze + AC)', pct: 48.0, lbl: '~48%', color: '#f6ad55' },
+      { id: 'Magic Damage (Base)', pct: 65.0, lbl: '65.0%', color: '#63b3ed' },
+      { id: 'Pure Damage', pct: 100.0, lbl: '100%', color: '#4fd18b' }
+    ]
+  },
+  scaled: {
+    note: 'Puppet King scaling (~73 Armor / ~59% MR): casters still want Parasma / Shiva\'s / E-Blade for Phase 2!',
+    bars: [
+      { id: 'Unshredded Physical', pct: 18.6, lbl: '~18.6%', color: '#e56464' },
+      { id: 'Shredded Physical (Gaze + AC)', pct: 42.0, lbl: '~42%', color: '#f6ad55' },
+      { id: 'Magic Damage (Needs -MR)', pct: 41.0, lbl: '~41%', color: '#63b3ed' },
+      { id: 'Pure Damage', pct: 100.0, lbl: '100%', color: '#4fd18b' }
+    ]
+  }
+};
+
+const dmgBarsEl = document.getElementById('dmgBars');
+const dmgNoteEl = document.getElementById('dmgNote');
+const diffBtns = [...document.querySelectorAll('.diff-btn')];
+
+function renderDmg(mode) {
+  const d = DMG_MODES[mode];
+  diffBtns.forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+  dmgNoteEl.textContent = d.note;
+  dmgBarsEl.innerHTML = d.bars.map(b => `
+    <div class="bar-item">
+      <div class="bar-lbl-row"><span class="text2">${b.id}</span><strong style="color:${b.color}">${b.lbl}</strong></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${b.pct}%;background:${b.color};"></div></div>
+    </div>
+  `).join('');
+}
+
+diffBtns.forEach(b => b.addEventListener('click', () => renderDmg(b.dataset.mode)));
+renderDmg('base');
+
+const HABIT_KEY = 'pk_learn_habits_v1';
+const habitBoxes = [...document.querySelectorAll('.habit-check')];
+const habitMeter = document.getElementById('habitMeter');
+
+function saveHabits() {
+  const checked = habitBoxes.filter(c => c.checked).map(c => c.dataset.hid);
+  try { localStorage.setItem(HABIT_KEY, JSON.stringify(checked)); } catch (e) {}
+  habitBoxes.forEach(c => c.closest('.habit-item').classList.toggle('done', c.checked));
+  habitMeter.textContent = checked.length + ' / 5 Ready';
+}
+
+try {
+  const saved = JSON.parse(localStorage.getItem(HABIT_KEY) || '[]');
+  habitBoxes.forEach(c => { if (saved.includes(c.dataset.hid)) c.checked = true; });
+} catch (e) {}
+habitBoxes.forEach(c => c.addEventListener('change', saveHabits));
+saveHabits();
+</script>
+</body>
+</html>
