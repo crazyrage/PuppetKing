@@ -407,15 +407,16 @@
   .stage-box {
     background: var(--surface-2);
     border: 1px solid var(--border);
+    border-top: 3px solid var(--border-hi);
     border-radius: 10px;
     padding: 10px;
     display: flex;
     flex-direction: column;
     gap: 5px;
   }
-  .stage-box.hi { border-color: rgba(232,185,91,0.55); background: rgba(232,185,91,0.08); }
-  .stage-box.save { border-color: rgba(99,179,237,0.5); background: rgba(99,179,237,0.08); }
-  .stage-box.boss { border-color: rgba(229,100,100,0.5); background: rgba(229,100,100,0.08); }
+  .stage-box.hi { border-color: rgba(232,185,91,0.55); border-top-color: var(--gold); background: rgba(232,185,91,0.08); }
+  .stage-box.save { border-color: rgba(99,179,237,0.5); border-top-color: var(--mag); background: rgba(99,179,237,0.08); }
+  .stage-box.boss { border-color: rgba(229,100,100,0.5); border-top-color: var(--crimson); background: rgba(229,100,100,0.08); }
   .act-tag {
     display: inline-block;
     align-self: flex-start;
@@ -472,12 +473,49 @@
   .bar-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
 
   .arena-wrap {
-    background: #0d121b;
+    background: linear-gradient(180deg, #101622 0%, #0b0f17 100%);
     border: 1px solid var(--border-hi);
-    border-radius: 11px;
-    padding: 12px;
+    border-radius: 13px;
+    padding: 14px;
+    margin-bottom: 14px;
   }
-  .arena-svg { width: 100%; height: auto; display: block; border-radius: 8px; }
+  .arena-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .map-filter-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    background: var(--bg);
+    padding: 3px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  .map-filter-btn {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .map-filter-btn:hover { color: var(--text); }
+  .map-filter-btn.active {
+    background: var(--gold-bg);
+    color: var(--gold);
+    border-color: rgba(232,185,91,0.45);
+  }
+  .arena-svg { width: 100%; height: auto; display: block; border-radius: 10px; }
+  .arena-svg .map-layer { transition: opacity 0.2s ease; }
+  .arena-svg .map-layer.dimmed { opacity: 0.16; }
 
   /* Force RNG Grid */
   .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
@@ -1028,91 +1066,205 @@
 
   <section class="panel" id="fight">
     <h2><span class="sec-num">06</span> Survive Waves &amp; Beat Cogliacci</h2>
-    <div class="fight-grid">
-      <div>
-        <div class="dmg-box" style="margin-bottom:12px;">
-          <div class="dmg-head">
-            <strong style="font-size:14.5px;">Why Right-Clicks Feel Weak</strong>
-            <div class="diff-pills" role="group" aria-label="Armor scaling toggle">
-              <button type="button" class="diff-btn active" data-mode="base">Base (65 Arm / 35% MR)</button>
-              <button type="button" class="diff-btn" data-mode="scaled">Puppet King (~73 / ~59%)</button>
-            </div>
+    <div class="grid-2" style="margin-bottom:14px;">
+      <div class="dmg-box">
+        <div class="dmg-head">
+          <strong style="font-size:14.5px;">Why Right-Clicks Feel Weak</strong>
+          <div class="diff-pills" role="group" aria-label="Armor scaling toggle">
+            <button type="button" class="diff-btn active" data-mode="base">Base (65 Arm / 35% MR)</button>
+            <button type="button" class="diff-btn" data-mode="scaled">Puppet King (~73 / ~59%)</button>
           </div>
-          <div id="dmgBars"></div>
-          <p class="small text2" id="dmgNote" style="margin:8px 0 0;"></p>
         </div>
-
-        <div class="info-box">
-          <strong class="box-h">~60% Status Resist &amp; 3 Wave Killers</strong>
-          &bull; <strong>Status Resist:</strong> Short debuffs lose ~60% duration (un-socketed Bloodthorn = ~2s). Rely on passive auras, on-hit procs, and <em>Item Active</em> sockets.<br/>
-          &bull; <strong>Harder Waves:</strong> +36% HP / +24% dmg, 2&times; Eldritch, no room CD resets, partial Shrines, <code>800g</code> lives.<br/>
-          &bull; <strong>Respect:</strong> <em>Drunk</em> (<strong>40% evasion</strong>), <em>Stone</em>, and <em>Explosive</em> creeps.
-        </div>
+        <div id="dmgBars"></div>
+        <p class="small text2" id="dmgNote" style="margin:8px 0 0;"></p>
       </div>
 
-      <div class="arena-wrap">
-        <div style="font-size:12.5px;font-weight:700;color:var(--text);margin-bottom:8px;">Cogliacci Arena Cheat Map (What to Look For)</div>
-        
-<svg class="arena-svg" viewBox="0 0 760 390" role="img" aria-label="Cogliacci Puppet King boss arena diagram showing Spotlight safe circle, full-arena Wheel of Wonder sweeps, Casket, Weak Man Tonic, and Respawn Box">
+      <div class="info-box">
+        <strong class="box-h">~60% Status Resist &amp; 3 Wave Killers</strong>
+        &bull; <strong>Status Resist:</strong> Short debuffs lose ~60% duration (un-socketed Bloodthorn = ~2s). Rely on passive auras, on-hit procs, and <em>Item Active</em> sockets.<br/>
+        &bull; <strong>Harder Waves:</strong> +36% HP / +24% dmg, 2&times; Eldritch, no room CD resets, partial Shrines, <code>800g</code> lives.<br/>
+        &bull; <strong>Respect:</strong> <em>Drunk</em> (<strong>40% evasion</strong>), <em>Stone</em>, and <em>Explosive</em> creeps.
+      </div>
+    </div>
+
+    <div class="arena-wrap">
+      <div class="arena-head">
+        <strong style="font-size:14px;color:var(--text);">Cogliacci Tactical Arena Map &mdash; Puppet King (Phase 1 &amp; 2)</strong>
+        <div class="map-filter-group" role="group" aria-label="Filter Arena Map Layers">
+          <button type="button" class="map-filter-btn active" data-layer="all">All</button>
+          <button type="button" class="map-filter-btn" data-layer="spotlight">Spotlight</button>
+          <button type="button" class="map-filter-btn" data-layer="wheel">Wheel of Wonder</button>
+          <button type="button" class="map-filter-btn" data-layer="objects">Arena Objects</button>
+        </div>
+      </div>
+      
+<svg class="arena-svg" id="arenaSvg" viewBox="0 0 960 440" role="img" aria-label="Cogliacci Puppet King tactical boss arena map showing circus ring floor, Darkness burn rim, Spotlight safe zone, full-arena spoked Wheel sweeps, Casket, Weak Man Tonic Vessel, and Respawn Box">
   <defs>
+    <radialGradient id="arenaFloor" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#172034"/>
+      <stop offset="62%" stop-color="#101624"/>
+      <stop offset="100%" stop-color="#090c14"/>
+    </radialGradient>
     <radialGradient id="spotGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#e8b95b" stop-opacity="0.34"/>
-      <stop offset="70%" stop-color="#e8b95b" stop-opacity="0.14"/>
+      <stop offset="0%" stop-color="#f5c451" stop-opacity="0.38"/>
+      <stop offset="65%" stop-color="#e8b95b" stop-opacity="0.16"/>
       <stop offset="100%" stop-color="#e8b95b" stop-opacity="0"/>
     </radialGradient>
+    <radialGradient id="emberGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f6ad55" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#e56464" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="ringClip">
+      <circle cx="480" cy="228" r="174"/>
+    </clipPath>
+    <clipPath id="cogClip">
+      <circle cx="480" cy="60" r="25"/>
+    </clipPath>
     <marker id="redArr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#e56464"/>
     </marker>
+    <marker id="goldArr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f5c451"/>
+    </marker>
+    <g id="wheelDisc">
+      <circle cx="0" cy="0" r="16" fill="#291219" stroke="#e56464" stroke-width="2.5"/>
+      <circle cx="0" cy="0" r="11" fill="none" stroke="#e8b95b" stroke-width="1.3" stroke-opacity="0.8"/>
+      <line x1="-11" y1="0" x2="11" y2="0" stroke="#ffb3b3" stroke-width="1.4"/>
+      <line x1="0" y1="-11" x2="0" y2="11" stroke="#ffb3b3" stroke-width="1.4"/>
+      <line x1="-8" y1="-8" x2="8" y2="8" stroke="#ffb3b3" stroke-width="1.2"/>
+      <line x1="-8" y1="8" x2="8" y2="-8" stroke="#ffb3b3" stroke-width="1.2"/>
+      <circle cx="0" cy="0" r="4" fill="#e8b95b"/>
+    </g>
   </defs>
 
-  <rect x="4" y="4" width="752" height="382" rx="14" fill="#090d14" stroke="#2a354d" stroke-width="2"/>
-  <rect x="20" y="20" width="720" height="350" rx="10" fill="#101521" stroke="#3b2630" stroke-dasharray="6 5" stroke-width="1.5"/>
+  <!-- Outer Frame & Darkness Arena Floor -->
+  <g class="map-base">
+    <rect x="4" y="4" width="952" height="432" rx="16" fill="#080b12" stroke="#2d3954" stroke-width="2"/>
+    <rect x="18" y="18" width="924" height="404" rx="12" fill="url(#arenaFloor)" stroke="#3e2631" stroke-dasharray="7 5" stroke-width="1.5"/>
 
-  <!-- Darkness label -->
-  <text x="36" y="44" fill="#e56464" font-size="13" font-weight="800" font-family="system-ui,sans-serif">DARKNESS (OUTSIDE SPOTLIGHT)</text>
-  <text x="36" y="61" fill="#b9c4d8" font-size="11.5" font-family="system-ui,sans-serif">~160 + 39% HP/s burn · -50% healing · ~2.4k hooks</text>
+    <!-- Circus Ring Wedge Pattern -->
+    <g clip-path="url(#ringClip)" opacity="0.7">
+      <path d="M480,228 L480,48 L608,98 Z" fill="#182236"/>
+      <path d="M480,228 L660,228 L608,358 Z" fill="#182236"/>
+      <path d="M480,228 L480,408 L352,358 Z" fill="#182236"/>
+      <path d="M480,228 L300,228 L352,98 Z" fill="#182236"/>
+    </g>
+    <circle cx="480" cy="228" r="174" fill="none" stroke="#473b2a" stroke-width="2" stroke-dasharray="8 6"/>
+    <circle cx="480" cy="228" r="134" fill="none" stroke="#2a354d" stroke-width="1" stroke-dasharray="4 5"/>
 
-  <!-- Non-overlap pill -->
-  <rect x="470" y="28" width="254" height="28" rx="7" fill="#182234" stroke="#63b3ed" stroke-opacity="0.6"/>
-  <text x="597" y="46" text-anchor="middle" fill="#63b3ed" font-size="11.5" font-weight="700" font-family="system-ui,sans-serif">Boss attacks NEVER overlap</text>
+    <!-- Brass Corner Posts -->
+    <circle cx="30" cy="30" r="4" fill="#e8b95b" opacity="0.65"/>
+    <circle cx="930" cy="30" r="4" fill="#e8b95b" opacity="0.65"/>
+    <circle cx="30" cy="374" r="4" fill="#e8b95b" opacity="0.65"/>
+    <circle cx="930" cy="374" r="4" fill="#e8b95b" opacity="0.65"/>
 
-  <!-- Spotlight circle -->
-  <circle cx="380" cy="182" r="98" fill="url(#spotGlow)"/>
-  <circle cx="380" cy="182" r="74" fill="rgba(232,185,91,0.12)" stroke="#e8b95b" stroke-width="2.5"/>
-  <text x="380" y="172" text-anchor="middle" fill="#e8b95b" font-size="14" font-weight="800" font-family="system-ui,sans-serif">SPOTLIGHT SAFE ZONE</text>
-  <text x="380" y="190" text-anchor="middle" fill="#eef2f9" font-size="11.5" font-family="system-ui,sans-serif">Stay inside the moving light</text>
-  <text x="380" y="206" text-anchor="middle" fill="#b9c4d8" font-size="11" font-family="system-ui,sans-serif">Unicycle Charge = Physical</text>
+    <!-- Cogliacci Boss Medallion -->
+    <circle cx="480" cy="60" r="30" fill="#1b141b" stroke="#e56464" stroke-width="1.5" stroke-opacity="0.7"/>
+    <image href="data:image/webp;base64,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" x="455" y="35" width="50" height="50" clip-path="url(#cogClip)" preserveAspectRatio="xMidYMid slice"/>
+    <circle cx="480" cy="60" r="26" fill="none" stroke="#e8b95b" stroke-width="2.5"/>
+    <rect x="434" y="89" width="92" height="19" rx="9" fill="#181f2e" stroke="#e8b95b" stroke-opacity="0.65"/>
+    <text x="480" y="102" text-anchor="middle" fill="#e8b95b" font-size="10.5" font-weight="800" font-family="system-ui,sans-serif">COGLIACCI</text>
 
-  <!-- Full-arena Wheel lanes (Top sweeping down, Left, Right, Bottom-edge sweep) -->
-  <line x1="258" y1="22" x2="258" y2="306" stroke="#e56464" stroke-opacity="0.72" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#redArr)"/>
-  <line x1="24" y1="148" x2="294" y2="148" stroke="#e56464" stroke-width="3" marker-end="url(#redArr)"/>
-  <line x1="736" y1="150" x2="466" y2="150" stroke="#e56464" stroke-width="3" marker-end="url(#redArr)"/>
-  <line x1="510" y1="316" x2="510" y2="256" stroke="#e56464" stroke-width="3" marker-end="url(#redArr)"/>
+    <!-- 1 Attack At A Time Pill -->
+    <rect x="634" y="28" width="292" height="30" rx="8" fill="#151f31" stroke="#63b3ed" stroke-opacity="0.65"/>
+    <circle cx="651" cy="43" r="4" fill="#63b3ed"/>
+    <text x="786" y="47" text-anchor="middle" fill="#8cc8ff" font-size="11.5" font-weight="700" font-family="system-ui,sans-serif">1 ATTACK AT A TIME · Never overlaps</text>
+  </g>
 
-  <rect x="34" y="88" width="212" height="40" rx="7" fill="rgba(229,100,100,0.18)" stroke="#e56464" stroke-opacity="0.65"/>
-  <text x="140" y="105" text-anchor="middle" fill="#ffb3b3" font-size="11.5" font-weight="800" font-family="system-ui,sans-serif">Wheel (~1,900 Pure · Pierces BKB)</text>
-  <text x="140" y="121" text-anchor="middle" fill="#ffd6d6" font-size="10.5" font-family="system-ui,sans-serif">2x wheels &amp; rate in Phase 2 (Encore)</text>
+  <!-- Layer: Spotlight & Darkness -->
+  <g class="map-layer" data-layer="spotlight">
+    <rect x="34" y="28" width="306" height="58" rx="9" fill="rgba(22,16,24,0.88)" stroke="#e56464" stroke-opacity="0.6"/>
+    <text x="48" y="47" fill="#ff9d9d" font-size="12" font-weight="800" font-family="system-ui,sans-serif">DARKNESS (OUTSIDE LIGHT)</text>
+    <text x="48" y="63" fill="#cfd8e8" font-size="10.5" font-family="system-ui,sans-serif">~160 + 39% HP/s burn (2x summons)</text>
+    <text x="48" y="77" fill="#cfd8e8" font-size="10.5" font-family="system-ui,sans-serif">-50% healing in P2 · ~2.4k hooks pull you out</text>
 
-  <!-- Weak Man Tonic callout -->
-  <rect x="524" y="88" width="200" height="40" rx="7" fill="#171e2d" stroke="#e56464" stroke-opacity="0.55"/>
-  <text x="624" y="105" text-anchor="middle" fill="#f6ad55" font-size="11.5" font-weight="800" font-family="system-ui,sans-serif">Weak Man Tonic Vessel</text>
-  <text x="624" y="121" text-anchor="middle" fill="#b9c4d8" font-size="10.5" font-family="system-ui,sans-serif">Break vessel to end -50% HP/dmg</text>
+    <!-- Hook tendrils from outer darkness -->
+    <path d="M 380,46 Q 412,52 406,96" fill="none" stroke="#e56464" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#redArr)" opacity="0.7"/>
+    <path d="M 596,46 Q 552,60 554,104" fill="none" stroke="#e56464" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#redArr)" opacity="0.7"/>
 
-  <!-- Casket & Respawn Box -->
-  <rect x="44" y="216" width="188" height="54" rx="8" fill="#171e2d" stroke="#b794f4" stroke-opacity="0.65"/>
-  <text x="138" y="239" text-anchor="middle" fill="#b794f4" font-size="12.5" font-weight="800" font-family="system-ui,sans-serif">Casket Trap</text>
-  <text x="138" y="257" text-anchor="middle" fill="#b9c4d8" font-size="11" font-family="system-ui,sans-serif">Break to reclaim 1 stolen item</text>
+    <!-- Center Moving Spotlight Safe Zone -->
+    <circle cx="480" cy="228" r="106" fill="url(#spotGlow)"/>
+    <circle cx="480" cy="228" r="78" fill="rgba(232,185,91,0.13)" stroke="#f5c451" stroke-width="2.5"/>
+    <path d="M 544,168 A 88,88 0 0 1 564,218" fill="none" stroke="#f5c451" stroke-width="2" marker-end="url(#goldArr)" opacity="0.85"/>
+    <path d="M 416,288 A 88,88 0 0 1 396,238" fill="none" stroke="#f5c451" stroke-width="2" marker-end="url(#goldArr)" opacity="0.85"/>
+    <text x="480" y="216" text-anchor="middle" fill="#f5c451" font-size="13.5" font-weight="800" font-family="system-ui,sans-serif">SPOTLIGHT SAFE ZONE</text>
+    <text x="480" y="234" text-anchor="middle" fill="#ffffff" font-size="11.5" font-family="system-ui,sans-serif">Stay inside moving light</text>
+    <text x="480" y="251" text-anchor="middle" fill="#f6ad55" font-size="10.5" font-weight="700" font-family="system-ui,sans-serif">Unicycle = Physical (2,860)</text>
+  </g>
 
-  <rect x="528" y="216" width="192" height="54" rx="8" fill="#171e2d" stroke="#f6ad55" stroke-opacity="0.65"/>
-  <text x="624" y="239" text-anchor="middle" fill="#f6ad55" font-size="12.5" font-weight="800" font-family="system-ui,sans-serif">Respawn Box (38k+ HP)</text>
-  <text x="624" y="257" text-anchor="middle" fill="#b9c4d8" font-size="11" font-family="system-ui,sans-serif">Focus together to free allies</text>
+  <!-- Layer: Wheel of Wonder -->
+  <g class="map-layer" data-layer="wheel">
+    <!-- Translucent sweep lanes -->
+    <rect x="346" y="24" width="28" height="346" rx="6" fill="rgba(229,100,100,0.10)"/>
+    <rect x="26" y="178" width="366" height="28" rx="6" fill="rgba(229,100,100,0.10)"/>
+    <rect x="568" y="178" width="366" height="28" rx="6" fill="rgba(229,100,100,0.10)"/>
+    <rect x="586" y="302" width="28" height="72" rx="6" fill="rgba(229,100,100,0.12)"/>
 
-  <!-- Bottom Edge Warning Banner -->
-  <rect x="64" y="324" width="632" height="32" rx="8" fill="rgba(229,100,100,0.16)" stroke="#e56464" stroke-width="1.5"/>
-  <text x="380" y="344" text-anchor="middle" fill="#ffb3b3" font-size="12" font-weight="800" font-family="system-ui,sans-serif">NO SAFE EDGE ON PUPPET KING: Bottom edge gets hit &amp; Phase 2 ("The Encore") doubles Wheel waves!</text>
+    <line x1="360" y1="26" x2="360" y2="368" stroke="#e56464" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#redArr)"/>
+    <line x1="28" y1="192" x2="388" y2="192" stroke="#e56464" stroke-width="3" marker-end="url(#redArr)"/>
+    <line x1="932" y1="192" x2="572" y2="192" stroke="#e56464" stroke-width="3" marker-end="url(#redArr)"/>
+    <line x1="600" y1="374" x2="600" y2="306" stroke="#e56464" stroke-width="3" marker-end="url(#redArr)"/>
+
+    <!-- Spoked Wheel Discs -->
+    <use href="#wheelDisc" x="360" y="142"/>
+    <use href="#wheelDisc" x="236" y="192"/>
+    <use href="#wheelDisc" x="722" y="192"/>
+    <use href="#wheelDisc" x="600" y="342"/>
+
+    <!-- Wheel Callout Card -->
+    <rect x="34" y="102" width="274" height="58" rx="9" fill="rgba(48,17,24,0.92)" stroke="#e56464" stroke-opacity="0.75"/>
+    <text x="48" y="121" fill="#ffb3b3" font-size="12" font-weight="800" font-family="system-ui,sans-serif">WHEEL OF WONDER</text>
+    <text x="48" y="137" fill="#ffd6d6" font-size="10.5" font-family="system-ui,sans-serif">~1,900 Pure · PIERCES BKB · Kills summons</text>
+    <text x="48" y="152" fill="#f5c451" font-size="10.5" font-weight="700" font-family="system-ui,sans-serif">Phase 2 ("The Encore"): 2x wheels &amp; spawn rate</text>
+  </g>
+
+  <!-- Layer: Arena Objects & Phase 2 Hazards -->
+  <g class="map-layer" data-layer="objects">
+    <!-- Weak Man Tonic Vessel -->
+    <rect x="664" y="98" width="262" height="58" rx="9" fill="#151d2c" stroke="#f6ad55" stroke-opacity="0.65"/>
+    <rect x="678" y="113" width="22" height="28" rx="5" fill="#212d42" stroke="#4fd18b" stroke-width="1.5"/>
+    <rect x="684" y="108" width="10" height="6" rx="2" fill="#e8b95b"/>
+    <circle cx="689" cy="128" r="5" fill="#4fd18b" opacity="0.8"/>
+    <text x="712" y="122" fill="#f6ad55" font-size="12" font-weight="800" font-family="system-ui,sans-serif">Weak Man Tonic Vessel</text>
+    <text x="712" y="139" fill="#c2ccdc" font-size="10.5" font-family="system-ui,sans-serif">Break vessel to end -50% HP &amp; dmg</text>
+
+    <!-- Casket Trap -->
+    <rect x="34" y="242" width="264" height="62" rx="9" fill="#151d2c" stroke="#b794f4" stroke-opacity="0.7"/>
+    <polygon points="52,255 68,255 72,271 66,292 54,292 48,271" fill="#281f3d" stroke="#b794f4" stroke-width="1.6"/>
+    <line x1="60" y1="262" x2="60" y2="284" stroke="#b794f4" stroke-width="1.5"/>
+    <line x1="54" y1="269" x2="66" y2="269" stroke="#b794f4" stroke-width="1.5"/>
+    <text x="84" y="267" fill="#c9aeff" font-size="12.5" font-weight="800" font-family="system-ui,sans-serif">Casket Trap</text>
+    <text x="84" y="285" fill="#c2ccdc" font-size="10.5" font-family="system-ui,sans-serif">Steals 1 item until broken fast</text>
+
+    <!-- Respawn Box -->
+    <rect x="664" y="238" width="262" height="72" rx="9" fill="#151d2c" stroke="#f6ad55" stroke-opacity="0.7"/>
+    <rect x="678" y="253" width="24" height="24" rx="4" fill="#2c2218" stroke="#f6ad55" stroke-width="1.6"/>
+    <line x1="678" y1="253" x2="702" y2="277" stroke="#f6ad55" stroke-width="1.2"/>
+    <line x1="702" y1="253" x2="678" y2="277" stroke="#f6ad55" stroke-width="1.2"/>
+    <text x="714" y="262" fill="#f6ad55" font-size="12" font-weight="800" font-family="system-ui,sans-serif">Respawn Box (38k+ HP)</text>
+    <text x="714" y="278" fill="#c2ccdc" font-size="10.5" font-family="system-ui,sans-serif">Focus together to revive allies</text>
+    <rect x="714" y="288" width="194" height="7" rx="3.5" fill="#090d14" stroke="#394866"/>
+    <rect x="715" y="289" width="132" height="5" rx="2.5" fill="#e56464"/>
+
+    <!-- Phase 2 Bounce Burn Pool -->
+    <rect x="34" y="320" width="264" height="40" rx="8" fill="#181720" stroke="#f6ad55" stroke-opacity="0.5"/>
+    <circle cx="56" cy="340" r="13" fill="url(#emberGlow)"/>
+    <circle cx="56" cy="340" r="6" fill="#f6ad55" opacity="0.9"/>
+    <text x="78" y="337" fill="#f6ad55" font-size="11" font-weight="800" font-family="system-ui,sans-serif">Phase 2 Bounce Burn Pools</text>
+    <text x="78" y="352" fill="#c2ccdc" font-size="10" font-family="system-ui,sans-serif">Balls leave 3.5s 900 DPS fire zones</text>
+  </g>
+
+  <!-- Bottom Edge Hazard Banner -->
+  <g class="map-base">
+    <rect x="34" y="382" width="892" height="32" rx="8" fill="rgba(229,100,100,0.18)" stroke="#e56464" stroke-width="1.5"/>
+    <polygon points="56,390 48,405 64,405" fill="#f5c451"/>
+    <text x="56" y="403" text-anchor="middle" fill="#140b05" font-size="10" font-weight="900" font-family="system-ui,sans-serif">!</text>
+    <polygon points="904,390 896,405 912,405" fill="#f5c451"/>
+    <text x="904" y="403" text-anchor="middle" fill="#140b05" font-size="10" font-weight="900" font-family="system-ui,sans-serif">!</text>
+    <text x="480" y="402" text-anchor="middle" fill="#ffb8b8" font-size="12" font-weight="800" font-family="system-ui,sans-serif">PUPPET KING WARNING: NO SAFE EDGE — Bottom edge gets swept &amp; Phase 2 ("The Encore") doubles Wheel waves!</text>
+  </g>
 </svg>
 
-      </div>
     </div>
 
     <div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);margin-bottom:7px;">Wheel of Wonder Survival Buttons (Pick At Least One)</div>
@@ -1267,6 +1419,18 @@ bossTabBtns.forEach(btn => {
     const id = btn.dataset.bpane;
     bossTabBtns.forEach(b => b.classList.toggle('active', b === btn));
     bossPanes.forEach(p => p.classList.toggle('active', p.id === id));
+  });
+});
+
+const mapFilterBtns = [...document.querySelectorAll('.map-filter-btn')];
+const mapLayers = [...document.querySelectorAll('#arenaSvg .map-layer')];
+mapFilterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const layer = btn.dataset.layer;
+    mapFilterBtns.forEach(b => b.classList.toggle('active', b === btn));
+    mapLayers.forEach(g => {
+      g.classList.toggle('dimmed', layer !== 'all' && g.dataset.layer !== layer);
+    });
   });
 });
 </script>
