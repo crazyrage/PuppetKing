@@ -632,6 +632,7 @@
   }
   .dmg-tag.phys { color: var(--phys); background: var(--phys-bg); border: 1px solid rgba(229,153,76,0.45); }
   .dmg-tag.mag { color: var(--mag); background: var(--mag-bg); border: 1px solid rgba(92,168,230,0.45); }
+  .dmg-tag.hyb { color: #e8b95b; background: rgba(200,155,60,0.12); border: 1px solid rgba(200,155,60,0.48); }
   .dmg-tag.pure { color: #f7a89e; background: var(--crimson-bg); border: 1px solid rgba(209,68,52,0.55); }
 
   .boss-cards-grid {
@@ -821,7 +822,7 @@
       </div>
       <div class="rule-card">
         <div class="rk c-gold">2. Never Enter Act 2 Broke</div>
-        <p>Shops massively penalize items you can't afford. Save <strong>5,400g&ndash;5,975g+</strong> entering Stage 2-1 so top Golden Antiques actually show up.</p>
+        <p>Shops massively penalize items you can't afford on spawn. Stop spending in Sideshow 1 so you hold <strong>5,400g&ndash;5,975g+</strong> when the post-Stage 2-1 shop spawns.</p>
       </div>
       <div class="rule-card">
         <div class="rk c-crimson">3. Bring a Wheel-of-Wonder Button</div>
@@ -875,8 +876,8 @@
         The Funhouse Shop isn't pure RNG. Holding even one cheap normal-shop component weights that upgrade <strong>~12&times;</strong> higher. For recipe Antiques like <em>Watcher's Gaze</em> or <em>Arcanist's Armor</em>, buy <strong>all</strong> recipe parts in your inventory to trigger the <strong>~8&times;</strong> completable-recipe boost.
       </div>
       <div class="info-box">
-        <strong class="box-h">LTO (20% Off) &amp; The Lock Button</strong>
-        The bottom offer slot is always <strong>20% off</strong> and is where rare Souvenirs roll mid-run. Because of that 20% discount, holding <code>2,400g</code> lets a <code>3,600g</code> Souvenir appear at full odds. Short on gold when a core piece shows up? Click <strong>Lock</strong> before leaving!
+        <strong class="box-h">LTO (20% Off) &amp; What You Can Lock</strong>
+        The bottom 1&ndash;2 offer slots are always <strong>20% off</strong> and filter to items &le;150% of your gold (<code>2,400g+</code> unlocks <code>3,600g</code> Souvenirs). <strong>LTOs are buy-now-or-lose-it and cannot be locked</strong> &mdash; only <strong>regular Funhouse Shop items and the Augment Scroll slot above LTOs</strong> can be locked before leaving!
       </div>
     </div>
 
@@ -914,7 +915,7 @@
         </div>
         <div class="sim-card" id="simAnt">
           <div class="sim-status">-</div>
-          <div class="sim-title">Stage 2-1 Antiques (5.4k&ndash;5,975g+)</div>
+          <div class="sim-title">Post-Stage 2-1 Antiques (5.4k&ndash;5,975g+)</div>
           <div class="sim-sub">Prism (5.4k), Cloak (5,925g), Gaze (5,975g)</div>
         </div>
       </div>
@@ -928,9 +929,9 @@
       <div class="force-card">
         <div>
           <h3>1. Stacking Item Base Stats (Don't Bait Passive-Only Shops)</h3>
-          <p>Pre-socketed Funhouse Shop items have a <strong>0%</strong> chance to roll <code>Item Base Stats</code> (they only roll hero &amp; souvenir augments), and standalone Augment Scrolls only enter the item-affix pool <strong>10%</strong> of the time (<code>~2.9%</code> per scroll normally vs. <code>~6.8%</code> with zero active items &mdash; still a ~46% chance of seeing zero all run). <strong>Never</strong> skip core actives like Mjollnir, Bloodstone, or Wind Waker trying to force it &mdash; instead, multiply any gem you find with <strong>Ditto</strong>, <strong>Upgrade Tools</strong>, and <strong>Recycleseus</strong>.</p>
+          <p>Pre-socketed Funhouse Shop items have a <strong>0%</strong> chance to roll <code>Item Base Stats</code> (they only roll hero &amp; souvenir augments), and standalone Augment Scrolls only enter the item-affix pool <strong>10%</strong> of the time (<code>~2.9%</code> per scroll normally vs. <code>~6.8%</code> with zero active items &mdash; still a ~46% chance of seeing zero all run). <strong>Never</strong> skip core actives like Mjollnir, Bloodstone, or Wind Waker trying to force it &mdash; instead, multiply any gem you find with <strong>Ditto</strong> (Augment Duplicator), <strong>Augment Upgraders</strong>, and <strong>Recycleseus</strong>.</p>
         </div>
-        <div class="pill-row"><span class="gear-pill gear-aug"><img class="gear-ic-sq" src="data:image/webp;base64,UklGRsYDAABXRUJQVlA4ILoDAABQFACdASpAAEAAPmEskUakIqGhJhqrsIAMCWoArk8TCSSQKv/neApL1D4wpTcVfZp5872d5c5kJtFrM7/7Hlr+nf+p7gn6udZ1aSXzIssUoiw4tFgYZbNCzEiLpo62baE3vCCsAr81QBGt0WUOJ51MQmEZBQkMt42GyElsxrPtl3j4pqmwbt77flWi3ZSWEep3mosPzWPpprtUbPCL0+pBR50HspvpDlzhEqAA/v+5y9xHZNYC6HZSSxTzBLV5Wh/Kt+A/5cjX99/DWXc2gOqEuaC9zwl2GXzNcNPlgQglcjmrNgcJ8j3r00rcim1K1IRMUKUJ300bUje2Xab1KGaeE4HfNuVHM6HmI/MwBwNhEQV5pvpxGpu3z1LXT8lNWtlT2cBmss+lgSRWZ/MAPA6wQhMNIYuqawFxFzJv5sKe8FwqElFQdsv9paxT+XPmWsDngCe3U3/meN3LetR3DpHwDTv7w4a5h/AjBH91dcMXFGLMq0RCwlW1f6kHrTQTelofelSAomqGFSjAqhDJLZFu1VgFJztDol9MyLqA2Wue++IBYPoubnvigxgaTI2qzF8n/wA9QCM2651T14zSOnqyPOCeuIkl59Ay3COeZCSafNESassfX47VOj4a02LWedg7Kuhc/OVWMY/sNMN5qqUhMKZ1EK4vzP5kgYbqUyLribmNiJWyAZUiKFIw+FWPWgCIIsMu9rCsOclCOnvojZnFoUKiBLZwwePXsdOuge1gl5l1lXfxMSD7oeBuen69fUzbW6RezC7HDQZWdDVZPoMkFp/Bu9TRMJWNN6zfZSLRDdL8hoFFVZ+9lOwR7hfV7/mXtrDT9fWkjUn/rSD4ovg0VLQ6/B5r5WDdtbPJCLr/I692YYTCFdTqDsSi49lkfy4iwwoX27DLEUK/80MNwS1MivY0R/f3k2kt98HgwMeXyaZEx+q9GpSUgtHo3sVwre7lTtUAQOWePtc9n3uDUEr5fyGh3teahugwEVcDuvCymHiNWobRRlwnkJ83T/sET4wD8+QvPHeRcDkYVrB3ZH2pKbx/nkFsk729V4jfcFlQUVUMz8WufK/BlL2t1bayf78D5D2YgF0wYmwtyJVq7r8BS4Qz6KYkHFTWu0Q/VMVmSG0C5QOFhD+31/kwNJ6RjhyJ1pADhbT12ZmWjJ8CuLCaVqjormgcUjt11bAcjMMLooHBKffvW7K6nWRsAI7e+S7OH9ljjFm5nuGH1Feos5sTkncY5u4eDqjEaO8Wm6ywC7K0I7JP1JIYAAA=" alt="Item Base Stats" /><span>Item Base Stats</span> <span class="pill-sub">10% Scroll Pool</span></span><span class="gear-pill gear-aug"><img class="gear-ic-sq" src="data:image/webp;base64,UklGRlQDAABXRUJQVlA4IEgDAABQEQCdASpAAEAAPmEokEWkIiGWCq5kQAYEtgBkKftzpx5XRcT5w6N1t2fM70Rd569ADpTvIzpnv5fiLXQIyLnt+qfYD6SjTpXSgWstYrJn52c9DgV0bKgEPUOfY5f2Hy1dIT5sWkcaXQo0/Pn3TX/PMW9Dwek74PggFZOInTvrurXhJWT/MTMDWbVTvzlK1+dTxAAA/v6lNxzEJ4PxpFzPlmDXRPXlz7H+djsgZRUi3r/Ev6MhHaxUUWNBHMaY+csjBWQy360Gp2B6zhcl9Cv5K/zz3v/nEvvucBErni8pBh6dTw3lBSUn9ObehL+bwBCWUUjplaG2EKNb9gLNl+n/PcJIPsUckGXRk6FT0fJXhaGaNsQX4nvnnvopumK39SWa9dGJL/JtTftXSfW7QMT0ji2PCNX+LRncrgA1z2BuqSbVc2/5T9u3fjJHxRmo4bF14+dnUReFl+Vbd+l4pp03bSIB99/RSUVnrJwh4YmCoc4Tv9P+v/DGwh45AkRAlBZ3s792ZzSu7bBWq7PTNmuGnubwOUh0x/epSDcPZcIQCHlQyWtp9KwzoBe+7r2oOocL2GLRLYnw6Op/55XMZFZg96P9DPQ3Bib086jdH/uPRKwIg/zlerOk8XbsIw8tPz/M5KgiERGtiPFbNrbzvyWWm7IuX+dpxSydwZtgSjUZ3s5h0ImcNSzs5ZQUIFj3f8srhDFvFoPe45oxo1sLQ3nE2t6By7ktWhN2doU8zbc/XR3wlyfl6hoayFemW/5KGrrlwSGgKil7yefd6x2mq9TSeGWc7AB3cZKiiXVWQ4j3sQDJuNHNR3dRK8rdouK92NBjqEdIbsG5FoSWfCsL30aUuETVad7tDnpTExXn3KufWne0r4ExCrolHtoNTrHqh83jUaKRgaUgQ1CVv16fdlPd1+wImvH7BFnNOztn72BDvh+ReXj+vB+RSDGKriwH7s6cO5byLjn3eGpYR4N1YzmJ8+WcB2099a9eVwB7EQUXs13RfY7MpAD9yqhIp/MW2ARkROpBQxElpGraL7HHf05XXDKD8Sa/hWC1bcPXQOnuYvPLEGaAIKLgg7ESQJoAEJwdeGcKI0tF1P2HVcbKoiAgiTaJ4el4AAA=" alt="Ditto Duplicate" /><span>Ditto Duplicate</span> <span class="pill-sub">2x Gems</span></span><span class="gear-pill gear-aug"><img class="gear-ic-sq" src="data:image/webp;base64,UklGRuoDAABXRUJQVlA4IN4DAACwEQCdASpAAC4APmEskUakIqGhJWwAgAwJZACxH18FMS/5q8Aclcdz3154D0Ibwn6AHTET5fnxBzOA2cJ1vjtv1mo7FQeJYZ40YqhCmU/brepv+TqmOvBf7qqz9aJ/I1t1R+saP3/lOEk6J6yYR0Gih6bDh8luizD+s9821amEFF+Pe7c6f9urKkkGJkO9X1PU+y84aYAA/v9kAHI2+kUfVgFeLnc88uUzDd96nxmneO29Pr5CK7iMYJh8ZmBxOcEh/53ZdPqD/7YdlVIedrQF8Me/tTpxtcNU/YW5mLxI58nf+06u1KLUcEmYBpO+Ptep6x1y4lNolAzPjmB5455A/XM3eeVywawdfCWj/SZ6Oa2g5vLgr/huwtHMgPDmIIRpfeCEeQgVkJBh0x/XHyZ8OtVTEilBsw++qlcif7jREk2WY75u0VZ7Yvm0S3VQqaPHIjz4g1MKuztNmWwJvbEXqBC0mccP5GZVwy3jwhGXmfFzp5TWi5vCo/t11u9l748u8TqJN/wOI6SkBBHqIpEuwUUTKzumDBVfMzBYwMlqExI3kNTPCznI+KgTfDkdquE/q9vwu09YT01Xwn60xqLPxgIJSeKSWpHbnkelMpNIl+utRxEdxQBYG8uF53G1AtEGPAdPSt+HPYW6h9p6afvNHoCzsCSATs3Y2pfVOhwZ4Tc2NfyLUKgZMPl4MAJfD7kxumy8d2Ee7R1qA1hLhHdLhQocX6e1vQIEkt0EQcgoMBZAbWjR8YPOUgVB5aHF5GaPVqElOrzT9G2bYXK3p8g9vbrEg9vNvZLdzQtrXbhHaiZ071VnonrCl37vCNJKvTqQa0DtdMIbYByGUo4U2JNQKMigx24JLn+dklkm4fAbx+/xx1sGTRQG4ZtEn48wBP81myFDIdj+WrDwgf57kqQO+6SDJxchPXPKJshvv0Z/Tzt/og0/zHt/RrL37Kk1NeSRYoj3U1Vo1oYMNHJzHn5x0ThS5H505EImVIo0FQl7emIOD3vFkIz81g7zFU+urWeczhHey/hwIZwPDZEXFDzeonC23fz64RYo0lw1zzMsjzmqKwT8W3qYk0R/PADUF6bGm8axBz/e4+fHypFevMiZhrL92FEIeYa/IfBd+lYZbHxBFHWbnFUOPTFJ2QCYjF4wcqsR4CQfnHGcH5jJO7y0ieU67Ivz30VYfeLAuoyVYZvMi86wVLKs6Ap/5iZQ8T+SxP78XwXINqKQdLTJhhmxVnEAHOvKXFh23hM62CruxdWodT55FQdOuX+q2Lu0F+H2cr/oEeuqOD1QvnrUBhLgFilda2xyWXz27IQAAAA=" alt="Upgrade Tools" /><span>Upgrade Tools</span> <span class="pill-sub">To T4 +100%</span></span></div>
+        <div class="pill-row"><span class="gear-pill gear-aug"><img class="gear-ic-sq" src="data:image/webp;base64,UklGRsYDAABXRUJQVlA4ILoDAABQFACdASpAAEAAPmEskUakIqGhJhqrsIAMCWoArk8TCSSQKv/neApL1D4wpTcVfZp5872d5c5kJtFrM7/7Hlr+nf+p7gn6udZ1aSXzIssUoiw4tFgYZbNCzEiLpo62baE3vCCsAr81QBGt0WUOJ51MQmEZBQkMt42GyElsxrPtl3j4pqmwbt77flWi3ZSWEep3mosPzWPpprtUbPCL0+pBR50HspvpDlzhEqAA/v+5y9xHZNYC6HZSSxTzBLV5Wh/Kt+A/5cjX99/DWXc2gOqEuaC9zwl2GXzNcNPlgQglcjmrNgcJ8j3r00rcim1K1IRMUKUJ300bUje2Xab1KGaeE4HfNuVHM6HmI/MwBwNhEQV5pvpxGpu3z1LXT8lNWtlT2cBmss+lgSRWZ/MAPA6wQhMNIYuqawFxFzJv5sKe8FwqElFQdsv9paxT+XPmWsDngCe3U3/meN3LetR3DpHwDTv7w4a5h/AjBH91dcMXFGLMq0RCwlW1f6kHrTQTelofelSAomqGFSjAqhDJLZFu1VgFJztDol9MyLqA2Wue++IBYPoubnvigxgaTI2qzF8n/wA9QCM2651T14zSOnqyPOCeuIkl59Ay3COeZCSafNESassfX47VOj4a02LWedg7Kuhc/OVWMY/sNMN5qqUhMKZ1EK4vzP5kgYbqUyLribmNiJWyAZUiKFIw+FWPWgCIIsMu9rCsOclCOnvojZnFoUKiBLZwwePXsdOuge1gl5l1lXfxMSD7oeBuen69fUzbW6RezC7HDQZWdDVZPoMkFp/Bu9TRMJWNN6zfZSLRDdL8hoFFVZ+9lOwR7hfV7/mXtrDT9fWkjUn/rSD4ovg0VLQ6/B5r5WDdtbPJCLr/I692YYTCFdTqDsSi49lkfy4iwwoX27DLEUK/80MNwS1MivY0R/f3k2kt98HgwMeXyaZEx+q9GpSUgtHo3sVwre7lTtUAQOWePtc9n3uDUEr5fyGh3teahugwEVcDuvCymHiNWobRRlwnkJ83T/sET4wD8+QvPHeRcDkYVrB3ZH2pKbx/nkFsk729V4jfcFlQUVUMz8WufK/BlL2t1bayf78D5D2YgF0wYmwtyJVq7r8BS4Qz6KYkHFTWu0Q/VMVmSG0C5QOFhD+31/kwNJ6RjhyJ1pADhbT12ZmWjJ8CuLCaVqjormgcUjt11bAcjMMLooHBKffvW7K6nWRsAI7e+S7OH9ljjFm5nuGH1Feos5sTkncY5u4eDqjEaO8Wm6ywC7K0I7JP1JIYAAA=" alt="Item Base Stats" /><span>Item Base Stats</span> <span class="pill-sub">10% Scroll Pool</span></span><span class="gear-pill gear-aug"><img class="gear-ic-sq" src="data:image/webp;base64,UklGRlQDAABXRUJQVlA4IEgDAABQEQCdASpAAEAAPmEokEWkIiGWCq5kQAYEtgBkKftzpx5XRcT5w6N1t2fM70Rd569ADpTvIzpnv5fiLXQIyLnt+qfYD6SjTpXSgWstYrJn52c9DgV0bKgEPUOfY5f2Hy1dIT5sWkcaXQo0/Pn3TX/PMW9Dwek74PggFZOInTvrurXhJWT/MTMDWbVTvzlK1+dTxAAA/v6lNxzEJ4PxpFzPlmDXRPXlz7H+djsgZRUi3r/Ev6MhHaxUUWNBHMaY+csjBWQy360Gp2B6zhcl9Cv5K/zz3v/nEvvucBErni8pBh6dTw3lBSUn9ObehL+bwBCWUUjplaG2EKNb9gLNl+n/PcJIPsUckGXRk6FT0fJXhaGaNsQX4nvnnvopumK39SWa9dGJL/JtTftXSfW7QMT0ji2PCNX+LRncrgA1z2BuqSbVc2/5T9u3fjJHxRmo4bF14+dnUReFl+Vbd+l4pp03bSIB99/RSUVnrJwh4YmCoc4Tv9P+v/DGwh45AkRAlBZ3s792ZzSu7bBWq7PTNmuGnubwOUh0x/epSDcPZcIQCHlQyWtp9KwzoBe+7r2oOocL2GLRLYnw6Op/55XMZFZg96P9DPQ3Bib086jdH/uPRKwIg/zlerOk8XbsIw8tPz/M5KgiERGtiPFbNrbzvyWWm7IuX+dpxSydwZtgSjUZ3s5h0ImcNSzs5ZQUIFj3f8srhDFvFoPe45oxo1sLQ3nE2t6By7ktWhN2doU8zbc/XR3wlyfl6hoayFemW/5KGrrlwSGgKil7yefd6x2mq9TSeGWc7AB3cZKiiXVWQ4j3sQDJuNHNR3dRK8rdouK92NBjqEdIbsG5FoSWfCsL30aUuETVad7tDnpTExXn3KufWne0r4ExCrolHtoNTrHqh83jUaKRgaUgQ1CVv16fdlPd1+wImvH7BFnNOztn72BDvh+ReXj+vB+RSDGKriwH7s6cO5byLjn3eGpYR4N1YzmJ8+WcB2099a9eVwB7EQUXs13RfY7MpAD9yqhIp/MW2ARkROpBQxElpGraL7HHf05XXDKD8Sa/hWC1bcPXQOnuYvPLEGaAIKLgg7ESQJoAEJwdeGcKI0tF1P2HVcbKoiAgiTaJ4el4AAA=" alt="Ditto Duplicate" /><span>Ditto Duplicate</span> <span class="pill-sub">2x Gems</span></span><span class="gear-pill gear-aug"><img class="gear-ic-sq" src="data:image/webp;base64,UklGRuoDAABXRUJQVlA4IN4DAACwEQCdASpAAC4APmEskUakIqGhJWwAgAwJZACxH18FMS/5q8Aclcdz3154D0Ibwn6AHTET5fnxBzOA2cJ1vjtv1mo7FQeJYZ40YqhCmU/brepv+TqmOvBf7qqz9aJ/I1t1R+saP3/lOEk6J6yYR0Gih6bDh8luizD+s9821amEFF+Pe7c6f9urKkkGJkO9X1PU+y84aYAA/v9kAHI2+kUfVgFeLnc88uUzDd96nxmneO29Pr5CK7iMYJh8ZmBxOcEh/53ZdPqD/7YdlVIedrQF8Me/tTpxtcNU/YW5mLxI58nf+06u1KLUcEmYBpO+Ptep6x1y4lNolAzPjmB5455A/XM3eeVywawdfCWj/SZ6Oa2g5vLgr/huwtHMgPDmIIRpfeCEeQgVkJBh0x/XHyZ8OtVTEilBsw++qlcif7jREk2WY75u0VZ7Yvm0S3VQqaPHIjz4g1MKuztNmWwJvbEXqBC0mccP5GZVwy3jwhGXmfFzp5TWi5vCo/t11u9l748u8TqJN/wOI6SkBBHqIpEuwUUTKzumDBVfMzBYwMlqExI3kNTPCznI+KgTfDkdquE/q9vwu09YT01Xwn60xqLPxgIJSeKSWpHbnkelMpNIl+utRxEdxQBYG8uF53G1AtEGPAdPSt+HPYW6h9p6afvNHoCzsCSATs3Y2pfVOhwZ4Tc2NfyLUKgZMPl4MAJfD7kxumy8d2Ee7R1qA1hLhHdLhQocX6e1vQIEkt0EQcgoMBZAbWjR8YPOUgVB5aHF5GaPVqElOrzT9G2bYXK3p8g9vbrEg9vNvZLdzQtrXbhHaiZ071VnonrCl37vCNJKvTqQa0DtdMIbYByGUo4U2JNQKMigx24JLn+dklkm4fAbx+/xx1sGTRQG4ZtEn48wBP81myFDIdj+WrDwgf57kqQO+6SDJxchPXPKJshvv0Z/Tzt/og0/zHt/RrL37Kk1NeSRYoj3U1Vo1oYMNHJzHn5x0ThS5H505EImVIo0FQl7emIOD3vFkIz81g7zFU+urWeczhHey/hwIZwPDZEXFDzeonC23fz64RYo0lw1zzMsjzmqKwT8W3qYk0R/PADUF6bGm8axBz/e4+fHypFevMiZhrL92FEIeYa/IfBd+lYZbHxBFHWbnFUOPTFJ2QCYjF4wcqsR4CQfnHGcH5jJO7y0ieU67Ivz30VYfeLAuoyVYZvMi86wVLKs6Ap/5iZQ8T+SxP78XwXINqKQdLTJhhmxVnEAHOvKXFh23hM62CruxdWodT55FQdOuX+q2Lu0F+H2cr/oEeuqOD1QvnrUBhLgFilda2xyWXz27IQAAAA=" alt="Augment Upgraders" /><span>Augment Upgraders</span> <span class="pill-sub">To T4 +100%</span></span></div>
       </div>
 
       <div class="force-card">
@@ -952,7 +953,7 @@
       <div class="force-card">
         <div>
           <h3>4. Banish Junk Items (0.05&times; Affordable Skip Rule)</h3>
-          <p>Leaving an <strong>affordable</strong> item unbought slashes its future shop weight to <strong>0.05&times;</strong> (95% banished!), and any seen-unbought item drops to <code>0.5&times;</code>. Leave unwanted affordable items sitting to thin your pool &mdash; and <strong>never</strong> walk past an affordable core item without buying or <strong>Locking</strong> it.</p>
+          <p>Leaving an <strong>affordable</strong> item unbought slashes its future shop weight to <strong>0.05&times;</strong> (95% banished!), and any seen-unbought item drops to <code>0.5&times;</code>. Leave unwanted affordable items sitting to thin your pool &mdash; and <strong>never</strong> walk past an affordable regular shop item or Augment Scroll without buying or <strong>Locking</strong> it (LTOs cannot be locked).</p>
         </div>
         <div class="pill-row"><span class="gear-pill gear-aug"><img class="gear-ic-sq" src="data:image/webp;base64,UklGRqgDAABXRUJQVlA4IJwDAAAwEQCdASpAAC4APmEokUYkIiGhLVM7aIAMCWwAsR64sDfDfi77Aldfx+2Om/hgeIpuAN0A/wHUT7yB+y02sfAJeVM98iuoN+qv/BWGWmmUOdTTKxG7r49beL+ftaGilGSxlxIs+lp1G0S/JF1aNzQ2/kfX2Bw9EiK1BqubyLGffbq79R5/U6HkXSSbncvEEcwgAAD++3hmBlbVv9c5dKD2Kr/9FJVG03m4Et/+ZbCN0SUao6IkD80pnIK11jCm/n66AsfRSw+UJh1nh8ULXJ8kAdvru7fRXTP0HFzW3BUF38ZFnsDDzSWfEkc3ucrsnySS3D2LI/d/OAd9JrFWcu+5o7x3v6KpfB9x8cEGuvPgDdvWEOLMZurpxOWoVxjcZfFf8Z/DPhylJcOf2+wkVG/2p/l+KxWbvAwrIvYtr9JTBtx/bPWHvj/4J1clp3rlmFVm/4Yi1c9FOFS6jZ+zwxt2+YE0wR86zFk6HaS2wAIuEeBqhl8Soih60/5teM6a1Q0UqoqXk074dik50Zv1HNsfAI8fGt8IzhnSXUSLcm6ZTX3Sm7eF3lqPio90eGTcbH2dKNROT+VsoEVjyIjtCwIH1rOoEOHu/Hy41MWQ9pVELbeeytP5sLlk0kfPiQud4+g7+ADyinXPbKBs0xwe3LpSbeZdxzpYQDQoMZ3F+Em+DjP9ZXD9o/lwL2M6Eg3VmCSBvf6ccSNn3K7XuB4jUAMBs5fMjxur/LYAKI3vHqvSvkJU5/Pl92gZAHHizWJ86niem7rg7XTYt9mKEO0eIRZCo8rchu5z2l1XOaBuyZHjC4vwYJDEuYhWS3cKAQQSD5KwI3SZYYhvH7Vf4eEd0F9JyjvAtMz73gslz9ZIY0uVB3I//SWXA/mhQv49exakc4AIvVU+bTVP8WcNc/xEByUxJfchXS4vYSrHa2HztP5RZbVK0x9Ja6TeVvY125pPQ6kmP8W1q7INpCHrD7TbiB8ichFGrd7BCNCh6VSSAeKj+ZmTjLgbY4IeWRvlsDHK2ifVC0w5L7Y4nK2yUp3RV4NYLpMm1e7EKivDlAOMdqwUnEyPwofvVsYeqeWJjI5QVl/N8URjopc+8OB8+yCTkAm5WQbvKDxw/s6hxrWDrXDRxJ93Gv4O/hyJPHbZr6USfVLGY4+YX+1r+GVlqnTF9Y181/1jwSYdkxIQ5EZAmpvOuAiAhSDbdPLr2YdCtI84zaR1XBorOP8WnRC8AAA=" alt="Skip Trash = 0.05x" /><span>Skip Trash = 0.05x</span> <span class="pill-sub">Always Lock Cores</span></span></div>
       </div>
@@ -974,13 +975,13 @@
       </div>
       <div class="stage-box save">
         <span class="act-tag">STOP SPENDING</span>
-        <div class="st-name">Sideshow 1</div>
-        <div class="st-desc">4k cap; rerolls jump to <strong>125g</strong>. Only buy/lock essentials &mdash; bank gold for Stage 2-1!</div>
+        <div class="st-name">Sideshow 1 &rarr; Enter 2-1</div>
+        <div class="st-desc">4k cap; rerolls jump to <strong>125g</strong>. Bank gold here (~3k&ndash;3.5k+) &mdash; Stage 2-1 pays 2,000g + crates on clear!</div>
       </div>
       <div class="stage-box hi">
         <span class="act-tag">POWER SPIKE</span>
-        <div class="st-name">Stage 2-1</div>
-        <div class="st-desc"><strong>6,000g cap</strong> opens! Enter with <code>5.4k&ndash;5,975g+</code> for Spell Prism, Trickster Cloak, Watcher's Gaze.</div>
+        <div class="st-name">Post-Stage 2-1 Shop</div>
+        <div class="st-desc"><strong>6,000g cap</strong> rolls when the airlock spawns after clearing 2-1! Hold <code>5.4k&ndash;5,975g+</code> for Prism, Cloak &amp; Gaze.</div>
       </div>
       <div class="stage-box hi">
         <span class="act-tag">BIG ANTIQUES</span>
@@ -1011,17 +1012,16 @@
 
     <div class="boss-pane active" id="bp-cogliacci">
       <div class="cadence-note">
-        <strong>Cogliacci Cadence:</strong> Abilities <strong>NEVER overlap</strong> (he finishes the current cast before switching). In <strong>Phase 1</strong> he waits <strong>~1.0s</strong> between attacks; in <strong>Phase 2 ("The Encore")</strong> downtime drops to <strong>near-zero</strong>, Wheel doubles count &amp; spawn rate, outside healing is halved (<strong>-50%</strong>), and Bounce balls leave <strong>900 DPS</strong> fire pools. <em>Unlike Act 1 &amp; 2 bosses, Cogliacci does NOT gain Eldritch at 50% HP.</em>
+        <strong>Cogliacci Cadence:</strong> Abilities <strong>NEVER overlap</strong> (he finishes the current cast before switching) and rotate through <strong>3 live attack patterns</strong> with repositions in between: <code>Whip &rarr; Spotlight &rarr; Bounce</code>, <code>Boxes &rarr; Whip &rarr; Spotlight &rarr; Bounce</code>, or <code>Wheel &rarr; Boxes &rarr; Whip &rarr; Spotlight &rarr; Bounce</code>. In <strong>Phase 1</strong> he waits <strong>~1.0s</strong> between attacks; in <strong>Phase 2 ("The Encore")</strong> downtime drops to <strong>near-zero</strong>, Wheel doubles count &amp; spawn rate, outside healing is halved (<strong>-50%</strong>), and Bounce balls leave <strong>900 DPS</strong> fire pools. <em>Unlike Act 1 &amp; 2 bosses, Cogliacci does NOT gain Eldritch at 50% HP.</em>
       </div>
       <div class="table-wrap">
         <table class="cycle-tbl">
           <thead><tr><th>Ability</th><th>Cooldown &amp; Timing</th><th>Damage Type</th><th>How It Cycles &amp; Escalates (Puppet King)</th></tr></thead>
           <tbody>
-            <tr><td><strong>Unicycle Charge</strong></td><td class="num"><code>3.0s</code> CD &middot; <code>1.2s</code> cast</td><td><span class="dmg-tag phys">PHYSICAL</span></td><td><strong>2,860</strong> impact; Whoopee Cushion jump leaves a <code>6s</code> <strong>650 DPS</strong> gas cloud (<code>-35%</code> slow, <code>450</code> radius) &amp; fires <strong>1,050</strong> daggers every <code>0.15s</code> (<code>6%</code> HP bleed). Speed &amp; damage grow <strong>+4%</strong> per cast.</td></tr>
+            <tr><td><strong>Reposition (Unicycle / Whoopee / Coffin)</strong></td><td class="num"><code>3.0s</code> CD &middot; <code>1.2s</code> cast</td><td><span class="dmg-tag hyb">PHYS / MAG</span></td><td><strong>Unicycle Ram:</strong> <strong>2,860 Phys</strong> + knockback. <strong>Whoopee Cushion Leap:</strong> <code>6s</code> <strong>650 DPS Mag</strong> gas cloud (<code>-35%</code> slow, <code>450</code> radius). <strong>Coffin Scuttle:</strong> fires <strong>1,050 Mag</strong> daggers every <code>0.15s</code> + <code>6%</code> HP/s bleed for <code>4s</code> + <code>100%</code> slow (<code>0.75s</code>). Speed &amp; dmg grow <strong>+4%</strong>/cast.</td></tr>
             <tr><td><strong>Whip</strong></td><td class="num"><code>3.5s</code> CD &middot; <code>1.35s</code> chan</td><td><span class="dmg-tag mag">MAGICAL</span></td><td>3 cracks every <code>0.5s</code> for <strong>2,900</strong> Mag + <code>1.0s</code> Fear (cracks widen &amp; scatter further every cast).</td></tr>
             <tr><td><strong>Wheel of Wonder</strong></td><td class="num"><code>10s</code> CD &middot; <code>2.0s</code> cast &middot; <code>10s</code> chan</td><td><span class="dmg-tag pure">PURE &middot; BKB-PIERCE</span></td><td>4 waves &times; 20 wheels = <strong>1,900 Pure</strong> (<strong>+8%</strong> per cast; Phase 2 <strong>2&times; wheels &amp; rate</strong>; also triggers ~<code>15%</code> HP). Destroys summons; <strong>no safe bottom edge</strong>.</td></tr>
-            <tr><td><strong>Spotlight</strong></td><td class="num"><code>10s</code> CD &middot; <code>2.0s</code> cast &middot; <code>7.0s</code> chan</td><td><span class="dmg-tag mag">MAGICAL</span></td><td>Outside light burns <strong>~160 + 39% HP/s</strong> (2&times; summons), cuts healing <strong>-50%</strong> in Phase 2, &amp; hooks <strong>2,400</strong> Mag (3 hooks). Radius shrinks <code>2.5%</code> &amp; moves faster each cast.</td></tr>
-            <tr><td><strong>Impalement Arts</strong></td><td class="num"><code>10s</code> CD &middot; <code>2.0s</code> cast</td><td><span class="dmg-tag mag">MAGICAL</span></td><td>4 rotating waves of 8 daggers every <code>0.35s</code> for <strong>2,600</strong> Mag + <code>5.5%</code> max HP bleed.</td></tr>
+            <tr><td><strong>Spotlight</strong></td><td class="num"><code>10s</code> CD &middot; <code>2.0s</code> cast &middot; <code>7.0s</code> chan</td><td><span class="dmg-tag mag">MAGICAL</span></td><td>Outside light burns <strong>~160 + 39% max HP/s Mag pre-MR</strong> (<code>~120 + 29.25%/s</code> at 25% base MR; 2&times; summons), cuts healing <strong>-50%</strong> in Phase 2, &amp; hooks <strong>2,400</strong> Mag (3 hooks). Radius shrinks <code>2.5%</code> &amp; moves faster each cast.</td></tr>
             <tr><td><strong>Bounce Attack</strong></td><td class="num"><code>10s</code> CD &middot; <code>2.0s</code> cast</td><td><span class="dmg-tag mag">MAGICAL</span></td><td>6 waves &times; 5 balls = <strong>2,300</strong> Mag + <code>0.5&ndash;1.0s</code> stun (fall speed <strong>+8%</strong>/cast). <strong>Phase 2 adds <code>3.5s</code> 900 DPS burn pools.</strong></td></tr>
             <tr><td><strong>The Box Summons</strong></td><td class="num"><code>10s</code> CD &middot; <code>0.5s</code> cast</td><td><span class="dmg-tag mag">MAGICAL</span></td><td>Spawns up to 8 Caskets every <code>1.25s</code> (each steals <strong>1 item</strong> until broken). Respawn Boxes start at <strong>38,000 HP</strong>.</td></tr>
           </tbody>
@@ -1236,7 +1236,7 @@
   <g class="map-layer" data-layer="spotlight">
     <rect x="34" y="28" width="306" height="58" rx="4" fill="rgba(22,14,16,0.9)" stroke="#d14434" stroke-opacity="0.65"/>
     <text x="48" y="47" fill="#f7a89e" font-size="12" font-weight="800" font-family="system-ui,sans-serif">DARKNESS (OUTSIDE LIGHT)</text>
-    <text x="48" y="63" fill="#f0e6d2" font-size="10.5" font-family="system-ui,sans-serif">~160 + 39% HP/s burn (2x summons)</text>
+    <text x="48" y="63" fill="#f0e6d2" font-size="10.5" font-family="system-ui,sans-serif">~160 + 39% HP/s Mag pre-MR (2x summons)</text>
     <text x="48" y="77" fill="#bcb6aa" font-size="10.5" font-family="system-ui,sans-serif">-50% healing in P2 · ~2.4k hooks pull you out</text>
 
     <!-- Hook tendrils from outer darkness -->
@@ -1250,7 +1250,7 @@
     <path d="M 416,288 A 88,88 0 0 1 396,238" fill="none" stroke="#f5c451" stroke-width="2" marker-end="url(#goldArr)" opacity="0.85"/>
     <text x="480" y="216" text-anchor="middle" fill="#f5c451" font-size="13.5" font-weight="800" font-family="system-ui,sans-serif">SPOTLIGHT SAFE ZONE</text>
     <text x="480" y="234" text-anchor="middle" fill="#ffffff" font-size="11.5" font-family="system-ui,sans-serif">Stay inside moving light</text>
-    <text x="480" y="251" text-anchor="middle" fill="#f6ad55" font-size="10.5" font-weight="700" font-family="system-ui,sans-serif">Unicycle = Physical (2,860)</text>
+    <text x="480" y="251" text-anchor="middle" fill="#f6ad55" font-size="10.5" font-weight="700" font-family="system-ui,sans-serif">Ram = Phys · Gas/Daggers = Mag</text>
   </g>
 
   <!-- Layer: Wheel of Wonder -->
@@ -1287,7 +1287,7 @@
     <circle cx="693" cy="126" r="9" fill="#233820" stroke="#6bbf59" stroke-width="1.4"/>
     <circle cx="699" cy="133" r="6.5" fill="#1f301c" stroke="#6bbf59" stroke-width="1.3"/>
     <text x="714" y="122" fill="#8ee07b" font-size="12" font-weight="800" font-family="system-ui,sans-serif">Whoopee Gas Cloud</text>
-    <text x="714" y="139" fill="#bcb6aa" font-size="10.5" font-family="system-ui,sans-serif">Unicycle leap · 6s 650 DPS, -35% slow</text>
+    <text x="714" y="139" fill="#bcb6aa" font-size="10.5" font-family="system-ui,sans-serif">Whoopee leap · 6s 650 DPS Mag, -35% slow</text>
 
     <!-- Casket Trap -->
     <rect x="34" y="242" width="264" height="62" rx="4" fill="#18171c" stroke="#a786e6" stroke-opacity="0.7"/>
@@ -1344,11 +1344,11 @@
       </label>
       <label class="habit-item">
         <input type="checkbox" class="habit-check" data-hid="h2" />
-        <div><strong>2. Lock core upgrades or Souvenirs before leaving</strong><span>Never let a good LTO roll vanish when you are just a room away from affording it.</span></div>
+        <div><strong>2. Lock core shop items &amp; Augment Scrolls (LTOs can't be locked)</strong><span>Regular Funhouse items and the Augment slot can be locked to dodge the 0.05&times; skip penalty; LTOs are buy-now-or-lose-it, so carry 2,400g+ / 2,934g+ / 3,467g+ to snap-buy Souvenirs.</span></div>
       </label>
       <label class="habit-item">
         <input type="checkbox" class="habit-check" data-hid="h3" />
-        <div><strong>3. Bank gold in Sideshow 1 for Stage 2-1 (5,400g&ndash;5,975g+)</strong><span>Skip fluff buys in Sideshow 1 so Spell Prism, Trickster Cloak, and Watcher's Gaze roll cleanly.</span></div>
+        <div><strong>3. Stop spending in Sideshow 1 for the post-Stage 2-1 shop (5,400g&ndash;5,975g+)</strong><span>The 6,000g airlock rolls on spawn right after Stage 2-1 clears (+2,000g combat gold + crates) &mdash; hit 5.4k&ndash;5,975g+ on clear so Antiques roll cleanly.</span></div>
       </label>
       <label class="habit-item">
         <input type="checkbox" class="habit-check" data-hid="h4" />
