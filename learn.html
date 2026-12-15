@@ -994,14 +994,13 @@
         <table class="cycle-tbl">
           <thead><tr><th>Ability</th><th>Cooldown &amp; Timing</th><th>Damage Type</th><th>How It Cycles &amp; Escalates (Puppet King)</th></tr></thead>
           <tbody>
-            <tr><td><strong>Unicycle Charge</strong></td><td class="num"><code>3.0s</code> CD &middot; <code>1.2s</code> cast</td><td><span class="dmg-tag phys">PHYSICAL</span></td><td><strong>2,860</strong> impact + leaves <code>6s</code> <strong>650 DPS</strong> cloud &amp; <strong>1,050</strong> daggers every <code>0.15s</code> (<code>6%</code> HP bleed). Speed &amp; damage grow <strong>+4%</strong> per cast.</td></tr>
+            <tr><td><strong>Unicycle Charge</strong></td><td class="num"><code>3.0s</code> CD &middot; <code>1.2s</code> cast</td><td><span class="dmg-tag phys">PHYSICAL</span></td><td><strong>2,860</strong> impact; Whoopee Cushion jump leaves a <code>6s</code> <strong>650 DPS</strong> gas cloud (<code>-35%</code> slow, <code>450</code> radius) &amp; fires <strong>1,050</strong> daggers every <code>0.15s</code> (<code>6%</code> HP bleed). Speed &amp; damage grow <strong>+4%</strong> per cast.</td></tr>
             <tr><td><strong>Whip</strong></td><td class="num"><code>3.5s</code> CD &middot; <code>1.35s</code> chan</td><td><span class="dmg-tag mag">MAGICAL</span></td><td>3 cracks every <code>0.5s</code> for <strong>2,900</strong> Mag + <code>1.0s</code> Fear (cracks widen &amp; scatter further every cast).</td></tr>
             <tr><td><strong>Wheel of Wonder</strong></td><td class="num"><code>10s</code> CD &middot; <code>2.0s</code> cast &middot; <code>10s</code> chan</td><td><span class="dmg-tag pure">PURE &middot; BKB-PIERCE</span></td><td>4 waves &times; 20 wheels = <strong>1,900 Pure</strong> (<strong>+8%</strong> per cast; Phase 2 <strong>2&times; wheels &amp; rate</strong>; also triggers ~<code>15%</code> HP). Destroys summons; <strong>no safe bottom edge</strong>.</td></tr>
             <tr><td><strong>Spotlight</strong></td><td class="num"><code>10s</code> CD &middot; <code>2.0s</code> cast &middot; <code>7.0s</code> chan</td><td><span class="dmg-tag mag">MAGICAL</span></td><td>Outside light burns <strong>~160 + 39% HP/s</strong> (2&times; summons), cuts healing <strong>-50%</strong> in Phase 2, &amp; hooks <strong>2,400</strong> Mag (3 hooks). Radius shrinks <code>2.5%</code> &amp; moves faster each cast.</td></tr>
             <tr><td><strong>Impalement Arts</strong></td><td class="num"><code>10s</code> CD &middot; <code>2.0s</code> cast</td><td><span class="dmg-tag mag">MAGICAL</span></td><td>4 rotating waves of 8 daggers every <code>0.35s</code> for <strong>2,600</strong> Mag + <code>5.5%</code> max HP bleed.</td></tr>
             <tr><td><strong>Bounce Attack</strong></td><td class="num"><code>10s</code> CD &middot; <code>2.0s</code> cast</td><td><span class="dmg-tag mag">MAGICAL</span></td><td>6 waves &times; 5 balls = <strong>2,300</strong> Mag + <code>0.5&ndash;1.0s</code> stun (fall speed <strong>+8%</strong>/cast). <strong>Phase 2 adds <code>3.5s</code> 900 DPS burn pools.</strong></td></tr>
             <tr><td><strong>The Box Summons</strong></td><td class="num"><code>10s</code> CD &middot; <code>0.5s</code> cast</td><td><span class="dmg-tag mag">MAGICAL</span></td><td>Spawns up to 8 Caskets every <code>1.25s</code> (each steals <strong>1 item</strong> until broken). Respawn Boxes start at <strong>38,000 HP</strong>.</td></tr>
-            <tr><td><strong>Weak Man Tonic</strong></td><td class="num"><code>10s</code> CD &middot; <code>0.5s</code> cast</td><td><span class="dmg-tag mag">DEBUFF</span></td><td>Shrinks target by <strong>-50% max HP &amp; -50% damage</strong> until teammates break the Tonic Vessel.</td></tr>
           </tbody>
         </table>
       </div>
@@ -1137,7 +1136,7 @@
         </div>
       </div>
       
-<svg class="arena-svg" id="arenaSvg" viewBox="0 0 960 440" role="img" aria-label="Cogliacci Puppet King tactical boss arena map showing circus ring floor, Darkness burn rim, Spotlight safe zone, full-arena spoked Wheel sweeps, Casket, Weak Man Tonic Vessel, and Respawn Box">
+<svg class="arena-svg" id="arenaSvg" viewBox="0 0 960 440" role="img" aria-label="Cogliacci Puppet King tactical boss arena map showing circus ring floor, Darkness burn rim, Spotlight safe zone, full-arena spoked Wheel sweeps, Casket, Whoopee Gas Cloud, and Respawn Box">
   <defs>
     <radialGradient id="arenaFloor" cx="50%" cy="50%" r="60%">
       <stop offset="0%" stop-color="#21171b"/>
@@ -1259,13 +1258,13 @@
 
   <!-- Layer: Arena Objects & Phase 2 Hazards -->
   <g class="map-layer" data-layer="objects">
-    <!-- Weak Man Tonic Vessel -->
-    <rect x="664" y="98" width="262" height="58" rx="4" fill="#18171c" stroke="#e5994c" stroke-opacity="0.65"/>
-    <rect x="678" y="113" width="22" height="28" rx="3" fill="#231f24" stroke="#6bbf59" stroke-width="1.5"/>
-    <rect x="684" y="108" width="10" height="6" rx="1" fill="#d9ae59"/>
-    <circle cx="689" cy="128" r="5" fill="#6bbf59" opacity="0.8"/>
-    <text x="712" y="122" fill="#e5994c" font-size="12" font-weight="800" font-family="system-ui,sans-serif">Weak Man Tonic Vessel</text>
-    <text x="712" y="139" fill="#bcb6aa" font-size="10.5" font-family="system-ui,sans-serif">Break vessel to end -50% HP &amp; dmg</text>
+    <!-- Whoopee Gas Cloud (Unicycle Leap) -->
+    <rect x="664" y="98" width="262" height="58" rx="4" fill="#18171c" stroke="#6bbf59" stroke-opacity="0.65"/>
+    <circle cx="684" cy="131" r="8" fill="#1f301c" stroke="#6bbf59" stroke-width="1.4"/>
+    <circle cx="693" cy="126" r="9" fill="#233820" stroke="#6bbf59" stroke-width="1.4"/>
+    <circle cx="699" cy="133" r="6.5" fill="#1f301c" stroke="#6bbf59" stroke-width="1.3"/>
+    <text x="714" y="122" fill="#8ee07b" font-size="12" font-weight="800" font-family="system-ui,sans-serif">Whoopee Gas Cloud</text>
+    <text x="714" y="139" fill="#bcb6aa" font-size="10.5" font-family="system-ui,sans-serif">Unicycle leap · 6s 650 DPS, -35% slow</text>
 
     <!-- Casket Trap -->
     <rect x="34" y="242" width="264" height="62" rx="4" fill="#18171c" stroke="#a786e6" stroke-opacity="0.7"/>
