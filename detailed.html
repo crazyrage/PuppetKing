@@ -92,8 +92,27 @@ h1, h2 {
   background: linear-gradient(90deg, #7d1911 0%, #bf2e1a 22%, #e3bc6e 50%, #bf2e1a 78%, #5b3b8c 100%);
 }
 .topbar-inner {
-  max-width: 1440px; margin: 0 auto; padding: 8px 16px; min-height: 52px;
+  max-width: 1440px; margin: 0 auto; padding: 8px 16px; min-height: 50px;
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+}
+.nav-left { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.mode-home {
+  color: var(--text-2);
+  text-decoration: none;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 5px 9px;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, #21232b 0%, #15171c 100%);
+  transition: all 0.14s ease;
+  white-space: nowrap;
+}
+.mode-home:hover {
+  color: var(--text);
+  border-color: var(--border-hi);
 }
 .brand { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex-shrink: 0; }
 .brand h1 {
@@ -108,6 +127,7 @@ h1, h2 {
   box-shadow: inset 0 1px 0 rgba(240, 230, 210, 0.08);
 }
 .tabs { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.tabs::-webkit-scrollbar { display: none; }
 .tab-btn {
   background: linear-gradient(180deg, #1d1f26 0%, #14151b 100%);
   color: var(--text-2); border: 1px solid var(--border);
@@ -143,19 +163,15 @@ h1, h2 {
 .mode-opt {
   display: inline-flex;
   align-items: center;
-  padding: 4px 7px;
+  padding: 4px 9px;
   border-radius: 2px;
-  font-size: 0.69rem;
+  font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.035em;
+  letter-spacing: 0.04em;
   text-decoration: none;
   color: var(--muted);
   transition: all 0.14s ease;
-}
-@media (min-width: 1200px) {
-  .topbar-inner { flex-wrap: nowrap; }
-  .tabs { flex-wrap: nowrap; }
 }
 a.mode-opt:hover {
   color: var(--text);
@@ -249,8 +265,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
 }
 .sidebar {
   width: 296px; flex-shrink: 0;
-  position: sticky; top: 76px;
-  height: calc(100vh - 94px);
+  position: sticky; top: 64px;
+  height: calc(100vh - 80px);
   display: flex; flex-direction: column;
   background: linear-gradient(180deg, #1b1d23 0%, #121318 100%);
   border: 1px solid var(--border); border-top: 2px solid var(--border-hi); border-radius: 4px;
@@ -752,25 +768,35 @@ tr:hover td { background: rgba(255,255,255,0.025); }
 .figma-screen .topbar { position: relative; top: auto; }
 .figma-screen .sidebar { position: relative; top: auto; height: auto; }
 
-@media (max-width: 1080px) {
+@media (max-width: 1220px) {
+  .sidebar { width: 252px; }
+  .wrap { padding: 14px 16px 48px; }
+}
+@media (max-width: 1120px) {
+  .loadout-grid { grid-template-columns: minmax(0, 1fr); }
   .rule-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid-4, .stat-cards, .act-timeline, .glossary-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 960px) {
+@media (max-width: 1024px) {
   .cockpit-layout { flex-direction: column; align-items: stretch; }
   .cockpit-main { width: 100%; max-width: 100%; min-width: 0; }
-  .sidebar { width: 100%; max-width: 100%; position: relative; top: 0; height: auto; max-height: 280px; }
+  .sidebar { width: 100%; max-width: 100%; position: relative; top: 0; height: auto; max-height: 260px; }
   .branch-cards, .loadout-grid, .grid-2, .grid-3, .calc-grid, .pool-aug-grid, .onboard-steps { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 680px) {
+  .tabs { flex-wrap: wrap; gap: 4px; }
+  .tab-btn, .help-btn { padding: 4px 7px; font-size: 0.67rem; }
 }
 @media (max-width: 640px) {
   .wrap { padding: 10px 10px 40px; }
   .topbar-inner { padding: 8px 12px; }
   .panel, .cockpit-card { padding: 14px; }
   .hero-header-bar { margin: -14px -14px 12px; padding: 12px 14px; }
-  .hero-head-left { flex: 1 1 200px; }
+  .hero-head-left { flex: 1 1 200px; flex-wrap: wrap; }
   .hero-port-img { width: 84px; height: 48px; }
+  .dps-pill { white-space: normal; }
   .tracker-pills { gap: 5px; }
-  .gold-marker { font-size: 0.65rem; }
+  .gold-marker { font-size: 0.62rem; }
   .rule-grid, .grid-4, .stat-cards, .act-timeline, .glossary-strip { grid-template-columns: minmax(0, 1fr); }
   .bar-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
 }
@@ -783,21 +809,20 @@ tr:hover td { background: rgba(255,255,255,0.025); }
 <header class="topbar">
   <div class="topbar-accent"></div>
   <div class="topbar-inner">
-    <div class="brand">
-      <h1><a href="./" style="color:inherit;text-decoration:none;" title="Back to guide chooser"><span>Midway of Madness</span> — Companion Guide</a></h1>
-      <span class="patch-pill">Patch 12/11/2026 · 31 Heroes</span>
-    </div>
-    <nav class="tabs" id="mainTabs">
-      <button class="tab-btn active" data-tab="heroes">Hero Cockpit (31)</button>
-      <button class="tab-btn" data-tab="playbook">Match Playbook</button>
-      <button class="tab-btn" data-tab="math">Shop &amp; Math</button>
-      <button class="tab-btn" data-tab="bosses">Bosses &amp; Scaling</button>
-      <button type="button" class="help-btn" id="toggleHelpBtn" aria-label="Toggle Quick Start Guide and Glossary">? Quick Start</button>
+    <div class="nav-left">
+      <a href="./" class="mode-home" title="Back to guide chooser">Menu</a>
       <div class="mode-toggle" role="group" aria-label="Switch guide mode">
         <a href="./learn.html" class="mode-opt">Learn</a>
         <a href="./simple.html" class="mode-opt">Simple</a>
         <span class="mode-opt active" aria-current="page">Detailed</span>
       </div>
+    </div>
+    <nav class="tabs" id="mainTabs" aria-label="Detailed guide sections">
+      <button class="tab-btn active" data-tab="heroes">Hero Cockpit (31)</button>
+      <button class="tab-btn" data-tab="playbook">Playbook</button>
+      <button class="tab-btn" data-tab="math">Shop &amp; Math</button>
+      <button class="tab-btn" data-tab="bosses">Bosses &amp; Scaling</button>
+      <button type="button" class="help-btn" id="toggleHelpBtn" aria-label="Toggle Quick Start Guide and Glossary">? Quick Start</button>
     </nav>
   </div>
 </header>
@@ -1339,7 +1364,7 @@ tr:hover td { background: rgba(255,255,255,0.025); }
 
   </section>
 
-<footer style="text-align:center;font-size:0.78rem;color:var(--muted);margin-top:20px;padding-bottom:8px;">Unofficial fan guide for Dota 2: Midway of Madness. Game icons and names belong to Valve Corporation.</footer>
+<footer style="text-align:center;font-size:0.78rem;color:var(--muted);margin-top:20px;padding-bottom:8px;">Unofficial fan guide for Dota 2: Midway of Madness (Patch 12/11/2026 &middot; 31 Heroes). Game icons and names belong to Valve Corporation.</footer>
 
 </main>
 

@@ -152,6 +152,7 @@
     flex-wrap: wrap;
     align-items: center;
   }
+  .nav-links::-webkit-scrollbar { display: none; }
   .nav-links a {
     color: var(--text2);
     text-decoration: none;
@@ -163,6 +164,7 @@
     border-radius: 2px;
     border: 1px solid transparent;
     transition: 0.15s;
+    white-space: nowrap;
   }
   .nav-links a:hover {
     color: var(--text);
@@ -300,6 +302,8 @@
     background: rgba(0,0,0,0.4);
     color: var(--gold);
     border: 1px solid var(--border-hi);
+    white-space: nowrap;
+    flex-shrink: 0;
   }
   .gear-card p { margin: 0; font-size: 13px; color: var(--text2); }
   .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -744,14 +748,33 @@
     margin-top: 8px;
   }
 
+  @media (max-width: 1080px) {
+    .run-map { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @media (max-width: 980px) {
+    html { scroll-padding-top: 104px; }
+  }
   @media (max-width: 960px) {
-    .run-map, .grid-3, .boss-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3, .boss-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .sim-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .fight-grid { grid-template-columns: minmax(0, 1fr); }
   }
+  @media (max-width: 780px) {
+    .run-map { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
   @media (max-width: 720px) {
-    .rule-grid, .grid-2, .grid-3, .boss-cards-grid, .sim-grid, .run-map { grid-template-columns: minmax(0, 1fr); }
+    .rule-grid, .grid-2, .grid-3, .boss-cards-grid, .sim-grid { grid-template-columns: minmax(0, 1fr); }
     .banner-top { flex-direction: column; align-items: flex-start; }
+  }
+  @media (max-width: 640px) {
+    html { scroll-padding-top: 112px; }
+    .nav-inner { padding: 8px 12px; gap: 6px; }
+    .nav-links { flex-wrap: wrap; gap: 2px; }
+    .nav-links a { font-size: 10.5px; padding: 3px 6px; }
+    main.wrap { padding: 14px 12px 40px; }
+  }
+  @media (max-width: 520px) {
+    .run-map { grid-template-columns: minmax(0, 1fr); }
   }
 </style>
 </head>
